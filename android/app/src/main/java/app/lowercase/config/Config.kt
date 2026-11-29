@@ -13,6 +13,8 @@ enum class ConfigKey(val id: String) {
     MODEL_LIVE("model_live"),
     MODE_TONE_LIVE("mode_tone_live"),
     MODE_TONE_SEND("mode_tone_send"),
+    MODE_TONE_CONFIRM("mode_tone_confirm"),
+    SECOND_OPINION("second_opinion"),
     MODE_FACTS("mode_facts"),
     MODE_RECEIPT("mode_receipt"),
     MODE_REPLY("mode_reply"),

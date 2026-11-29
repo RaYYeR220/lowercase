@@ -27,6 +27,13 @@ val ROUTING_TABLE: List<RoutingRow> = listOf(
         "One check on text that is being sent anyway.",
         "Cloud, then the facts lock.",
     ),
+    RoutingRow(
+        "Second opinion at send",
+        listOf(ConfigKey.MODE_TONE_CONFIRM),
+        null,
+        "Gemini Nano flagged a message you are sending as typed; the larger model confirms or clears it.",
+        "Nano's reading stands.",
+    ),
     RoutingRow("Facts lock", emptyList(), "code, no AI", "AI suggests, code enforces: a rewrite that drops a fact is rejected.", "Same."),
     RoutingRow("Threat stop", emptyList(), "code + model category", "Threats are never rewritten.", "Same."),
     RoutingRow(

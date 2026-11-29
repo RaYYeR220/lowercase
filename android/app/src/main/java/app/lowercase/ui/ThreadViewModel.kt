@@ -152,7 +152,8 @@ class ThreadViewModel(private val graph: AppGraph) : ViewModel() {
      * keeps running after the hold so its receipt is still recorded. [force] sends exactly what was typed.
      */
     fun send(force: Boolean = false) {
-        when (val step = ComposerLogic.planSend(composerState.value, deviceReady.value, force)) {
+        val secondOpinion = graph.config.cfgBool(ConfigKey.SECOND_OPINION)
+        when (val step = ComposerLogic.planSend(composerState.value, deviceReady.value, force, secondOpinion)) {
             SendStep.Skip, SendStep.Held -> Unit
             is SendStep.Write -> {
                 pauseTimer?.cancel()
@@ -169,6 +170,21 @@ class ThreadViewModel(private val graph: AppGraph) : ViewModel() {
                     val hold = graph.config.cfgNum(ConfigKey.SEND_HOLD_MS).toLong().coerceAtLeast(0)
                     val r = withTimeoutOrNull(hold) { check.await() }
                     val (next, then) = ComposerLogic.checkFinished(composerState.value, version, r)
+                    composerState.value = next
+                    if (then is SendStep.Write) write(then)
+                }
+            }
+            SendStep.Confirm -> {
+                // Gemini Nano flagged this and it is being sent as typed: the cloud model reads it once first.
+                pauseTimer?.cancel()
+                val text = jsTrim(composerState.value.draft)
+                composerState.update(ComposerLogic::confirmStarted)
+                val version = composerState.value.version
+                val check = viewModelScope.async { router.checkTone(text, kidNames, ToneTrigger.CONFIRM) }
+                viewModelScope.launch {
+                    val hold = graph.config.cfgNum(ConfigKey.SEND_HOLD_MS).toLong().coerceAtLeast(0)
+                    val r = withTimeoutOrNull(hold) { check.await() }
+                    val (next, then) = ComposerLogic.confirmFinished(composerState.value, version, r)
                     composerState.value = next
                     if (then is SendStep.Write) write(then)
                 }

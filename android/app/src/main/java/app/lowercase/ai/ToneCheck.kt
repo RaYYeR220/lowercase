@@ -20,7 +20,8 @@ import kotlinx.serialization.json.JsonPrimitive
 // Port of web/src/ai/features/tone.ts.
 
 /** 'pause' = live check while typing (on-device only); 'send' = the one check before sending. */
-enum class ToneTrigger { PAUSE, SEND }
+/** PAUSE = live check while typing; SEND = the one check before sending; CONFIRM = the cloud's second opinion on a message Nano flagged. */
+enum class ToneTrigger { PAUSE, SEND, CONFIRM }
 
 private val PLACEHOLDER = jsRegex("\\[[^\\]]{1,40}\\]|\\{[^}]{1,40}\\}")
 
@@ -115,12 +116,16 @@ suspend fun Router.checkTone(draft: String, kidNames: List<String>, trigger: Ton
 
     val spec = CallSpec(
         feature = FeatureId.TONE,
-        modeKey = if (trigger == ToneTrigger.PAUSE) ConfigKey.MODE_TONE_LIVE else ConfigKey.MODE_TONE_SEND,
+        modeKey = when (trigger) {
+            ToneTrigger.PAUSE -> ConfigKey.MODE_TONE_LIVE
+            ToneTrigger.SEND -> ConfigKey.MODE_TONE_SEND
+            ToneTrigger.CONFIRM -> ConfigKey.MODE_TONE_CONFIRM
+        },
         modelKey = ConfigKey.MODEL_MAIN,
         system = config.cfg(ConfigKey.PROMPT_TONE),
         output = StructuredOutput.TONE,
         maxOutputTokens = 600,
-        uploadDescription = "the draft (${draft.length} characters)",
+        uploadDescription = if (trigger == ToneTrigger.CONFIRM) "the message being sent (${draft.length} characters)" else "the draft (${draft.length} characters)",
     )
 
     val first = runJson(spec, "Message:\n$draft")

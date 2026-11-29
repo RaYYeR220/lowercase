@@ -206,6 +206,7 @@ private fun MessageItem(
                     val by = when (m.checkedBy) {
                         CheckedBy.ON_DEVICE -> "on device"
                         CheckedBy.IN_CLOUD -> "cloud"
+                        CheckedBy.DEVICE_THEN_CLOUD -> "on device → cloud"
                         else -> "rules"
                     }
                     Tag("checked · $by")
@@ -565,7 +566,7 @@ fun Composer(
             )
             PrimaryButton(
                 text = when {
-                    s.stage == ComposerStage.CHECKING_SEND -> "Checking…"
+                    s.stage == ComposerStage.CHECKING_SEND || s.stage == ComposerStage.CONFIRMING -> "Checking…"
                     s.writing -> "Sending…"
                     else -> "Send"
                 },

@@ -24,6 +24,9 @@ enum class ComposerStage {
 
     /** No on-device model: the one check at send time, held for at most `send_hold_ms`. */
     CHECKING_SEND,
+
+    /** Gemini Nano flagged the message and it is being sent as typed: the cloud's second opinion, same hold. */
+    CONFIRMING,
 }
 
 data class ComposerState(
@@ -47,9 +50,14 @@ data class ComposerState(
     /** The message is being written to the record. */
     val writing: Boolean = false,
     val error: String? = null,
+    /** Text the parent saw a check for and chose to keep ("Keep mine"); it is sent as written. */
+    val kept: String? = null,
+    /** The cloud gave a second opinion on this message after Gemini Nano flagged it. */
+    val secondOpinion: Boolean = false,
 ) {
     val isThreat: Boolean get() = live?.level == ToneLevel.THREAT
-    val canSend: Boolean get() = jsTrim(draft).isNotEmpty() && stage != ComposerStage.CHECKING_SEND && !writing
+    val canSend: Boolean
+        get() = jsTrim(draft).isNotEmpty() && stage != ComposerStage.CHECKING_SEND && stage != ComposerStage.CONFIRMING && !writing
 }
 
 /** What Send does next. */
@@ -62,6 +70,9 @@ sealed interface SendStep {
 
     /** No on-device model and no suggestion taken: one check on the text first. */
     data object CheckFirst : SendStep
+
+    /** Gemini Nano flagged it and the parent sends it as typed: the cloud reads it once first. */
+    data object Confirm : SendStep
 
     data class Write(val text: String, val assist: Assist, val checkedBy: CheckedBy) : SendStep
 }
@@ -82,6 +93,7 @@ object ComposerLogic {
             stage = ComposerStage.IDLE,
             version = s.version + 1,
             error = null,
+            secondOpinion = if (jsTrim(draft).isEmpty()) false else s.secondOpinion,
         )
     }
 
@@ -125,18 +137,80 @@ object ComposerLogic {
     }
 
     /** "Keep mine". */
-    fun dismiss(s: ComposerState): ComposerState = s.copy(suggestion = null)
+    fun dismiss(s: ComposerState): ComposerState = s.copy(suggestion = null, kept = jsTrim(s.draft))
+
+    /**
+     * A message Gemini Nano flagged, which the parent is sending without the calmer version, gets one reading from the
+     * cloud model first (the twin of web/src/app/secondOpinion.ts). Only text that is being sent leaves the device.
+     */
+    fun needsSecondOpinion(s: ComposerState, deviceReady: Boolean, enabled: Boolean, force: Boolean): Boolean {
+        val live = s.live ?: return false
+        return enabled && deviceReady && !force && s.kept != jsTrim(s.draft) && s.assist == Assist.NONE &&
+            s.liveSource == Source.ON_DEVICE && live.level != ToneLevel.CALM
+    }
 
     /**
      * Send. Without an on-device model the draft gets one check first (unless the parent took a suggestion);
      * a threat holds until the parent chooses. [force] sends exactly what was typed.
      */
-    fun planSend(s: ComposerState, deviceReady: Boolean, force: Boolean = false): SendStep {
+    fun planSend(s: ComposerState, deviceReady: Boolean, force: Boolean = false, secondOpinion: Boolean = false): SendStep {
         val text = jsTrim(s.draft)
-        if (text.isEmpty() || s.writing || s.stage == ComposerStage.CHECKING_SEND) return SendStep.Skip
+        if (text.isEmpty() || s.writing || s.stage == ComposerStage.CHECKING_SEND || s.stage == ComposerStage.CONFIRMING) return SendStep.Skip
         if (!force && !deviceReady && s.assist == Assist.NONE) return SendStep.CheckFirst
+        if (needsSecondOpinion(s, deviceReady, secondOpinion, force)) return SendStep.Confirm
         if (!force && s.isThreat) return SendStep.Held
-        return SendStep.Write(text, s.assist, CheckedBy.from(s.liveSource))
+        return SendStep.Write(text, s.assist, checkedByOf(s))
+    }
+
+    private fun checkedByOf(s: ComposerState): CheckedBy =
+        if (s.secondOpinion && s.liveSource != null) CheckedBy.DEVICE_THEN_CLOUD else CheckedBy.from(s.liveSource)
+
+    fun confirmStarted(s: ComposerState): ComposerState = s.copy(stage = ComposerStage.CONFIRMING, version = s.version + 1, error = null)
+
+    /**
+     * The cloud's second opinion came back, or the hold ran out ([r] null). The cloud has the last word when it answers:
+     * calm clears Nano's flag and sends; a threat is held and never rewritten; hostility with a calmer version is shown
+     * once. Without an answer Nano's reading stands.
+     */
+    fun confirmFinished(s: ComposerState, version: Int, r: AIResult<ToneCheck>?): Pair<ComposerState, SendStep> {
+        if (s.version != version) return s to SendStep.Skip
+        val text = jsTrim(s.draft)
+        val data = r?.data
+        if (r != null && data != null && (r.source == Source.IN_CLOUD || data.level == ToneLevel.THREAT)) {
+            val fromCloud = r.source == Source.IN_CLOUD
+            if (data.level == ToneLevel.THREAT) {
+                val held = s.copy(
+                    stage = ComposerStage.IDLE,
+                    live = data,
+                    liveSource = r.source,
+                    liveLatencyMs = r.latencyMs,
+                    liveModel = r.model,
+                    suggestion = null,
+                    secondOpinion = fromCloud,
+                )
+                return held to SendStep.Held
+            }
+            if (data.level != ToneLevel.CALM && data.suggestion.isNotEmpty()) {
+                val held = s.copy(
+                    stage = ComposerStage.IDLE,
+                    live = data,
+                    liveSource = r.source,
+                    liveLatencyMs = r.latencyMs,
+                    liveModel = r.model,
+                    suggestion = data,
+                    suggestionSource = r.source,
+                    suggestionLatencyMs = r.latencyMs,
+                    suggestionModel = r.model,
+                    secondOpinion = true,
+                    note = "second opinion: the cloud model reads it the same way",
+                )
+                return held to SendStep.Held
+            }
+            return s.copy(stage = ComposerStage.IDLE, writing = true, secondOpinion = true) to
+                SendStep.Write(text, s.assist, CheckedBy.DEVICE_THEN_CLOUD)
+        }
+        if (s.isThreat) return s.copy(stage = ComposerStage.IDLE) to SendStep.Held
+        return s.copy(stage = ComposerStage.IDLE, writing = true) to SendStep.Write(text, s.assist, CheckedBy.from(s.liveSource))
     }
 
     fun checkStarted(s: ComposerState): ComposerState = s.copy(stage = ComposerStage.CHECKING_SEND, version = s.version + 1, error = null)
@@ -228,5 +302,6 @@ fun kindLabel(kind: SpanKind): String = when (kind) {
 fun composerStatus(stage: ComposerStage, deviceReady: Boolean): String = when (stage) {
     ComposerStage.SUGGESTING -> "writing a calmer version · on this device"
     ComposerStage.CHECKING_SEND -> "checking before sending · cloud"
+    ComposerStage.CONFIRMING -> "Gemini Nano flagged this · second opinion · cloud"
     ComposerStage.IDLE -> if (deviceReady) "checks as you type · on this device" else "rules while you type · one check when you send"
 }

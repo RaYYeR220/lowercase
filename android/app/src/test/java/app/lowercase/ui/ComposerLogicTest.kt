@@ -287,4 +287,76 @@ class ComposerLogicTest {
         assertEquals("writing a calmer version · on this device", composerStatus(ComposerStage.SUGGESTING, deviceReady = true))
         assertEquals("always / never", kindLabel(SpanKind.ABSOLUTE))
     }
+
+    // ---------- second opinion ----------
+
+    /** A draft Gemini Nano flagged on a typing pause (a device with Nano). */
+    private fun nanoFlagged(check: ToneCheck = suggestionCheck(), text: String = hostile): ComposerState {
+        val s0 = typed(text)
+        return ComposerLogic.liveFinished(ComposerLogic.liveStarted(s0, s0.version), s0.version, AIResult(check, Source.ON_DEVICE, 120, "gemini-nano", null))
+    }
+
+    @Test
+    fun sendingANanoFlaggedDraftAsTypedAsksTheCloudFirst() {
+        assertEquals(SendStep.Confirm, ComposerLogic.planSend(nanoFlagged(), deviceReady = true, secondOpinion = true))
+    }
+
+    @Test
+    fun noSecondOpinionWhenOffKeptAcceptedForcedCalmOrRules() {
+        val flagged = nanoFlagged()
+        assertTrue(ComposerLogic.planSend(flagged, deviceReady = true, secondOpinion = false) is SendStep.Write)
+        assertTrue(ComposerLogic.planSend(ComposerLogic.dismiss(flagged), deviceReady = true, secondOpinion = true) is SendStep.Write)
+        assertTrue(ComposerLogic.planSend(ComposerLogic.accept(flagged), deviceReady = true, secondOpinion = true) is SendStep.Write)
+        assertTrue(ComposerLogic.planSend(flagged, deviceReady = true, force = true, secondOpinion = true) is SendStep.Write)
+        assertTrue(ComposerLogic.planSend(nanoFlagged(calmCheck(), "See you Friday."), deviceReady = true, secondOpinion = true) is SendStep.Write)
+        assertTrue(ComposerLogic.planSend(typed(hostile), deviceReady = true, secondOpinion = true) is SendStep.Write)
+    }
+
+    @Test
+    fun cloudReadsCalmSoNanosFlagIsClearedAndTheMessageGoesAsTyped() {
+        val s = ComposerLogic.confirmStarted(nanoFlagged())
+        assertEquals(ComposerStage.CONFIRMING, s.stage)
+        assertFalse(s.canSend)
+        val (next, step) = ComposerLogic.confirmFinished(s, s.version, cloud(calmCheck()))
+        assertEquals(SendStep.Write(hostile, Assist.NONE, CheckedBy.DEVICE_THEN_CLOUD), step)
+        assertTrue(next.writing)
+    }
+
+    @Test
+    fun cloudAgreesSoItsCalmerVersionIsShownOnceThenKeepMineSendsMarkedCheckedTwice() {
+        val cloudCalmer = suggestionCheck("Please pick up Ava on Friday at 5pm. Thank you.")
+        val s = ComposerLogic.confirmStarted(nanoFlagged())
+        val (held, step) = ComposerLogic.confirmFinished(s, s.version, cloud(cloudCalmer))
+        assertEquals(SendStep.Held, step)
+        assertEquals(Source.IN_CLOUD, held.suggestionSource)
+        assertEquals(cloudCalmer.suggestion, held.suggestion?.suggestion)
+        assertTrue(held.secondOpinion)
+        val kept = ComposerLogic.dismiss(held)
+        assertEquals(SendStep.Write(hostile, Assist.NONE, CheckedBy.DEVICE_THEN_CLOUD), ComposerLogic.planSend(kept, deviceReady = true, secondOpinion = true))
+    }
+
+    @Test
+    fun cloudReadsAThreatSoItIsHeldAndNeverRewritten() {
+        val s = ComposerLogic.confirmStarted(nanoFlagged())
+        val (held, step) = ComposerLogic.confirmFinished(s, s.version, cloud(threatCheck()))
+        assertEquals(SendStep.Held, step)
+        assertTrue(held.isThreat)
+        assertNull(held.suggestion)
+    }
+
+    @Test
+    fun cloudClearsAThreatNanoSawSoTheParentIsNotBlockedByAFalseAlarm() {
+        val s = ComposerLogic.confirmStarted(nanoFlagged(threatCheck()))
+        val (_, step) = ComposerLogic.confirmFinished(s, s.version, cloud(calmCheck()))
+        assertTrue(step is SendStep.Write)
+    }
+
+    @Test
+    fun withoutACloudAnswerNanosReadingStands() {
+        val s = ComposerLogic.confirmStarted(nanoFlagged())
+        assertEquals(SendStep.Write(hostile, Assist.NONE, CheckedBy.ON_DEVICE), ComposerLogic.confirmFinished(s, s.version, null).second)
+        val t = ComposerLogic.confirmStarted(nanoFlagged(threatCheck()))
+        assertEquals(SendStep.Held, ComposerLogic.confirmFinished(t, t.version, null).second)
+        assertEquals(SendStep.Skip, ComposerLogic.confirmFinished(s, s.version - 1, cloud(calmCheck())).second)
+    }
 }

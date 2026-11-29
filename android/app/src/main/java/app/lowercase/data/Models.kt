@@ -53,6 +53,9 @@ data class Family(
 enum class CheckedBy(val id: String) {
     ON_DEVICE("ON_DEVICE"),
     IN_CLOUD("IN_CLOUD"),
+
+    /** Gemini Nano flagged it and the cloud model's second opinion had the last word. */
+    DEVICE_THEN_CLOUD("DEVICE_THEN_CLOUD"),
     RULES("RULES"),
     NONE("NONE");
 
