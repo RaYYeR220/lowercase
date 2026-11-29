@@ -79,4 +79,5 @@ export async function createDemoFamilyHandler(db: Firestore, uid: string, now = 
   return { fid: famRef.id, seatCode };
 }
 
-export const createDemoFamily = onCall(callableOptions(), (req) => createDemoFamilyHandler(getFirestore(), requireUid(req)));
+// One warm instance so a judge's first "Try it as Maya" doesn't wait for a cold start.
+export const createDemoFamily = onCall({ ...callableOptions(), minInstances: 1 }, (req) => createDemoFamilyHandler(getFirestore(), requireUid(req)));
