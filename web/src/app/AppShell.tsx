@@ -164,6 +164,7 @@ export function AppShell() {
 
   return (
     <div className="app">
+      <div className="app-top">
       <header className="app-head">
         <a className="wordmark" href="/">
           lowercase
@@ -196,6 +197,7 @@ export function AppShell() {
           </button>
         ))}
       </nav>
+      </div>
 
       <main className="app-main">
         {tab === 'thread' && (

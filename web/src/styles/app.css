@@ -285,10 +285,12 @@ fieldset {
   padding: 12px 24px;
   border-bottom: 1px solid var(--line);
   flex-wrap: wrap;
-  background: var(--bg);
+}
+.app-top {
   position: sticky;
   top: 0;
   z-index: 5;
+  background: var(--bg);
 }
 .family-names {
   display: inline-flex;
