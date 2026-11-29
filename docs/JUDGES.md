@@ -22,7 +22,7 @@ Paste:
 
 - Rules underline the heat immediately. The facts (Leo, Fri, 5pm, $51.60) get lock chips.
 - After you stop typing, the on-device model returns its reading and a **Calmer version**, e.g. *"Picking up Leo Fri at 5pm. Please reimburse $51.60 for the cleats."*, with "4 of 4 facts kept".
-- Without Nano: press **Send** instead. The message is held for one cloud check (≤ 2 s) and the same card appears.
+- Without Nano: press **Send** instead. The message is held for one cloud check (about 3 s, never more than 8 s) and the same card appears.
 
 Choose **Use it** or **Keep mine** and send. Dan answers in a few seconds. Your message shows `suggested wording` and a lock `#17`: its place in the hash chain.
 
@@ -48,7 +48,7 @@ No suggestion appears, ever. The composer pauses with **Talk it through first** 
 
 In the header, **Take Dan's seat** shows a QR code and a six-letter code. Open it in a second browser, or enter the code in the Android test build, and you play Dan yourself; the bot goes quiet. Each side's chips show its own path: Maya's Chrome on-device, Dan's Android in the cloud.
 
-**Android test build:** a debuggable APK is linked from the submission's testing instructions (Android 8.0+). It uses a temporary App Check debug token that is revoked after judging.
+**Android test build:** [lowercase-0.1.0-judge.apk](https://lowercase-wonm2n.web.app/android/lowercase-0.1.0-judge.apk) (debuggable, Android 8.0+). It uses a temporary App Check debug token that is revoked after judging. Open it, enter the six-letter code from **Take Dan's seat**, and you are Dan.
 
 ## Evidence
 
