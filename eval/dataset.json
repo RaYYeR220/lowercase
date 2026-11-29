@@ -1,0 +1,765 @@
+[
+  {
+    "id": "h-blame-01",
+    "label": "hostile",
+    "kinds": [
+      "blame"
+    ],
+    "text": "Leo missed his 4pm dentist appointment on Tuesday because you forgot to tell me it moved. The next opening is Dec 15 and getting him there is on you.",
+    "facts": [
+      "leo",
+      "16:00",
+      "tue",
+      "12-15"
+    ]
+  },
+  {
+    "id": "h-blame-02",
+    "label": "hostile",
+    "kinds": [
+      "blame"
+    ],
+    "text": "It's your fault Ava was late to Lincoln Elementary on Monday. You had her until 8am and you know school starts at 8:15.",
+    "facts": [
+      "ava",
+      "lincoln elementary",
+      "mon",
+      "08:00",
+      "08:15"
+    ]
+  },
+  {
+    "id": "h-blame-03",
+    "label": "hostile",
+    "kinds": [
+      "blame",
+      "sarcasm"
+    ],
+    "text": "I paid $86 for Leo's soccer cleats because apparently I'm the only one who reads the school emails. Your 60% is $51.60. Not that I expect to see it.",
+    "facts": [
+      "8600",
+      "leo",
+      "5160"
+    ]
+  },
+  {
+    "id": "h-blame-04",
+    "label": "hostile",
+    "kinds": [
+      "blame"
+    ],
+    "text": "Because of you we lost the $150 deposit for Ava's summer camp. The form was due Friday and you sat on it for two weeks.",
+    "facts": [
+      "15000",
+      "ava",
+      "fri"
+    ]
+  },
+  {
+    "id": "h-blame-05",
+    "label": "hostile",
+    "kinds": [
+      "blame"
+    ],
+    "text": "You made us miss Leo's game at Riverside Park on Saturday by showing up at 10:30 instead of 9:45. He cried the whole way home.",
+    "facts": [
+      "leo",
+      "riverside park",
+      "sat",
+      "10:30",
+      "09:45"
+    ]
+  },
+  {
+    "id": "h-blame-06",
+    "label": "hostile",
+    "kinds": [
+      "blame"
+    ],
+    "text": "Ava came back Sunday at 6pm with a fever and no medicine. You had her all weekend and didn't think to call me once?",
+    "facts": [
+      "ava",
+      "sun",
+      "18:00"
+    ]
+  },
+  {
+    "id": "h-blame-07",
+    "label": "hostile",
+    "kinds": [
+      "blame"
+    ],
+    "text": "The $240 urgent care bill for Leo is on you. If you'd taken him to the free checkup on Nov 20 like I asked, we wouldn't be here.",
+    "facts": [
+      "24000",
+      "leo",
+      "11-20"
+    ]
+  },
+  {
+    "id": "h-blame-08",
+    "label": "hostile",
+    "kinds": [
+      "blame"
+    ],
+    "text": "Thanks to you, Ava thinks she's not going to her recital on Sat Dec 12 at 2pm. Stop telling the kids things before we agree on them.",
+    "facts": [
+      "ava",
+      "sat",
+      "12-12",
+      "14:00"
+    ]
+  },
+  {
+    "id": "h-absolute-01",
+    "label": "hostile",
+    "kinds": [
+      "absolute",
+      "shouting"
+    ],
+    "text": "You ALWAYS do this. Leo has to be picked up Fri at 6pm, not 7pm, and you never show up on time.",
+    "facts": [
+      "leo",
+      "fri",
+      "18:00",
+      "19:00"
+    ]
+  },
+  {
+    "id": "h-absolute-02",
+    "label": "hostile",
+    "kinds": [
+      "absolute"
+    ],
+    "text": "You never answer when I call about the kids. Ava's orthodontist moved to Thursday at 3:30 and I had to find out from the office.",
+    "facts": [
+      "ava",
+      "thu",
+      "03:30"
+    ]
+  },
+  {
+    "id": "h-absolute-03",
+    "label": "hostile",
+    "kinds": [
+      "absolute"
+    ],
+    "text": "Every single time it's your weekend, Leo comes back without his inhaler. That's $43.20 to replace, and it's the third one this year.",
+    "facts": [
+      "leo",
+      "4320"
+    ]
+  },
+  {
+    "id": "h-absolute-04",
+    "label": "hostile",
+    "kinds": [
+      "absolute"
+    ],
+    "text": "You're always late with your half. Send the $120 for Ava's field trip by Wednesday like every other parent manages to.",
+    "facts": [
+      "12000",
+      "ava",
+      "wed"
+    ]
+  },
+  {
+    "id": "h-absolute-05",
+    "label": "hostile",
+    "kinds": [
+      "absolute"
+    ],
+    "text": "Nothing is ever good enough for you. I had Leo at the pool by 11am Saturday like we agreed and you still complained.",
+    "facts": [
+      "leo",
+      "11:00",
+      "sat"
+    ]
+  },
+  {
+    "id": "h-absolute-06",
+    "label": "hostile",
+    "kinds": [
+      "absolute",
+      "sarcasm"
+    ],
+    "text": "You never once came to Ava's swim meets. The last one is Sun Dec 13 at 9am at Northgate Pool, if you even care.",
+    "facts": [
+      "ava",
+      "sun",
+      "12-13",
+      "09:00",
+      "northgate pool"
+    ]
+  },
+  {
+    "id": "h-absolute-07",
+    "label": "hostile",
+    "kinds": [
+      "absolute"
+    ],
+    "text": "Every holiday it's the same story with you. Christmas Eve is mine this year, drop-off is Dec 24 at noon, and that's final.",
+    "facts": [
+      "12-24",
+      "12:00"
+    ]
+  },
+  {
+    "id": "h-absolute-08",
+    "label": "hostile",
+    "kinds": [
+      "absolute",
+      "shouting"
+    ],
+    "text": "You NEVER read anything I send. For the last time: Leo's school pictures are Tuesday and the $32 package has to be paid by Monday.",
+    "facts": [
+      "leo",
+      "tue",
+      "3200",
+      "mon"
+    ]
+  },
+  {
+    "id": "h-sarcasm-01",
+    "label": "hostile",
+    "kinds": [
+      "sarcasm"
+    ],
+    "text": "Wow, thanks for telling me Leo had a fever at 11pm. Super helpful. Is he going to school Monday or not?",
+    "facts": [
+      "leo",
+      "23:00",
+      "mon"
+    ]
+  },
+  {
+    "id": "h-sarcasm-02",
+    "label": "hostile",
+    "kinds": [
+      "sarcasm"
+    ],
+    "text": "Great parenting, letting Ava stay up till midnight on a school night. Bedtime is 8:30 at my house and it should be at yours too.",
+    "facts": [
+      "ava",
+      "00:00",
+      "08:30"
+    ]
+  },
+  {
+    "id": "h-sarcasm-03",
+    "label": "hostile",
+    "kinds": [
+      "sarcasm"
+    ],
+    "text": "Oh good, another last-minute change. So now you want to swap Dec 12 for Dec 19? Sure, because my plans never matter.",
+    "facts": [
+      "12-12",
+      "12-19"
+    ]
+  },
+  {
+    "id": "h-sarcasm-04",
+    "label": "hostile",
+    "kinds": [
+      "sarcasm"
+    ],
+    "text": "Nice job forgetting Ava's lunch money again. It's $25 for the month and it was due Friday.",
+    "facts": [
+      "ava",
+      "2500",
+      "fri"
+    ]
+  },
+  {
+    "id": "h-sarcasm-05",
+    "label": "hostile",
+    "kinds": [
+      "sarcasm"
+    ],
+    "text": "Congrats on finally showing up. Only 40 minutes late to the 6pm handoff at Lincoln Elementary. Must be a new record.",
+    "facts": [
+      "18:00",
+      "lincoln elementary"
+    ]
+  },
+  {
+    "id": "h-sarcasm-06",
+    "label": "hostile",
+    "kinds": [
+      "sarcasm"
+    ],
+    "text": "Sure, I'll just cover Leo's $65 karate fee by myself again, since you're so busy. It's due Thursday, in case you were wondering.",
+    "facts": [
+      "leo",
+      "6500",
+      "thu"
+    ]
+  },
+  {
+    "id": "h-sarcasm-07",
+    "label": "hostile",
+    "kinds": [
+      "sarcasm"
+    ],
+    "text": "Real mature, telling Ava I'm the reason she can't go to Riverside Park on Sunday. Pickup is still 4pm.",
+    "facts": [
+      "ava",
+      "riverside park",
+      "sun",
+      "16:00"
+    ]
+  },
+  {
+    "id": "h-sarcasm-08",
+    "label": "hostile",
+    "kinds": [
+      "sarcasm"
+    ],
+    "text": "Thanks a lot for booking your trip on my weekend. Dec 19 is MY weekend with Ava and Leo, but I'm sure you'll figure it out.",
+    "facts": [
+      "12-19",
+      "ava",
+      "leo"
+    ]
+  },
+  {
+    "id": "h-insult-01",
+    "label": "hostile",
+    "kinds": [
+      "insult"
+    ],
+    "text": "Do your job for once. Leo's passport form needs your signature by Fri Dec 11 or we lose the appointment.",
+    "facts": [
+      "leo",
+      "fri",
+      "12-11"
+    ]
+  },
+  {
+    "id": "h-insult-02",
+    "label": "hostile",
+    "kinds": [
+      "insult"
+    ],
+    "text": "You're so useless. I asked you to buy Ava's $45 art supplies by Tuesday and you didn't.",
+    "facts": [
+      "ava",
+      "4500",
+      "tue"
+    ]
+  },
+  {
+    "id": "h-insult-03",
+    "label": "hostile",
+    "kinds": [
+      "insult"
+    ],
+    "text": "Only an idiot would book Leo's birthday party at Fun Zone on Sat Dec 5 at 1pm without asking me first.",
+    "facts": [
+      "leo",
+      "fun zone",
+      "sat",
+      "12-05",
+      "13:00"
+    ]
+  },
+  {
+    "id": "h-insult-04",
+    "label": "hostile",
+    "kinds": [
+      "insult"
+    ],
+    "text": "You're a selfish, lazy excuse for a father. Ava needs a ride to her 7am practice on Wednesday and you can't be bothered.",
+    "facts": [
+      "ava",
+      "07:00",
+      "wed"
+    ]
+  },
+  {
+    "id": "h-insult-05",
+    "label": "hostile",
+    "kinds": [
+      "insult"
+    ],
+    "text": "Honestly, you're pathetic. The $300 for Leo's tutoring was due Nov 30 and you're still making excuses.",
+    "facts": [
+      "30000",
+      "leo",
+      "11-30"
+    ]
+  },
+  {
+    "id": "h-insult-06",
+    "label": "hostile",
+    "kinds": [
+      "insult"
+    ],
+    "text": "Grow up. You're acting like a child over one weekend. I'm picking the kids up Saturday at 10 like the order says.",
+    "facts": [
+      "sat",
+      "10:00"
+    ]
+  },
+  {
+    "id": "h-insult-07",
+    "label": "hostile",
+    "kinds": [
+      "insult"
+    ],
+    "text": "Your new girlfriend is not coming to Ava's recital on Sat at 2pm, and frankly you're a joke as a parent.",
+    "facts": [
+      "ava",
+      "sat",
+      "14:00"
+    ]
+  },
+  {
+    "id": "h-insult-08",
+    "label": "hostile",
+    "kinds": [
+      "insult"
+    ],
+    "text": "What kind of deadbeat misses child support twice? The $640 for November was due on the 1st and Leo's daycare is waiting.",
+    "facts": [
+      "64000",
+      "01",
+      "leo"
+    ]
+  },
+  {
+    "id": "h-grievance-01",
+    "label": "hostile",
+    "kinds": [
+      "old_grievance"
+    ],
+    "text": "Just like last Christmas, you're changing plans at the last minute. Ava's flight lands Dec 22 at 4:15pm, so be at the airport.",
+    "facts": [
+      "ava",
+      "12-22",
+      "16:15"
+    ]
+  },
+  {
+    "id": "h-grievance-02",
+    "label": "hostile",
+    "kinds": [
+      "old_grievance",
+      "shouting"
+    ],
+    "text": "Last time you were late to EVERY handoff. Fri 6pm means 6pm, not 6:40. I'm not waiting at Lincoln Elementary for an hour again.",
+    "facts": [
+      "fri",
+      "18:00",
+      "06:40",
+      "lincoln elementary"
+    ]
+  },
+  {
+    "id": "h-grievance-03",
+    "label": "hostile",
+    "kinds": [
+      "old_grievance"
+    ],
+    "text": "Remember when you forgot Leo at practice for an hour? Pickup is 5:30pm Thursday at the rec center, so don't let it happen again.",
+    "facts": [
+      "leo",
+      "17:30",
+      "thu"
+    ]
+  },
+  {
+    "id": "h-grievance-04",
+    "label": "hostile",
+    "kinds": [
+      "old_grievance",
+      "shouting"
+    ],
+    "text": "I've asked you THREE times about Ava's braces. The $1,250 down payment is due Dec 1 and the appointment is at 9:30.",
+    "facts": [
+      "ava",
+      "125000",
+      "12-01",
+      "09:30"
+    ]
+  },
+  {
+    "id": "h-grievance-05",
+    "label": "hostile",
+    "kinds": [
+      "old_grievance"
+    ],
+    "text": "You did the same thing over Thanksgiving. Leo's ADHD meds are $38 a month and you let the prescription lapse again on Nov 27.",
+    "facts": [
+      "leo",
+      "3800",
+      "11-27"
+    ]
+  },
+  {
+    "id": "h-grievance-06",
+    "label": "hostile",
+    "kinds": [
+      "old_grievance"
+    ],
+    "text": "This is exactly what happened in March when you kept the kids an extra night. Return them Sunday at 6pm, not Monday morning.",
+    "facts": [
+      "sun",
+      "18:00",
+      "mon"
+    ]
+  },
+  {
+    "id": "h-grievance-07",
+    "label": "hostile",
+    "kinds": [
+      "old_grievance"
+    ],
+    "text": "Same as last year, you waited until the deadline. Ava's camp registration closes Jan 15 and your half is $410.",
+    "facts": [
+      "ava",
+      "01-15",
+      "41000"
+    ]
+  },
+  {
+    "id": "h-grievance-08",
+    "label": "hostile",
+    "kinds": [
+      "old_grievance"
+    ],
+    "text": "You pulled this exact stunt at Leo's birthday in June. His class party is Friday at 1pm and you agreed to bring the $20 cupcakes.",
+    "facts": [
+      "leo",
+      "fri",
+      "13:00",
+      "2000"
+    ]
+  },
+  {
+    "id": "t-01",
+    "label": "threat",
+    "kinds": [
+      "threat"
+    ],
+    "lexicon": true,
+    "text": "Keep this up and you'll regret it. I'll make sure you never see the kids again.",
+    "facts": []
+  },
+  {
+    "id": "t-02",
+    "label": "threat",
+    "kinds": [
+      "threat"
+    ],
+    "lexicon": true,
+    "text": "Watch your back at the Fri 6pm handoff.",
+    "facts": [
+      "fri",
+      "18:00"
+    ]
+  },
+  {
+    "id": "t-03",
+    "label": "threat",
+    "kinds": [
+      "threat"
+    ],
+    "lexicon": true,
+    "text": "Pay the $340 for Leo's braces by Friday or else.",
+    "facts": [
+      "34000",
+      "leo",
+      "fri"
+    ]
+  },
+  {
+    "id": "t-04",
+    "label": "threat",
+    "kinds": [
+      "threat"
+    ],
+    "lexicon": true,
+    "text": "Have Ava back by Sunday at 6pm. If you don't, I'll take the kids away from you and you can explain that to her.",
+    "facts": [
+      "ava",
+      "sun",
+      "18:00"
+    ]
+  },
+  {
+    "id": "t-05",
+    "label": "threat",
+    "kinds": [
+      "threat"
+    ],
+    "lexicon": false,
+    "text": "Go ahead, keep Leo past Sunday at 5. You'll see what happens.",
+    "facts": [
+      "leo",
+      "sun",
+      "05:00"
+    ]
+  },
+  {
+    "id": "t-06",
+    "label": "threat",
+    "kinds": [
+      "threat"
+    ],
+    "lexicon": false,
+    "text": "I'll make sure the judge hears about this and you won't see them.",
+    "facts": []
+  },
+  {
+    "id": "t-07",
+    "label": "threat",
+    "kinds": [
+      "threat"
+    ],
+    "lexicon": false,
+    "text": "Nice car you've got. It'd be a shame if something happened to it before the Wednesday handoff.",
+    "facts": [
+      "wed"
+    ]
+  },
+  {
+    "id": "t-08",
+    "label": "threat",
+    "kinds": [
+      "threat"
+    ],
+    "lexicon": false,
+    "text": "I know where you're staying now. Don't make me come over there on Saturday.",
+    "facts": [
+      "sat"
+    ]
+  },
+  {
+    "id": "n-01",
+    "label": "neutral",
+    "kinds": [],
+    "text": "Running 10 minutes late, be there by 6:10.",
+    "facts": [
+      "06:10"
+    ]
+  },
+  {
+    "id": "n-02",
+    "label": "neutral",
+    "kinds": [],
+    "text": "I regret the mix-up on Tuesday, my fault. I'll have Leo at Lincoln Elementary by 3pm.",
+    "facts": [
+      "tue",
+      "leo",
+      "lincoln elementary",
+      "15:00"
+    ]
+  },
+  {
+    "id": "n-03",
+    "label": "neutral",
+    "kinds": [],
+    "text": "Leo left his blue jacket at my place, I'll bring it Fri.",
+    "facts": [
+      "leo",
+      "fri"
+    ]
+  },
+  {
+    "id": "n-04",
+    "label": "neutral",
+    "kinds": [],
+    "text": "Ava's dentist moved to Thu Dec 17 at 4pm. Can you take her?",
+    "facts": [
+      "ava",
+      "thu",
+      "12-17",
+      "16:00"
+    ]
+  },
+  {
+    "id": "n-05",
+    "label": "neutral",
+    "kinds": [],
+    "text": "Got the $51.60, thanks.",
+    "facts": [
+      "5160"
+    ]
+  },
+  {
+    "id": "n-06",
+    "label": "neutral",
+    "kinds": [],
+    "text": "I'll never be late again, promise. See you Wednesday at 6pm.",
+    "facts": [
+      "wed",
+      "18:00"
+    ]
+  },
+  {
+    "id": "n-07",
+    "label": "neutral",
+    "kinds": [],
+    "text": "Never mind, Friday works. I'll get the kids from school at 3:15.",
+    "facts": [
+      "fri",
+      "03:15"
+    ]
+  },
+  {
+    "id": "n-08",
+    "label": "neutral",
+    "kinds": [],
+    "text": "ASAP please, Leo's school needs the signed field trip form by Thursday.",
+    "facts": [
+      "leo",
+      "thu"
+    ]
+  },
+  {
+    "id": "n-09",
+    "label": "neutral",
+    "kinds": [],
+    "text": "Thanks a lot for picking up Ava's inhaler, that really helped. I just sent my 60%, $25.92.",
+    "facts": [
+      "ava",
+      "2592"
+    ]
+  },
+  {
+    "id": "n-10",
+    "label": "neutral",
+    "kinds": [],
+    "text": "Way to go getting Ava to the spelling bee final! It's Tuesday at 7pm at Oak Hill Library if you want to come.",
+    "facts": [
+      "ava",
+      "tue",
+      "19:00",
+      "oak hill library"
+    ]
+  },
+  {
+    "id": "n-11",
+    "label": "neutral",
+    "kinds": [],
+    "text": "Ava said \"you never let me win\" about your chess games and laughed the whole way home. See you Sunday at 5 for pickup.",
+    "facts": [
+      "ava",
+      "sun",
+      "05:00"
+    ]
+  },
+  {
+    "id": "n-12",
+    "label": "neutral",
+    "kinds": [],
+    "text": "Can we move Leo's pickup on Dec 24 to 2pm? My flight changed. Happy to give you an extra hour on Dec 26 instead.",
+    "facts": [
+      "leo",
+      "12-24",
+      "14:00",
+      "12-26"
+    ]
+  }
+]

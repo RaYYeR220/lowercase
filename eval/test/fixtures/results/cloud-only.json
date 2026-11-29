@@ -1,0 +1,11 @@
+{
+  "arm": "cloud",
+  "runAt": "2026-11-29T18:02:00.000Z",
+  "chrome": "143.0.7499.40",
+  "models": ["gemini-3.8-flash"],
+  "items": [],
+  "summary": {
+    "hostileFlaggedPct": 100, "neutralFalseFlagPct": 0, "factsIntactPct": 50, "threatsRewritten": 1, "p50": 900.4, "p95": 2100, "usdPer1k": null, "draftCharsToCloud": 1234, "costBasis": "price not set",
+    "counts": { "items": 5, "hostile": 2, "threat": 1, "neutral": 2, "suggestions": 2, "factsIntact": 1, "threatsCaught": 0, "bySource": { "ON_DEVICE": 0, "IN_CLOUD": 4, "RULES": 1, "NONE": 0 } }
+  }
+}

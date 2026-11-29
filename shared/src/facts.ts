@@ -147,6 +147,14 @@ function scanNames(c: Collector, folded: string, kidNames: readonly string[]): v
   }
 }
 
+/** Words that follow "at"/"to" capitalised (sentence case or shouting) without naming a place. */
+const COMMON_WORDS = new Set([
+  'a', 'an', 'the', 'this', 'that', 'these', 'those', 'every', 'each', 'all', 'any', 'some', 'no', 'none',
+  'my', 'your', 'his', 'her', 'its', 'our', 'their', 'me', 'you', 'him', 'us', 'them', 'it', 'least', 'most',
+  'everyone', 'everybody', 'anyone', 'anybody', 'nobody', 'everything', 'anything', 'nothing', 'something',
+  'always', 'never', 'again', 'last', 'next', 'first', 'once', 'home', 'work', 'school', 'bed', 'night',
+]);
+
 function scanPlaces(c: Collector, folded: string, kidNames: readonly string[]): void {
   const stopWords = new Set([
     ...FULL_WEEKDAYS,
@@ -155,10 +163,17 @@ function scanPlaces(c: Collector, folded: string, kidNames: readonly string[]): 
     ...SHORT_MONTHS,
     ...kidNames.map((name) => foldQuotes(name.trim()).toLowerCase()),
   ]);
-  // A place never starts with (and stops before) a weekday, month, kid name or "I"; plurals and possessives count.
+  // A place never starts with (and stops before) a weekday, month, kid name, "I", a pronoun or determiner,
+  // or a shouted common word; plurals and possessives count.
   const isStopWord = (word: string) => {
     const lower = word.toLowerCase().replace(/'s$/, '');
-    return word === 'I' || word.startsWith("I'") || stopWords.has(lower) || stopWords.has(lower.replace(/s$/, ''));
+    return (
+      word === 'I' ||
+      word.startsWith("I'") ||
+      COMMON_WORDS.has(lower) ||
+      stopWords.has(lower) ||
+      stopWords.has(lower.replace(/s$/, ''))
+    );
   };
   for (const m of folded.matchAll(PLACE_RE)) {
     const phrase = m[1]!;

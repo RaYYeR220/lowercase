@@ -3,7 +3,9 @@
   "private": true,
   "workspaces": ["shared", "web", "functions"],
   "scripts": {
-    "test": "npm run test --workspaces --if-present"
+    "test": "npm run test:eval && npm run test --workspaces --if-present",
+    "test:eval": "vitest run --config eval/vitest.config.mjs",
+    "eval:render": "node eval/render.mjs"
   },
   "engines": { "node": ">=22" }
 }

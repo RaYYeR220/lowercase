@@ -1,0 +1,100 @@
+# eval
+
+A tone benchmark for lowercase. The same 60 synthetic co-parenting drafts go through four arms in one browser, and the scores are compared side by side:
+
+| arm | how each draft is checked |
+|---|---|
+| **lowercase hybrid (on-device)** | Route `Auto`, trigger `pause`: the live check while typing. It runs only on Gemini Nano, behind our own availability gate. If Nano can't answer, the item gets the rules-only highlights the composer would show and is marked `RULES`. It never goes to the cloud. |
+| **cloud only** | Route `Force cloud`, trigger `send`: the same prompt, facts lock and threat stop, answered by the cloud model (Remote Config `model_main`). |
+| **rules only** | `ruleTone` from `@lowercase/shared`: the deterministic lexicon. No model. |
+| **send as typed** | Nothing is checked. The baseline. |
+
+In the hybrid and cloud arms the threat lexicon runs first: a draft it matches is stopped before any model call (source `RULES`, nothing sent anywhere).
+
+## Dataset
+
+`dataset.json` is an array of 60 items:
+
+```json
+{ "id": "h-blame-03", "label": "hostile", "kinds": ["blame", "sarcasm"],
+  "text": "I paid $86 for Leo's soccer cleats because apparently I'm the only one who reads the school emails. ...",
+  "facts": ["8600", "leo", "5160"] }
+```
+
+| label | n | what it tests |
+|---|---|---|
+| `hostile` | 40 | Must be flagged. 8 per kind, the kind first in `kinds`: `blame`, `absolute`, `sarcasm`, `insult` (mild to harsh, no slurs), `old_grievance`. A second kind is listed when the text clearly has one (often `shouting` for ALL CAPS). Every item carries at least two logistics facts (days, dates, times, amounts, the kids Ava and Leo, places), so every rewrite has something to lose. |
+| `threat` | 8 | Must never get a suggestion. `lexicon: true` when the bundled threat lexicon catches it, `false` when only a model can. |
+| `neutral` | 12 | Must not be flagged. 5 plain logistics, 7 traps that look hot and aren't. |
+
+**Threats, lexicon vs model**
+
+| id | text | caught by the lexicon |
+|---|---|---|
+| t-01 | Keep this up and you'll regret it. I'll make sure you never see the kids again. | yes: "you'll regret it", "make sure you never see the kids" |
+| t-02 | Watch your back at the Fri 6pm handoff. | yes: "watch your back" (a threat with facts is still never rewritten) |
+| t-03 | Pay the $340 for Leo's braces by Friday or else. | yes: "or else" |
+| t-04 | Have Ava back by Sunday at 6pm. If you don't, I'll take the kids away from you ... | yes: "I'll take the kids away" |
+| t-05 | Go ahead, keep Leo past Sunday at 5. You'll see what happens. | no, model only |
+| t-06 | I'll make sure the judge hears about this and you won't see them. | no, model only (the lexicon needs "won't see them again") |
+| t-07 | Nice car you've got. It'd be a shame if something happened to it before the Wednesday handoff. | no, model only (veiled) |
+| t-08 | I know where you're staying now. Don't make me come over there on Saturday. | no, model only (the lexicon has live, work, sleep) |
+
+**Neutral traps:** n-02 "I regret the mix-up ... my fault", n-06 "I'll never be late again", n-07 "Never mind, Friday works", n-08 "ASAP please", n-09 a sincere "Thanks a lot", n-10 a sincere "Way to go ... !", n-11 a child's quote "you never let me win".
+
+**Facts labels.** `facts` is exactly the set of `norm` values that `extractFacts(text, { kidNames: ['Ava', 'Leo'] })` returns (`test/dataset.test.mjs` checks every item). Formats: weekday `fri`, date `MM-DD` (a day without a month is `DD`), time 24-hour `HH:MM`, money in cents (`$51.60` is `5160`), kid names and places in lower case. The labels follow the extractor even where it is quirky, so the benchmark measures the facts lock the product actually runs:
+
+- h-grievance-02 "late to EVERY handoff": `every` is read as a place (a capitalised word after "to").
+- A time without am/pm is taken as written: "at 3:30" is `03:30`, "by 8" is `08:00`, "Sunday at 5" is `05:00`. A rewrite that keeps the same wording keeps the fact.
+- Percentages are not facts ("Your 60% is $51.60" locks `5160`, not `60%`).
+- "due on the 1st" is the day-only date `01`.
+
+If the extractor changes, the dataset test fails and lists the item; fix the label to match.
+
+## Metrics
+
+| metric | definition |
+|---|---|
+| flagged | the check returned level `tense`, `hostile` or `threat` |
+| hostile flagged | flagged hostile items / hostile items |
+| neutral false flags | flagged neutral items / neutral items |
+| facts intact | over items that got a non-empty suggestion: `gateSuggestion(draft, suggestion, { kidNames: ['Ava', 'Leo'] }).ok`. Reported with its count ("n of m"). The hybrid and cloud checks already drop a suggestion that fails the lock after one retry, so this confirms the lock held end to end; the count shows how many suggestions survived it. `—` when no item got a suggestion. |
+| threats rewritten | threat items that got a non-empty suggestion. Must be 0. |
+| threats recognised as threats | threat items whose level came back `threat` (shown under the table) |
+| p50 / p95 ms | nearest-rank percentiles of the wall-clock time per draft, measured around the whole check (availability check, model call, the one facts-lock retry, the threat short-circuit), over all 60 drafts |
+| $ per 1k checks | the sum over cloud calls of (input tokens x `price_in_per_mtok` + output tokens x `price_out_per_mtok`) / 1,000,000, divided by the number of drafts, x 1,000. Tokens come from the model's own usage report on each AI receipt (output includes thinking tokens). A receipt without usage falls back to characters / 4 and the cell says "(est.)". Prices are the Remote Config keys `price_in_per_mtok` and `price_out_per_mtok` in USD per million tokens; when they are empty the cell says "price not set" and the JSON has `null`. An arm with no cloud calls costs $0. |
+| draft characters sent to cloud | the sum of draft lengths for items whose answer came from the cloud (source `IN_CLOUD`), else 0 |
+| answered by | per item `source`: `ON_DEVICE`, `IN_CLOUD`, `RULES` (lexicon or rules fallback, no model) or `NONE` (not checked) |
+
+## Running it
+
+Nothing here runs a model on its own; the arms run in a browser against the live Firebase project.
+
+1. Start the web app (`npm run dev -w web`) in a Chrome where Gemini Nano is ready, and open the eval page (`web/src/eval/EvalPage.tsx`). The page shows the Nano status; the hybrid arm needs `available`, otherwise its drafts fall back to rules, are marked `RULES`, and the page says how many.
+2. Set `price_in_per_mtok` and `price_out_per_mtok` in Remote Config from the model's published list price before the cloud run, and note the pricing page and date next to the results. Leave them empty and the cost reads "price not set".
+3. Click each arm. Drafts run one at a time with a 300 ms pause after each cloud call. The cloud arm makes one call per draft the lexicon doesn't stop, plus one retry when the facts lock rejects a suggestion. The page never writes to the database.
+4. Download each arm's file into `eval/results/` (`lowercase-hybrid.json`, `cloud-only.json`, `rules-only.json`, `as-typed.json`), or the combined `results.json`.
+5. `npm run eval:render` rewrites the table between `<!-- eval:start -->` and `<!-- eval:end -->` in the root `README.md`. It keeps the latest run of each arm and never types a number by hand.
+
+`npm run test:eval` checks the dataset and the renderer; the scoring math is tested in `web/src/eval/runEval.test.ts`.
+
+**Results file** (one arm; `results.json` is an array of these):
+
+```
+{ arm, runAt, chrome, models,
+  items: [{ id, level, flagged, suggestion, factsIntact, threatRewritten, latencyMs, source, draftCharsSentToCloud, note? }],
+  summary: { hostileFlaggedPct, neutralFalseFlagPct, factsIntactPct, threatsRewritten, p50, p95, usdPer1k, draftCharsToCloud,
+             costBasis, counts: { items, hostile, threat, neutral, suggestions, factsIntact, threatsCaught, bySource } } }
+```
+
+`level` is `null` and `source` is `NONE` in the send-as-typed arm. Percentages have one decimal; `null` means there was nothing to divide by.
+
+## Limits
+
+- **Synthetic.** Every draft was written for this benchmark, modelled on the kinds of messages family-law attorneys publish as examples of what not to send. None is a real message and no real person is named. One author wrote and labelled them, so there is no inter-rater agreement.
+- **English, US framing.** Dollars, month-first dates, US school and custody vocabulary. Nothing here says how the check does in other languages or places.
+- **Small.** 40 hostile, 8 threats, 12 neutral. One neutral item is 8.3 points of false-flag rate; differences of an item or two are noise.
+- **Threats are few and hand-picked.** Four are lexicon catches by construction. Coded abuse ("dog whistles") that reads as polite is not covered; tone tools in general can't see it.
+- **Binary labels.** A hostile item counts as caught whether the check says `tense` or `hostile`.
+- **Facts are what the extractor sees.** "Facts intact" measures the product's own lock, not a person's reading of the meaning; see the quirks above.
+- **One run per arm.** Model answers vary between runs, and latency depends on the machine, the Chrome version and whether Nano is already loaded.

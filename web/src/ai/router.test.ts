@@ -108,6 +108,13 @@ describe('runModel', () => {
     expect(r).toMatchObject({ source: 'ON_DEVICE', model: 'gemini-nano', leftDevice: null, data: { a: 1 } });
   });
 
+  test('the receipt records billed tokens, thinking included', async () => {
+    setOverride('force-cloud');
+    queue({ text: '{"a":1}', usage: { promptTokenCount: 120, candidatesTokenCount: 40, thoughtsTokenCount: 15, totalTokenCount: 175 } });
+    await runModel(spec, 'hi');
+    expect(receipts.list()[0].usage).toEqual({ inputTokens: 120, outputTokens: 55 });
+  });
+
   test('malformed JSON gives no data and a note', async () => {
     queue({ text: 'not json at all' });
     const r = await runModel(spec, 'hi');

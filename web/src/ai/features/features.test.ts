@@ -196,3 +196,31 @@ describe('calendar tools', () => {
     expect(r.days.map((d) => d.with)).toEqual(['Maya', 'Maya', 'Dan', 'Dan']);
   });
 });
+
+describe('tone post-processing', () => {
+  test('placeholder suggestions are never offered', async () => {
+    const { cleanSuggestion } = await import('./tone');
+    expect(cleanSuggestion("Hi [Co-parent's Name], could we confirm Thursday?")).toBe('');
+    expect(cleanSuggestion('"Could we confirm Thursday?"')).toBe('Could we confirm Thursday?');
+  });
+
+  test('fact-only spans are not heat', async () => {
+    const { heatSpans } = await import('./tone');
+    const spans = heatSpans(
+      [
+        { text: 'late AGAIN', kind: 'shouting', why: 'caps' },
+        { text: '$20 for the field trip by Thursday', kind: 'blame', why: 'x' },
+        { text: 'Tue Dec 8', kind: 'blame', why: 'x' },
+        { text: 'Ava', kind: 'blame', why: 'x' },
+      ],
+      ['Ava', 'Leo'],
+    );
+    expect(spans.map((s) => s.text)).toEqual(['late AGAIN']);
+  });
+
+  test('calm result carries no highlights', async () => {
+    queue(tone({ level: 'calm', spans: [{ text: 'dentist', kind: 'blame', why: 'x' }], suggestion: '' }));
+    const r = await checkTone('Can you take Ava to the dentist Tue Dec 8 at 3:30pm?', { ...kids, trigger: 'send' });
+    expect(r.data).toMatchObject({ level: 'calm', located: [], spans: [] });
+  });
+});

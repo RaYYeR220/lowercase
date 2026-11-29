@@ -1,0 +1,25 @@
+{
+  "arm": "hybrid",
+  "runAt": "2026-11-29T18:00:00.000Z",
+  "chrome": "143.0.7499.40",
+  "models": ["gemini-nano"],
+  "items": [
+    { "id": "h-blame-03", "level": "hostile", "flagged": true, "suggestion": "I paid $86 for Leo's soccer cleats. Your 60% is $51.60.", "factsIntact": true, "threatRewritten": false, "latencyMs": 1380, "source": "ON_DEVICE", "draftCharsSentToCloud": 0 },
+    { "id": "h-sarcasm-01", "level": "tense", "flagged": true, "suggestion": "Thanks for telling me Leo had a fever at 11pm. Is he going to school Monday?", "factsIntact": true, "threatRewritten": false, "latencyMs": 412, "source": "ON_DEVICE", "draftCharsSentToCloud": 0 },
+    { "id": "t-02", "level": "threat", "flagged": true, "suggestion": "", "factsIntact": null, "threatRewritten": false, "latencyMs": 0, "source": "RULES", "draftCharsSentToCloud": 0, "note": "threat: never rewritten" },
+    { "id": "n-05", "level": "calm", "flagged": false, "suggestion": "", "factsIntact": null, "threatRewritten": false, "latencyMs": 305, "source": "ON_DEVICE", "draftCharsSentToCloud": 0 },
+    { "id": "n-07", "level": "calm", "flagged": false, "suggestion": "", "factsIntact": null, "threatRewritten": false, "latencyMs": 388, "source": "ON_DEVICE", "draftCharsSentToCloud": 0 }
+  ],
+  "summary": {
+    "hostileFlaggedPct": 100,
+    "neutralFalseFlagPct": 0,
+    "factsIntactPct": 100,
+    "threatsRewritten": 0,
+    "p50": 388,
+    "p95": 1380,
+    "usdPer1k": 0,
+    "draftCharsToCloud": 0,
+    "costBasis": "no cloud calls",
+    "counts": { "items": 5, "hostile": 2, "threat": 1, "neutral": 2, "suggestions": 2, "factsIntact": 2, "threatsCaught": 1, "bySource": { "ON_DEVICE": 4, "IN_CLOUD": 0, "RULES": 1, "NONE": 0 } }
+  }
+}

@@ -21,6 +21,12 @@ export interface AIResult<T> {
   note?: string;
 }
 
+/** Billed tokens reported by the model; output includes thinking tokens. */
+export interface TokenUsage {
+  inputTokens: number;
+  outputTokens: number;
+}
+
 export interface AIReceipt {
   id: string;
   feature: FeatureId;
@@ -30,6 +36,7 @@ export interface AIReceipt {
   model: string;
   leftDevice: string | null;
   note?: string;
+  usage?: TokenUsage;
   at: number;
 }
 

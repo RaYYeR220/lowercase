@@ -1,9 +1,9 @@
-import { getGenerativeModel, InferenceMode, type GenerativeModel, type Part } from 'firebase/ai';
+import { getGenerativeModel, InferenceMode, type GenerativeModel, type Part, type UsageMetadata } from 'firebase/ai';
 import { ai } from '../firebase';
 import { cfg, cfgBool, type ConfigKey } from '../config/rc';
 import { onDeviceStatus } from './availability';
 import { receipts } from './receipts';
-import type { AIResult, DeviceStatus, FeatureId, RequestedMode, RouteOverride, Source } from './types';
+import type { AIResult, DeviceStatus, FeatureId, RequestedMode, RouteOverride, Source, TokenUsage } from './types';
 
 // ---------- route override (the "under the hood" switch) ----------
 
@@ -154,6 +154,14 @@ function sourceOf(raw: unknown, mode: RequestedMode): Source {
   return mode === 'only_on_device' ? 'ON_DEVICE' : 'IN_CLOUD';
 }
 
+function usageOf(meta: UsageMetadata | undefined): TokenUsage | undefined {
+  if (!meta) return undefined;
+  return {
+    inputTokens: meta.promptTokenCount ?? 0,
+    outputTokens: (meta.candidatesTokenCount ?? 0) + (meta.thoughtsTokenCount ?? 0),
+  };
+}
+
 function shortError(e: unknown): string {
   const msg = e instanceof Error ? e.message : String(e);
   return msg.replace(/^\s*\[[^\]]*\]\s*/, '').slice(0, 140);
@@ -169,6 +177,7 @@ export async function runModel<T>(spec: CallSpec, prompt: string): Promise<AIRes
   const route = resolveRoute({ requested, override, device, cloudBlocked: cloudBlocked() });
   const t0 = performance.now();
 
+  let usage: TokenUsage | undefined;
   const finish = (r: AIResult<T>): AIResult<T> => {
     receipts.add({
       feature: spec.feature,
@@ -178,6 +187,7 @@ export async function runModel<T>(spec: CallSpec, prompt: string): Promise<AIRes
       model: r.model,
       leftDevice: r.leftDevice,
       note: r.note,
+      usage,
     });
     return r;
   };
@@ -194,6 +204,7 @@ export async function runModel<T>(spec: CallSpec, prompt: string): Promise<AIRes
   try {
     const result = await model.generateContent(parts);
     const latencyMs = Math.round(performance.now() - t0);
+    usage = usageOf(result.response.usageMetadata);
     const source = sourceOf(result.response.inferenceSource, route.mode);
     const modelLabel = source === 'ON_DEVICE' ? 'gemini-nano' : name;
     const leftDevice = source === 'IN_CLOUD' ? spec.uploadDescription : null;

@@ -19,6 +19,26 @@ export interface ToneContext {
 }
 
 const LEVELS = new Set(['calm', 'tense', 'hostile', 'threat']);
+const PLACEHOLDER = /\[[^\]]{1,40}\]|\{[^}]{1,40}\}/;
+
+/** A suggestion is only offered when it can be sent as is: no template placeholders. */
+export function cleanSuggestion(s: unknown): string {
+  const t = typeof s === 'string' ? s.trim().replace(/^"|"$/g, '') : '';
+  return PLACEHOLDER.test(t) ? '' : t;
+}
+
+/**
+ * Hot phrases only. A span that carries a fact (a day, a time, an amount, a child) stays only when
+ * the rules also find heat in it, so logistics are never underlined as hostility.
+ */
+export function heatSpans(spans: ToneResult['spans'], kidNames: string[]): ToneResult['spans'] {
+  return spans.filter((s) => {
+    if (!s || typeof s.text !== 'string' || !s.text.trim()) return false;
+    if (s.kind === 'threat') return true;
+    if (extractFacts(s.text, { kidNames }).length === 0) return true;
+    return ruleTone(s.text).spans.length > 0;
+  });
+}
 
 function wellFormed(r: unknown): r is ToneResult {
   if (!r || typeof r !== 'object') return false;
@@ -66,13 +86,17 @@ export async function checkTone(draft: string, ctx: ToneContext): Promise<AIResu
   if (!first.data) return { ...first, data: null };
   if (!wellFormed(first.data)) return { ...first, data: null, note: 'unreadable answer' };
 
-  const result: ToneResult = { ...first.data, suggestion: (first.data.suggestion ?? '').trim() };
+  const spans = heatSpans(first.data.spans, ctx.kidNames);
+  const result: ToneResult = { ...first.data, spans, suggestion: cleanSuggestion(first.data.suggestion) };
   if (result.level === 'threat' || detectThreat(result.suggestion, lexicon).threat) {
-    return { ...first, data: { ...threatResult(draft), spans: result.spans, located: locateSpans(draft, result.spans) } };
+    return { ...first, data: { ...threatResult(draft), spans, located: locateSpans(draft, spans) } };
   }
 
-  const located = locateSpans(draft, result.spans);
-  if (result.level === 'calm' || !result.suggestion || result.suggestion === draft.trim()) {
+  if (result.level === 'calm') {
+    return { ...first, data: { ...result, spans: [], suggestion: '', located: [], gate: { ok: true, missing: [] } } };
+  }
+  const located = locateSpans(draft, spans);
+  if (!result.suggestion || result.suggestion === draft.trim()) {
     return { ...first, data: { ...result, suggestion: '', located, gate: { ok: true, missing: [] } } };
   }
 
@@ -85,7 +109,7 @@ export async function checkTone(draft: string, ctx: ToneContext): Promise<AIResu
     { ...spec, maxOutputTokens: 600 },
     `Message:\n${draft}\n\nThe rewrite must include each of these exactly: ${mustKeep.join('; ')}.`,
   );
-  const retrySuggestion = wellFormed(retry.data) ? (retry.data.suggestion ?? '').trim() : '';
+  const retrySuggestion = wellFormed(retry.data) ? cleanSuggestion(retry.data.suggestion) : '';
   if (retrySuggestion && !detectThreat(retrySuggestion, lexicon).threat) {
     gate = gateSuggestion(draft, retrySuggestion, { kidNames: ctx.kidNames });
     if (gate.ok) {

@@ -5,6 +5,7 @@ export interface FakeReply {
   text: string;
   source?: 'on_device' | 'in_cloud';
   throws?: Error;
+  usage?: { promptTokenCount: number; candidatesTokenCount: number; thoughtsTokenCount?: number; totalTokenCount: number };
 }
 
 export const calls: { mode: string; prompt: unknown; params: Record<string, unknown> }[] = [];
@@ -29,6 +30,7 @@ export function fakeGetGenerativeModel(_ai: unknown, params: Record<string, unkn
       response: {
         text: () => next.text,
         inferenceSource: next.source ?? (mode === 'only_on_device' ? 'on_device' : 'in_cloud'),
+        usageMetadata: next.usage,
         functionCalls: () => undefined,
       },
     };

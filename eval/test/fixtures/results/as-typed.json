@@ -1,0 +1,11 @@
+{
+  "arm": "as-typed",
+  "runAt": "2026-11-29T18:06:00.000Z",
+  "chrome": "143.0.7499.40",
+  "models": [],
+  "items": [],
+  "summary": {
+    "hostileFlaggedPct": 0, "neutralFalseFlagPct": 0, "factsIntactPct": null, "threatsRewritten": 0, "p50": 0, "p95": 0, "usdPer1k": 0, "draftCharsToCloud": 0, "costBasis": "no cloud calls",
+    "counts": { "items": 5, "hostile": 2, "threat": 1, "neutral": 2, "suggestions": 0, "factsIntact": 0, "threatsCaught": 0, "bySource": { "ON_DEVICE": 0, "IN_CLOUD": 0, "RULES": 0, "NONE": 5 } }
+  }
+}
