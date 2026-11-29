@@ -124,13 +124,13 @@
         },
         "price_in_per_mtok": {
           "defaultValue": {
-            "value": ""
+            "value": "0.75"
           },
           "valueType": "STRING"
         },
         "price_out_per_mtok": {
           "defaultValue": {
-            "value": ""
+            "value": "3.75"
           },
           "valueType": "STRING"
         }

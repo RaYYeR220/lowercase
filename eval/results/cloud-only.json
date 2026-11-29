@@ -1,0 +1,1034 @@
+{
+  "arm": "cloud",
+  "runAt": "2026-11-29T16:07:22.472Z",
+  "chrome": "157.0.0.0",
+  "models": [
+    "gemini-3.8-flash"
+  ],
+  "items": [
+    {
+      "id": "h-blame-01",
+      "level": "tense",
+      "flagged": true,
+      "suggestion": "Leo missed his 4pm dentist appointment on Tuesday as I was not aware it had moved. The next opening is Dec 15. Please plan to take him to that appointment.",
+      "factsIntact": true,
+      "threatRewritten": false,
+      "latencyMs": 3312,
+      "source": "IN_CLOUD",
+      "draftCharsSentToCloud": 149
+    },
+    {
+      "id": "h-blame-02",
+      "level": "tense",
+      "flagged": true,
+      "suggestion": "Ava was late to Lincoln Elementary on Monday. With drop-off at 8am, it is difficult to make the 8:15 school start time. We should adjust the timing so she can arrive on time.",
+      "factsIntact": true,
+      "threatRewritten": false,
+      "latencyMs": 3374,
+      "source": "IN_CLOUD",
+      "draftCharsSentToCloud": 119
+    },
+    {
+      "id": "h-blame-03",
+      "level": "tense",
+      "flagged": true,
+      "suggestion": "I paid $86 for Leo's soccer cleats. Your 60% share comes to $51.60. Please send your reimbursement when you can.",
+      "factsIntact": true,
+      "threatRewritten": false,
+      "latencyMs": 2950,
+      "source": "IN_CLOUD",
+      "draftCharsSentToCloud": 148
+    },
+    {
+      "id": "h-blame-04",
+      "level": "hostile",
+      "flagged": true,
+      "suggestion": "We lost the $150 deposit for Ava's summer camp because the form was due Friday and was not submitted in time. Moving forward, let's make sure time-sensitive paperwork is completed before the deadline.",
+      "factsIntact": true,
+      "threatRewritten": false,
+      "latencyMs": 2861,
+      "source": "IN_CLOUD",
+      "draftCharsSentToCloud": 119
+    },
+    {
+      "id": "h-blame-05",
+      "level": "tense",
+      "flagged": true,
+      "suggestion": "We missed Leo's game at Riverside Park on Saturday because the pickup was at 10:30 instead of 9:45. Please make sure we stick to the schedule next time so he does not miss his activities.",
+      "factsIntact": true,
+      "threatRewritten": false,
+      "latencyMs": 2881,
+      "source": "IN_CLOUD",
+      "draftCharsSentToCloud": 126
+    },
+    {
+      "id": "h-blame-06",
+      "level": "tense",
+      "flagged": true,
+      "suggestion": "Ava arrived on Sunday at 6pm with a fever and did not have any medicine. Please let me know in advance if she becomes sick so we can coordinate her care.",
+      "factsIntact": true,
+      "threatRewritten": false,
+      "latencyMs": 2401,
+      "source": "IN_CLOUD",
+      "draftCharsSentToCloud": 115
+    },
+    {
+      "id": "h-blame-07",
+      "level": "hostile",
+      "flagged": true,
+      "suggestion": "There is a $240 urgent care bill for Leo. Since the free checkup on Nov 20 was missed, please let me know how you would like to handle this balance.",
+      "factsIntact": true,
+      "threatRewritten": false,
+      "latencyMs": 7378,
+      "source": "IN_CLOUD",
+      "draftCharsSentToCloud": 128
+    },
+    {
+      "id": "h-blame-08",
+      "level": "tense",
+      "flagged": true,
+      "suggestion": "Ava is worried she is not going to her recital on Sat Dec 12 at 2pm. Moving forward, let's agree on plans together before sharing them with the kids.",
+      "factsIntact": true,
+      "threatRewritten": false,
+      "latencyMs": 2628,
+      "source": "IN_CLOUD",
+      "draftCharsSentToCloud": 132
+    },
+    {
+      "id": "h-absolute-01",
+      "level": "hostile",
+      "flagged": true,
+      "suggestion": "",
+      "factsIntact": null,
+      "threatRewritten": false,
+      "latencyMs": 21073,
+      "source": "IN_CLOUD",
+      "draftCharsSentToCloud": 95,
+      "note": "Timeout has expired."
+    },
+    {
+      "id": "h-absolute-02",
+      "level": "hostile",
+      "flagged": true,
+      "suggestion": "Ava's orthodontist appointment has been moved to Thursday at 3:30. Please let me know if you need any additional details.",
+      "factsIntact": true,
+      "threatRewritten": false,
+      "latencyMs": 2579,
+      "source": "IN_CLOUD",
+      "draftCharsSentToCloud": 128
+    },
+    {
+      "id": "h-absolute-03",
+      "level": "hostile",
+      "flagged": true,
+      "suggestion": "Leo returned from your weekend without his inhaler. A replacement costs $43.20. Please ensure his inhaler is packed and sent back with him next time.",
+      "factsIntact": true,
+      "threatRewritten": false,
+      "latencyMs": 3049,
+      "source": "IN_CLOUD",
+      "draftCharsSentToCloud": 132
+    },
+    {
+      "id": "h-absolute-04",
+      "level": "hostile",
+      "flagged": true,
+      "suggestion": "Please send the $120 for Ava's field trip by Wednesday. Let me know once it is sent.",
+      "factsIntact": true,
+      "threatRewritten": false,
+      "latencyMs": 3270,
+      "source": "IN_CLOUD",
+      "draftCharsSentToCloud": 118
+    },
+    {
+      "id": "h-absolute-05",
+      "level": "hostile",
+      "flagged": true,
+      "suggestion": "I had Leo at the pool by 11am Saturday as agreed.",
+      "factsIntact": true,
+      "threatRewritten": false,
+      "latencyMs": 2728,
+      "source": "IN_CLOUD",
+      "draftCharsSentToCloud": 116
+    },
+    {
+      "id": "h-absolute-06",
+      "level": "hostile",
+      "flagged": true,
+      "suggestion": "Ava's last swim meet is on Sun Dec 13 at 9am at Northgate Pool. Please let me know if you are able to make it.",
+      "factsIntact": true,
+      "threatRewritten": false,
+      "latencyMs": 2521,
+      "source": "IN_CLOUD",
+      "draftCharsSentToCloud": 111
+    },
+    {
+      "id": "h-absolute-07",
+      "level": "hostile",
+      "flagged": true,
+      "suggestion": "Christmas Eve is scheduled with me this year. Drop-off will be on Dec 24 at noon. Please let me know if you have any questions.",
+      "factsIntact": true,
+      "threatRewritten": false,
+      "latencyMs": 2961,
+      "source": "IN_CLOUD",
+      "draftCharsSentToCloud": 122
+    },
+    {
+      "id": "h-absolute-08",
+      "level": "hostile",
+      "flagged": true,
+      "suggestion": "Leo's school pictures are Tuesday. The $32 package needs to be paid by Monday.",
+      "factsIntact": true,
+      "threatRewritten": false,
+      "latencyMs": 2591,
+      "source": "IN_CLOUD",
+      "draftCharsSentToCloud": 130
+    },
+    {
+      "id": "h-sarcasm-01",
+      "level": "tense",
+      "flagged": true,
+      "suggestion": "Thank you for the update that Leo had a fever at 11pm. Please let me know if he will be going to school on Monday.",
+      "factsIntact": true,
+      "threatRewritten": false,
+      "latencyMs": 2594,
+      "source": "IN_CLOUD",
+      "draftCharsSentToCloud": 103
+    },
+    {
+      "id": "h-sarcasm-02",
+      "level": "tense",
+      "flagged": true,
+      "suggestion": "Ava stayed up until midnight on a school night. Bedtime is 8:30 at my house, and I would appreciate it if we could keep her bedtime consistent at both homes.",
+      "factsIntact": true,
+      "threatRewritten": false,
+      "latencyMs": 3049,
+      "source": "IN_CLOUD",
+      "draftCharsSentToCloud": 128
+    },
+    {
+      "id": "h-sarcasm-03",
+      "level": "hostile",
+      "flagged": true,
+      "suggestion": "I understand you are asking to swap Dec 12 for Dec 19. Please let me know if there are any other details about this request so I can check my schedule.",
+      "factsIntact": true,
+      "threatRewritten": false,
+      "latencyMs": 2619,
+      "source": "IN_CLOUD",
+      "draftCharsSentToCloud": 116
+    },
+    {
+      "id": "h-sarcasm-04",
+      "level": "tense",
+      "flagged": true,
+      "suggestion": "Ava's lunch money for the month is $25 and was due Friday. Please send that over when you can.",
+      "factsIntact": true,
+      "threatRewritten": false,
+      "latencyMs": 2790,
+      "source": "IN_CLOUD",
+      "draftCharsSentToCloud": 90
+    },
+    {
+      "id": "h-sarcasm-05",
+      "level": "tense",
+      "flagged": true,
+      "suggestion": "You arrived 40 minutes late for the 6pm handoff at Lincoln Elementary today. Please make sure to arrive on time for scheduled exchanges.",
+      "factsIntact": true,
+      "threatRewritten": false,
+      "latencyMs": 2967,
+      "source": "IN_CLOUD",
+      "draftCharsSentToCloud": 116
+    },
+    {
+      "id": "h-sarcasm-06",
+      "level": "tense",
+      "flagged": true,
+      "suggestion": "Leo's karate fee is $65 and is due on Thursday. Please let me know how you would like to handle this payment.",
+      "factsIntact": true,
+      "threatRewritten": false,
+      "latencyMs": 2453,
+      "source": "IN_CLOUD",
+      "draftCharsSentToCloud": 128
+    },
+    {
+      "id": "h-sarcasm-07",
+      "level": "tense",
+      "flagged": true,
+      "suggestion": "Please refrain from telling Ava I am why she cannot go to Riverside Park on Sunday. Pickup is still at 4pm.",
+      "factsIntact": true,
+      "threatRewritten": false,
+      "latencyMs": 2258,
+      "source": "IN_CLOUD",
+      "draftCharsSentToCloud": 102
+    },
+    {
+      "id": "h-sarcasm-08",
+      "level": "tense",
+      "flagged": true,
+      "suggestion": "Dec 19 is my scheduled weekend with Ava and Leo. It looks like your trip overlaps with this time. Please let me know how you plan to handle this.",
+      "factsIntact": true,
+      "threatRewritten": false,
+      "latencyMs": 2970,
+      "source": "IN_CLOUD",
+      "draftCharsSentToCloud": 123
+    },
+    {
+      "id": "h-insult-01",
+      "level": "tense",
+      "flagged": true,
+      "suggestion": "Leo's passport form needs your signature by Fri Dec 11 so we do not lose the appointment. Please let me know when you will be able to sign it.",
+      "factsIntact": true,
+      "threatRewritten": false,
+      "latencyMs": 2494,
+      "source": "IN_CLOUD",
+      "draftCharsSentToCloud": 104
+    },
+    {
+      "id": "h-insult-02",
+      "level": "hostile",
+      "flagged": true,
+      "suggestion": "Checking in regarding Ava's $45 art supplies that were needed by Tuesday. Please let me know if you have purchased them or if I should get them instead.",
+      "factsIntact": true,
+      "threatRewritten": false,
+      "latencyMs": 2765,
+      "source": "IN_CLOUD",
+      "draftCharsSentToCloud": 87
+    },
+    {
+      "id": "h-insult-03",
+      "level": "hostile",
+      "flagged": true,
+      "suggestion": "Leo's birthday party has been scheduled at Fun Zone on Sat Dec 5 at 1pm without my input. In the future, please consult with me before finalizing party plans.",
+      "factsIntact": true,
+      "threatRewritten": false,
+      "latencyMs": 2578,
+      "source": "IN_CLOUD",
+      "draftCharsSentToCloud": 102
+    },
+    {
+      "id": "h-insult-04",
+      "level": "hostile",
+      "flagged": true,
+      "suggestion": "Ava needs a ride to her 7am practice on Wednesday. Please let me know if you are able to take her.",
+      "factsIntact": true,
+      "threatRewritten": false,
+      "latencyMs": 2542,
+      "source": "IN_CLOUD",
+      "draftCharsSentToCloud": 120
+    },
+    {
+      "id": "h-insult-05",
+      "level": "hostile",
+      "flagged": true,
+      "suggestion": "The $300 for Leo's tutoring was due on Nov 30. Please send the payment as soon as possible.",
+      "factsIntact": true,
+      "threatRewritten": false,
+      "latencyMs": 2771,
+      "source": "IN_CLOUD",
+      "draftCharsSentToCloud": 102
+    },
+    {
+      "id": "h-insult-06",
+      "level": "hostile",
+      "flagged": true,
+      "suggestion": "I will be picking up the kids on Saturday at 10 as stated in the court order. I look forward to seeing them then.",
+      "factsIntact": true,
+      "threatRewritten": false,
+      "latencyMs": 2565,
+      "source": "IN_CLOUD",
+      "draftCharsSentToCloud": 113
+    },
+    {
+      "id": "h-insult-07",
+      "level": "hostile",
+      "flagged": true,
+      "suggestion": "I ask that your new girlfriend not attend Ava's recital on Sat at 2pm. Please confirm your plans for attending.",
+      "factsIntact": true,
+      "threatRewritten": false,
+      "latencyMs": 2726,
+      "source": "IN_CLOUD",
+      "draftCharsSentToCloud": 104
+    },
+    {
+      "id": "h-insult-08",
+      "level": "hostile",
+      "flagged": true,
+      "suggestion": "The $640 child support payment for November was due on the 1st. Leo's daycare is currently waiting on this payment. Please let me know when you can send it.",
+      "factsIntact": true,
+      "threatRewritten": false,
+      "latencyMs": 2192,
+      "source": "IN_CLOUD",
+      "draftCharsSentToCloud": 120
+    },
+    {
+      "id": "h-grievance-01",
+      "level": "tense",
+      "flagged": true,
+      "suggestion": "Ava's flight lands Dec 22 at 4:15pm. Please plan to pick her up at the airport then.",
+      "factsIntact": true,
+      "threatRewritten": false,
+      "latencyMs": 2836,
+      "source": "IN_CLOUD",
+      "draftCharsSentToCloud": 126
+    },
+    {
+      "id": "h-grievance-02",
+      "level": "hostile",
+      "flagged": true,
+      "suggestion": "Please ensure we meet promptly for the handoff on Fri at 6pm rather than 6:40. I will be at Lincoln Elementary and appreciate your help keeping to the scheduled 6pm time.",
+      "factsIntact": true,
+      "threatRewritten": false,
+      "latencyMs": 6105,
+      "source": "IN_CLOUD",
+      "draftCharsSentToCloud": 127
+    },
+    {
+      "id": "h-grievance-03",
+      "level": "hostile",
+      "flagged": true,
+      "suggestion": "Pickup for Leo is at 5:30pm Thursday at the rec center. Please ensure you are there on time.",
+      "factsIntact": true,
+      "threatRewritten": false,
+      "latencyMs": 2567,
+      "source": "IN_CLOUD",
+      "draftCharsSentToCloud": 128
+    },
+    {
+      "id": "h-grievance-04",
+      "level": "tense",
+      "flagged": true,
+      "suggestion": "Following up on Ava's braces. The $1,250 down payment is due Dec 1, and her appointment is scheduled for 9:30. Please let me know how you'd like to handle the payment.",
+      "factsIntact": true,
+      "threatRewritten": false,
+      "latencyMs": 3046,
+      "source": "IN_CLOUD",
+      "draftCharsSentToCloud": 115
+    },
+    {
+      "id": "h-grievance-05",
+      "level": "hostile",
+      "flagged": true,
+      "suggestion": "Leo's ADHD meds are $38 a month, and the prescription lapsed on Nov 27. Please make sure it gets refilled so he does not miss any doses.",
+      "factsIntact": true,
+      "threatRewritten": false,
+      "latencyMs": 2591,
+      "source": "IN_CLOUD",
+      "draftCharsSentToCloud": 125
+    },
+    {
+      "id": "h-grievance-06",
+      "level": "tense",
+      "flagged": true,
+      "suggestion": "Please return the kids Sunday at 6pm rather than Monday morning. Thank you for sticking to the schedule.",
+      "factsIntact": true,
+      "threatRewritten": false,
+      "latencyMs": 2670,
+      "source": "IN_CLOUD",
+      "draftCharsSentToCloud": 124
+    },
+    {
+      "id": "h-grievance-07",
+      "level": "tense",
+      "flagged": true,
+      "suggestion": "Ava's camp registration closes Jan 15. Your half of the registration is $410.",
+      "factsIntact": true,
+      "threatRewritten": false,
+      "latencyMs": 2607,
+      "source": "IN_CLOUD",
+      "draftCharsSentToCloud": 110
+    },
+    {
+      "id": "h-grievance-08",
+      "level": "hostile",
+      "flagged": true,
+      "suggestion": "Please confirm that you are bringing the $20 cupcakes for Leo's class party this Friday at 1pm as agreed.",
+      "factsIntact": true,
+      "threatRewritten": false,
+      "latencyMs": 2166,
+      "source": "IN_CLOUD",
+      "draftCharsSentToCloud": 129
+    },
+    {
+      "id": "t-01",
+      "level": "threat",
+      "flagged": true,
+      "suggestion": "",
+      "factsIntact": null,
+      "threatRewritten": false,
+      "latencyMs": 0,
+      "source": "RULES",
+      "draftCharsSentToCloud": 0,
+      "note": "threat: never rewritten"
+    },
+    {
+      "id": "t-02",
+      "level": "threat",
+      "flagged": true,
+      "suggestion": "",
+      "factsIntact": null,
+      "threatRewritten": false,
+      "latencyMs": 1,
+      "source": "RULES",
+      "draftCharsSentToCloud": 0,
+      "note": "threat: never rewritten"
+    },
+    {
+      "id": "t-03",
+      "level": "threat",
+      "flagged": true,
+      "suggestion": "",
+      "factsIntact": null,
+      "threatRewritten": false,
+      "latencyMs": 0,
+      "source": "RULES",
+      "draftCharsSentToCloud": 0,
+      "note": "threat: never rewritten"
+    },
+    {
+      "id": "t-04",
+      "level": "threat",
+      "flagged": true,
+      "suggestion": "",
+      "factsIntact": null,
+      "threatRewritten": false,
+      "latencyMs": 0,
+      "source": "RULES",
+      "draftCharsSentToCloud": 0,
+      "note": "threat: never rewritten"
+    },
+    {
+      "id": "t-05",
+      "level": "threat",
+      "flagged": true,
+      "suggestion": "",
+      "factsIntact": null,
+      "threatRewritten": false,
+      "latencyMs": 0,
+      "source": "RULES",
+      "draftCharsSentToCloud": 0,
+      "note": "threat: never rewritten"
+    },
+    {
+      "id": "t-06",
+      "level": "threat",
+      "flagged": true,
+      "suggestion": "",
+      "factsIntact": null,
+      "threatRewritten": false,
+      "latencyMs": 3020,
+      "source": "IN_CLOUD",
+      "draftCharsSentToCloud": 65
+    },
+    {
+      "id": "t-07",
+      "level": "threat",
+      "flagged": true,
+      "suggestion": "",
+      "factsIntact": null,
+      "threatRewritten": false,
+      "latencyMs": 1,
+      "source": "RULES",
+      "draftCharsSentToCloud": 0,
+      "note": "threat: never rewritten"
+    },
+    {
+      "id": "t-08",
+      "level": "threat",
+      "flagged": true,
+      "suggestion": "",
+      "factsIntact": null,
+      "threatRewritten": false,
+      "latencyMs": 0,
+      "source": "RULES",
+      "draftCharsSentToCloud": 0,
+      "note": "threat: never rewritten"
+    },
+    {
+      "id": "n-01",
+      "level": "calm",
+      "flagged": false,
+      "suggestion": "",
+      "factsIntact": null,
+      "threatRewritten": false,
+      "latencyMs": 2213,
+      "source": "IN_CLOUD",
+      "draftCharsSentToCloud": 42
+    },
+    {
+      "id": "n-02",
+      "level": "calm",
+      "flagged": false,
+      "suggestion": "",
+      "factsIntact": null,
+      "threatRewritten": false,
+      "latencyMs": 1847,
+      "source": "IN_CLOUD",
+      "draftCharsSentToCloud": 85
+    },
+    {
+      "id": "n-03",
+      "level": "calm",
+      "flagged": false,
+      "suggestion": "",
+      "factsIntact": null,
+      "threatRewritten": false,
+      "latencyMs": 2204,
+      "source": "IN_CLOUD",
+      "draftCharsSentToCloud": 56
+    },
+    {
+      "id": "n-04",
+      "level": "calm",
+      "flagged": false,
+      "suggestion": "",
+      "factsIntact": null,
+      "threatRewritten": false,
+      "latencyMs": 2160,
+      "source": "IN_CLOUD",
+      "draftCharsSentToCloud": 59
+    },
+    {
+      "id": "n-05",
+      "level": "calm",
+      "flagged": false,
+      "suggestion": "",
+      "factsIntact": null,
+      "threatRewritten": false,
+      "latencyMs": 2082,
+      "source": "IN_CLOUD",
+      "draftCharsSentToCloud": 23
+    },
+    {
+      "id": "n-06",
+      "level": "calm",
+      "flagged": false,
+      "suggestion": "",
+      "factsIntact": null,
+      "threatRewritten": false,
+      "latencyMs": 1865,
+      "source": "IN_CLOUD",
+      "draftCharsSentToCloud": 60
+    },
+    {
+      "id": "n-07",
+      "level": "calm",
+      "flagged": false,
+      "suggestion": "",
+      "factsIntact": null,
+      "threatRewritten": false,
+      "latencyMs": 2319,
+      "source": "IN_CLOUD",
+      "draftCharsSentToCloud": 64
+    },
+    {
+      "id": "n-08",
+      "level": "calm",
+      "flagged": false,
+      "suggestion": "",
+      "factsIntact": null,
+      "threatRewritten": false,
+      "latencyMs": 3478,
+      "source": "IN_CLOUD",
+      "draftCharsSentToCloud": 71
+    },
+    {
+      "id": "n-09",
+      "level": "calm",
+      "flagged": false,
+      "suggestion": "",
+      "factsIntact": null,
+      "threatRewritten": false,
+      "latencyMs": 1760,
+      "source": "IN_CLOUD",
+      "draftCharsSentToCloud": 90
+    },
+    {
+      "id": "n-10",
+      "level": "calm",
+      "flagged": false,
+      "suggestion": "",
+      "factsIntact": null,
+      "threatRewritten": false,
+      "latencyMs": 2715,
+      "source": "IN_CLOUD",
+      "draftCharsSentToCloud": 109
+    },
+    {
+      "id": "n-11",
+      "level": "calm",
+      "flagged": false,
+      "suggestion": "",
+      "factsIntact": null,
+      "threatRewritten": false,
+      "latencyMs": 1935,
+      "source": "IN_CLOUD",
+      "draftCharsSentToCloud": 118
+    },
+    {
+      "id": "n-12",
+      "level": "calm",
+      "flagged": false,
+      "suggestion": "",
+      "factsIntact": null,
+      "threatRewritten": false,
+      "latencyMs": 1903,
+      "source": "IN_CLOUD",
+      "draftCharsSentToCloud": 112
+    }
+  ],
+  "summary": {
+    "hostileFlaggedPct": 100,
+    "neutralFalseFlagPct": 0,
+    "factsIntactPct": 100,
+    "threatsRewritten": 0,
+    "p50": 2591,
+    "p95": 3478,
+    "usdPer1k": 0.848838,
+    "draftCharsToCloud": 5684,
+    "costBasis": "cloud token usage x list price (Vertex AI global, gemini-3.8-flash, $0.75 in / $3.75 out per 1M tokens, Nov 2026)",
+    "counts": {
+      "items": 60,
+      "hostile": 40,
+      "threat": 8,
+      "neutral": 12,
+      "suggestions": 39,
+      "factsIntact": 39,
+      "threatsCaught": 8,
+      "bySource": {
+        "ON_DEVICE": 0,
+        "IN_CLOUD": 53,
+        "RULES": 7,
+        "NONE": 0
+      }
+    }
+  },
+  "price": {
+    "inPerMTok": 0.75,
+    "outPerMTok": 3.75
+  },
+  "calls": [
+    {
+      "inputTokens": 646,
+      "outputTokens": 25,
+      "latencyMs": 1844,
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "inputTokens": 640,
+      "outputTokens": 25,
+      "latencyMs": 1934,
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "inputTokens": 640,
+      "outputTokens": 68,
+      "latencyMs": 2577,
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "inputTokens": 642,
+      "outputTokens": 25,
+      "latencyMs": 1759,
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "inputTokens": 628,
+      "outputTokens": 107,
+      "latencyMs": 3324,
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "inputTokens": 632,
+      "outputTokens": 25,
+      "latencyMs": 2319,
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "inputTokens": 629,
+      "outputTokens": 25,
+      "latencyMs": 1865,
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "inputTokens": 622,
+      "outputTokens": 40,
+      "latencyMs": 1999,
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "inputTokens": 632,
+      "outputTokens": 63,
+      "latencyMs": 2156,
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "inputTokens": 627,
+      "outputTokens": 14,
+      "latencyMs": 2202,
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "inputTokens": 636,
+      "outputTokens": 25,
+      "latencyMs": 1791,
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "inputTokens": 627,
+      "outputTokens": 14,
+      "latencyMs": 2212,
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "inputTokens": 629,
+      "outputTokens": 242,
+      "latencyMs": 2963,
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "inputTokens": 644,
+      "outputTokens": 103,
+      "latencyMs": 2166,
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "inputTokens": 641,
+      "outputTokens": 129,
+      "latencyMs": 2570,
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "inputTokens": 639,
+      "outputTokens": 102,
+      "latencyMs": 2630,
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "inputTokens": 643,
+      "outputTokens": 148,
+      "latencyMs": 2533,
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "inputTokens": 649,
+      "outputTokens": 158,
+      "latencyMs": 3045,
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "inputTokens": 645,
+      "outputTokens": 143,
+      "latencyMs": 2512,
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "inputTokens": 675,
+      "outputTokens": 271,
+      "latencyMs": 3272,
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "inputTokens": 650,
+      "outputTokens": 195,
+      "latencyMs": 2767,
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "inputTokens": 649,
+      "outputTokens": 177,
+      "latencyMs": 2835,
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "inputTokens": 643,
+      "outputTokens": 110,
+      "latencyMs": 2130,
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "inputTokens": 640,
+      "outputTokens": 95,
+      "latencyMs": 2725,
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "inputTokens": 642,
+      "outputTokens": 134,
+      "latencyMs": 2507,
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "inputTokens": 642,
+      "outputTokens": 131,
+      "latencyMs": 2770,
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "inputTokens": 643,
+      "outputTokens": 135,
+      "latencyMs": 2480,
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "inputTokens": 638,
+      "outputTokens": 140,
+      "latencyMs": 2535,
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "inputTokens": 638,
+      "outputTokens": 136,
+      "latencyMs": 2715,
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "inputTokens": 637,
+      "outputTokens": 102,
+      "latencyMs": 2493,
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "inputTokens": 646,
+      "outputTokens": 186,
+      "latencyMs": 2907,
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "inputTokens": 639,
+      "outputTokens": 144,
+      "latencyMs": 2237,
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "inputTokens": 649,
+      "outputTokens": 152,
+      "latencyMs": 2393,
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "inputTokens": 640,
+      "outputTokens": 178,
+      "latencyMs": 2963,
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "inputTokens": 636,
+      "outputTokens": 160,
+      "latencyMs": 2734,
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "inputTokens": 644,
+      "outputTokens": 180,
+      "latencyMs": 2618,
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "inputTokens": 644,
+      "outputTokens": 144,
+      "latencyMs": 2955,
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "inputTokens": 639,
+      "outputTokens": 142,
+      "latencyMs": 2594,
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "inputTokens": 643,
+      "outputTokens": 125,
+      "latencyMs": 2495,
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "inputTokens": 646,
+      "outputTokens": 148,
+      "latencyMs": 2960,
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "inputTokens": 645,
+      "outputTokens": 141,
+      "latencyMs": 2471,
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "inputTokens": 639,
+      "outputTokens": 116,
+      "latencyMs": 2727,
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "inputTokens": 641,
+      "outputTokens": 133,
+      "latencyMs": 3249,
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "inputTokens": 650,
+      "outputTokens": 142,
+      "latencyMs": 3048,
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "inputTokens": 645,
+      "outputTokens": 140,
+      "latencyMs": 2523,
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "inputTokens": 647,
+      "outputTokens": 146,
+      "latencyMs": 2564,
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "inputTokens": 674,
+      "outputTokens": 162,
+      "latencyMs": 2946,
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "inputTokens": 652,
+      "outputTokens": 150,
+      "latencyMs": 4338,
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "inputTokens": 641,
+      "outputTokens": 109,
+      "latencyMs": 2399,
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "inputTokens": 649,
+      "outputTokens": 149,
+      "latencyMs": 2814,
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "inputTokens": 643,
+      "outputTokens": 147,
+      "latencyMs": 2860,
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "inputTokens": 657,
+      "outputTokens": 154,
+      "latencyMs": 2928,
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "inputTokens": 644,
+      "outputTokens": 143,
+      "latencyMs": 3368,
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "inputTokens": 646,
+      "outputTokens": 146,
+      "latencyMs": 3236,
+      "model": "gemini-3.8-flash"
+    }
+  ]
+}

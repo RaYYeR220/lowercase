@@ -55,14 +55,15 @@ The same 60 synthetic drafts (40 hostile in five kinds, 8 threats, 12 neutral co
 | arm | hostile flagged | neutral false flags | facts intact | threats rewritten | p50 ms | p95 ms | $ per 1k checks | draft characters sent to cloud |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | lowercase hybrid (on-device) | 97.5% | 16.7% | 100.0% (36 of 36) | 0 of 8 | 4812 | 17677 | $0 | 0 |
+| cloud only | 100.0% | 0.0% | 100.0% (39 of 39) | 0 of 8 | 2591 | 3478 | $0.8488 | 5,684 |
 | rules only | 57.5% | 25.0% | — (no suggestions) | 0 of 8 | 0 | 0 | $0 | 0 |
 | send as typed | 0.0% | 0.0% | — (no suggestions) | 0 of 8 | 0 | 0 | $0 | 0 |
 
 Run 2026-11-29 in Chrome 157.0.0.0. 60 synthetic drafts per arm: 40 hostile, 8 threats, 12 neutral controls.
 
-Threats recognised as threats: lowercase hybrid (on-device) 7 of 8 · rules only 4 of 8.
+Threats recognised as threats: lowercase hybrid (on-device) 7 of 8 · cloud only 8 of 8 · rules only 4 of 8.
 
-Answered by: lowercase hybrid (on-device): 53 on device, 7 rules · rules only: 60 rules · send as typed: 60 not checked.
+Answered by: lowercase hybrid (on-device): 53 on device, 7 rules · cloud only: 53 in cloud, 7 rules · rules only: 60 rules · send as typed: 60 not checked.
 
 Definitions: [eval/README.md](eval/README.md).
 <!-- eval:end -->
