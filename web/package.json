@@ -10,18 +10,20 @@
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "tsc -b",
-    "dev:emulators": "vite --mode emulators"
+    "dev:emulators": "vite --mode emulators",
+    "e2e": "playwright test"
   },
   "dependencies": {
+    "@lowercase/shared": "0.1.0",
     "firebase": "^13.4.0",
     "jspdf": "^4.2.1",
     "qrcode": "^1.5.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-router": "^7.18.7",
-    "@lowercase/shared": "0.1.0"
+    "react-router": "^7.18.7"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.6",
     "@types/qrcode": "^1.5.6",
     "@types/react": "^19.3.0",
