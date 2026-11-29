@@ -162,7 +162,7 @@ fun Panel(
 
 private val ButtonPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp)
 
-/** Ink button for the main action of a block. */
+/** Accent button for the main action of a block. */
 @Composable
 fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, busy: Boolean = false) {
     val c = LowercaseTheme.colors
