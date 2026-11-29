@@ -44,8 +44,7 @@ In the hybrid and cloud arms the threat lexicon runs first: a draft it matches i
 
 **Facts labels.** `facts` is exactly the set of `norm` values that `extractFacts(text, { kidNames: ['Ava', 'Leo'] })` returns (`test/dataset.test.mjs` checks every item). Formats: weekday `fri`, date `MM-DD` (a day without a month is `DD`), time 24-hour `HH:MM`, money in cents (`$51.60` is `5160`), kid names and places in lower case. The labels follow the extractor even where it is quirky, so the benchmark measures the facts lock the product actually runs:
 
-- h-grievance-02 "late to EVERY handoff": `every` is read as a place (a capitalised word after "to").
-- A time without am/pm is taken as written: "at 3:30" is `03:30`, "by 8" is `08:00`, "Sunday at 5" is `05:00`. A rewrite that keeps the same wording keeps the fact.
+- A time without am/pm is taken as written: "at 3:30" is `03:30`, "by 8" is `08:00`, "Sunday at 5" is `05:00`. A rewrite that keeps the same wording, or adds am or pm ("3:30 pm"), keeps the fact; dropping a written am or pm does not.
 - Percentages are not facts ("Your 60% is $51.60" locks `5160`, not `60%`).
 - "due on the 1st" is the day-only date `01`.
 
