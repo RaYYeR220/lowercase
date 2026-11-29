@@ -38,23 +38,18 @@
     "cleanUrls": true,
     "rewrites": [
       {
-        "source": "**",
+        "source": "**/!(*.*)",
         "destination": "/index.html"
       }
     ],
     "headers": [
       {
-        "source": "/assets/**",
+        "source": "**",
         "headers": [
           {
             "key": "Cache-Control",
-            "value": "public, max-age=31536000, immutable"
-          }
-        ]
-      },
-      {
-        "source": "**",
-        "headers": [
+            "value": "no-cache"
+          },
           {
             "key": "X-Content-Type-Options",
             "value": "nosniff"
@@ -66,11 +61,11 @@
         ]
       },
       {
-        "source": "/index.html",
+        "source": "/assets/**",
         "headers": [
           {
             "key": "Cache-Control",
-            "value": "no-cache"
+            "value": "public, max-age=31536000, immutable"
           }
         ]
       }
