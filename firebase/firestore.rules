@@ -1,0 +1,214 @@
+rules_version = '2';
+
+// lowercase security rules.
+// Families, invites and the integrity chain are written only by Cloud Functions (Admin SDK).
+// Clients append messages, propose/decide changes and file/settle expenses, nothing else.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- identity and seats ----------
+
+    // 'bot' is a seat marker, never a caller.
+    function signedIn() {
+      return request.auth != null && request.auth.uid != 'bot';
+    }
+
+    function familyData(fid) {
+      return get(/databases/$(database)/documents/families/$(fid)).data;
+    }
+
+    function isMember(fam) {
+      return signedIn() && request.auth.uid in fam.memberUids;
+    }
+
+    // The seat ('a' or 'b') the caller holds in this family, or '' if none.
+    function seatOf(fam) {
+      return !isMember(fam)
+        ? ''
+        : (fam.seats.get('a', '') == request.auth.uid
+          ? 'a'
+          : (fam.seats.get('b', '') == request.auth.uid ? 'b' : ''));
+    }
+
+    // Demo family whose seat b is still the bot, and the caller holds seat a:
+    // the caller's client drives the bot and may write as seat b.
+    function drivesBot(fam) {
+      return fam.get('demo', false) == true
+        && fam.seats.get('b', '') == 'bot'
+        && seatOf(fam) == 'a';
+    }
+
+    // The caller may act for `seat`: their own seat, or seat b while driving the bot.
+    function actsAs(fam, seat) {
+      return seat in ['a', 'b']
+        && (seatOf(fam) == seat || (seat == 'b' && drivesBot(fam)));
+    }
+
+    // ---------- field helpers ----------
+
+    function isDate(v) {
+      return v is string && v.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+    }
+
+    function isTime(v) {
+      return v is string && v.matches('^[0-9]{2}:[0-9]{2}$');
+    }
+
+    function optDate(m, k) {
+      return !(k in m) || m[k] == null || isDate(m[k]);
+    }
+
+    function optTime(m, k) {
+      return !(k in m) || m[k] == null || isTime(m[k]);
+    }
+
+    function optText(m, k, max) {
+      return !(k in m) || m[k] == null || (m[k] is string && m[k].size() <= max);
+    }
+
+    // ---------- messages ----------
+
+    function validAuthor(fam, seat, uid) {
+      return (seat == seatOf(fam) && seat != '' && uid == request.auth.uid)
+        || (seat == 'b' && uid == 'bot' && drivesBot(fam));
+    }
+
+    function validMessage(fam, d) {
+      return d.keys().hasAll(['authorSeat', 'authorUid', 'kind', 'text', 'createdAt', 'assist', 'checkedBy'])
+        && d.keys().hasOnly(['authorSeat', 'authorUid', 'kind', 'text', 'refId', 'createdAt', 'assist', 'checkedBy'])
+        && d.authorSeat in ['a', 'b']
+        && d.authorUid is string
+        && validAuthor(fam, d.authorSeat, d.authorUid)
+        && d.kind in ['text', 'swap', 'expense']
+        && d.text is string
+        && d.text.size() <= 4000
+        && optText(d, 'refId', 200)
+        && d.createdAt == request.time
+        && d.assist in ['none', 'accepted', 'edited']
+        && d.checkedBy in ['ON_DEVICE', 'IN_CLOUD', 'RULES', 'NONE'];
+    }
+
+    // ---------- proposals ----------
+
+    function validPayload(p) {
+      return p is map
+        && p.keys().hasOnly(['give', 'take', 'title', 'date', 'time', 'child', 'note'])
+        && optDate(p, 'give')
+        && optDate(p, 'take')
+        && optDate(p, 'date')
+        && optTime(p, 'time')
+        && optText(p, 'title', 200)
+        && optText(p, 'child', 100)
+        && optText(p, 'note', 1000);
+    }
+
+    function validProposal(fam, d) {
+      return d.keys().hasAll(['type', 'proposedBy', 'payload', 'status', 'createdAt'])
+        && d.keys().hasOnly(['type', 'proposedBy', 'payload', 'status', 'createdAt'])
+        && actsAs(fam, d.proposedBy)
+        && d.type in ['swap', 'event']
+        && validPayload(d.payload)
+        && d.status == 'proposed'
+        && d.createdAt == request.time;
+    }
+
+    // The seat that answers a record created by `owner`: the caller's own seat when it is
+    // the other one, or the bot's seat b while the caller drives it in a demo family.
+    function answeringSeat(fam, owner) {
+      let mine = seatOf(fam);
+      return mine != '' && mine != owner
+        ? mine
+        : ((owner == 'a' && drivesBot(fam)) ? 'b' : '');
+    }
+
+    // Only the seat that did not propose decides, once, and only these three fields move.
+    function validDecision(fam, before, after) {
+      let seat = answeringSeat(fam, before.proposedBy);
+      return seat != ''
+        && seat != before.proposedBy
+        && before.status == 'proposed'
+        && after.diff(before).affectedKeys().hasOnly(['status', 'decidedBy', 'decidedAt'])
+        && after.status in ['accepted', 'declined']
+        && after.decidedBy == seat
+        && after.decidedAt == request.time;
+    }
+
+    // ---------- expenses ----------
+
+    function validExpense(fam, d) {
+      return d.keys().hasAll(['paidBy', 'amountCents', 'currency', 'merchant', 'date', 'category', 'status', 'extractedBy', 'createdAt'])
+        && d.keys().hasOnly(['paidBy', 'amountCents', 'currency', 'merchant', 'date', 'category', 'status', 'extractedBy', 'createdAt'])
+        && actsAs(fam, d.paidBy)
+        && d.amountCents is int
+        && d.amountCents > 0
+        && d.amountCents < 10000000
+        && d.currency == 'USD'
+        && d.merchant is string
+        && d.merchant.size() <= 200
+        && isDate(d.date)
+        && d.category in ['medical', 'school', 'activities', 'clothing', 'food', 'childcare', 'other']
+        && d.status == 'requested'
+        && d.extractedBy in ['ON_DEVICE', 'IN_CLOUD', 'MANUAL']
+        && d.createdAt == request.time;
+    }
+
+    // Only the seat that did not pay settles, and only requested -> paid.
+    function validSettle(fam, before, after) {
+      let seat = answeringSeat(fam, before.paidBy);
+      return seat != ''
+        && seat != before.paidBy
+        && before.status == 'requested'
+        && after.diff(before).affectedKeys().hasOnly(['status'])
+        && after.status == 'paid';
+    }
+
+    // ---------- users ----------
+
+    function validTokens(d) {
+      return d.fcmTokens is list && d.fcmTokens.size() <= 10;
+    }
+
+    // ---------- matches ----------
+
+    match /families/{fid} {
+      allow read: if signedIn() && request.auth.uid in resource.data.memberUids;
+      allow write: if false;
+
+      match /messages/{mid} {
+        allow read: if isMember(familyData(fid));
+        allow create: if validMessage(familyData(fid), request.resource.data);
+        allow update, delete: if false;
+      }
+
+      match /proposals/{pid} {
+        allow read: if isMember(familyData(fid));
+        allow create: if validProposal(familyData(fid), request.resource.data);
+        allow update: if validDecision(familyData(fid), resource.data, request.resource.data);
+        allow delete: if false;
+      }
+
+      match /expenses/{xid} {
+        allow read: if isMember(familyData(fid));
+        allow create: if validExpense(familyData(fid), request.resource.data);
+        allow update: if validSettle(familyData(fid), resource.data, request.resource.data);
+        allow delete: if false;
+      }
+    }
+
+    // Join goes through the joinFamily callable; codes are never client-visible.
+    match /invites/{code} {
+      allow read, write: if false;
+    }
+
+    match /users/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['fcmTokens'])
+        && validTokens(request.resource.data);
+      allow update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['fcmTokens'])
+        && validTokens(request.resource.data);
+      allow list, delete: if false;
+    }
+  }
+}
