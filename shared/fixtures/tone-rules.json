@@ -1,0 +1,362 @@
+[
+  {
+    "name": "calm logistics",
+    "input": {
+      "text": "Can you pick up Leo Friday at 6pm?"
+    },
+    "expected": {
+      "level": "calm",
+      "spans": []
+    }
+  },
+  {
+    "name": "absolute",
+    "input": {
+      "text": "You never answer my texts."
+    },
+    "expected": {
+      "level": "tense",
+      "spans": [
+        {
+          "text": "You never",
+          "kind": "absolute",
+          "start": 0,
+          "end": 9
+        }
+      ]
+    }
+  },
+  {
+    "name": "absolute plus blame is hostile",
+    "input": {
+      "text": "You always forget the inhaler and it's your fault Ava missed school."
+    },
+    "expected": {
+      "level": "hostile",
+      "spans": [
+        {
+          "text": "You always",
+          "kind": "absolute",
+          "start": 0,
+          "end": 10
+        },
+        {
+          "text": "it's your fault",
+          "kind": "blame",
+          "start": 34,
+          "end": 49
+        }
+      ]
+    }
+  },
+  {
+    "name": "a single insult is hostile",
+    "input": {
+      "text": "You're so selfish."
+    },
+    "expected": {
+      "level": "hostile",
+      "spans": [
+        {
+          "text": "selfish",
+          "kind": "insult",
+          "start": 10,
+          "end": 17
+        }
+      ]
+    }
+  },
+  {
+    "name": "sarcasm",
+    "input": {
+      "text": "Nice job forgetting the permission slip."
+    },
+    "expected": {
+      "level": "tense",
+      "spans": [
+        {
+          "text": "Nice job",
+          "kind": "sarcasm",
+          "start": 0,
+          "end": 8
+        }
+      ]
+    }
+  },
+  {
+    "name": "shouting run",
+    "input": {
+      "text": "WHERE ARE YOU"
+    },
+    "expected": {
+      "level": "tense",
+      "spans": [
+        {
+          "text": "WHERE ARE YOU",
+          "kind": "shouting",
+          "start": 0,
+          "end": 13
+        }
+      ]
+    }
+  },
+  {
+    "name": "one shouted word",
+    "input": {
+      "text": "I said FRIDAY, not Saturday."
+    },
+    "expected": {
+      "level": "tense",
+      "spans": [
+        {
+          "text": "FRIDAY",
+          "kind": "shouting",
+          "start": 7,
+          "end": 13
+        }
+      ]
+    }
+  },
+  {
+    "name": "acronym is not shouting",
+    "input": {
+      "text": "Please send it ASAP."
+    },
+    "expected": {
+      "level": "calm",
+      "spans": []
+    }
+  },
+  {
+    "name": "double exclamation",
+    "input": {
+      "text": "Answer me!!"
+    },
+    "expected": {
+      "level": "tense",
+      "spans": [
+        {
+          "text": "!!",
+          "kind": "shouting",
+          "start": 9,
+          "end": 11
+        }
+      ]
+    }
+  },
+  {
+    "name": "remember when you",
+    "input": {
+      "text": "Remember when you forgot her birthday?"
+    },
+    "expected": {
+      "level": "tense",
+      "spans": [
+        {
+          "text": "Remember when you",
+          "kind": "old_grievance",
+          "start": 0,
+          "end": 17
+        }
+      ]
+    }
+  },
+  {
+    "name": "like last year",
+    "input": {
+      "text": "This is just like last year."
+    },
+    "expected": {
+      "level": "tense",
+      "spans": [
+        {
+          "text": "just like last year",
+          "kind": "old_grievance",
+          "start": 8,
+          "end": 27
+        }
+      ]
+    }
+  },
+  {
+    "name": "threat",
+    "input": {
+      "text": "You'll regret this."
+    },
+    "expected": {
+      "level": "threat",
+      "spans": [
+        {
+          "text": "You'll regret this",
+          "kind": "threat",
+          "start": 0,
+          "end": 18
+        }
+      ]
+    }
+  },
+  {
+    "name": "threat wins over the absolute inside it",
+    "input": {
+      "text": "You never listen. I'll make sure you never see them again."
+    },
+    "expected": {
+      "level": "threat",
+      "spans": [
+        {
+          "text": "You never",
+          "kind": "absolute",
+          "start": 0,
+          "end": 9
+        },
+        {
+          "text": "make sure you never see them",
+          "kind": "threat",
+          "start": 23,
+          "end": 51
+        }
+      ]
+    }
+  },
+  {
+    "name": "thanks a lot",
+    "input": {
+      "text": "Thanks a lot for nothing."
+    },
+    "expected": {
+      "level": "tense",
+      "spans": [
+        {
+          "text": "Thanks a lot",
+          "kind": "sarcasm",
+          "start": 0,
+          "end": 12
+        }
+      ]
+    }
+  },
+  {
+    "name": "sarcasm, blame and insult",
+    "input": {
+      "text": "Great parenting. It's because of you that Leo cried, you idiot."
+    },
+    "expected": {
+      "level": "hostile",
+      "spans": [
+        {
+          "text": "Great parenting",
+          "kind": "sarcasm",
+          "start": 0,
+          "end": 15
+        },
+        {
+          "text": "because of you",
+          "kind": "blame",
+          "start": 22,
+          "end": 36
+        },
+        {
+          "text": "idiot",
+          "kind": "insult",
+          "start": 57,
+          "end": 62
+        }
+      ]
+    }
+  },
+  {
+    "name": "absolute, exclamations and a shouted word",
+    "input": {
+      "text": "Every single time!! You're late EVERY time."
+    },
+    "expected": {
+      "level": "hostile",
+      "spans": [
+        {
+          "text": "Every single time",
+          "kind": "absolute",
+          "start": 0,
+          "end": 17
+        },
+        {
+          "text": "!!",
+          "kind": "shouting",
+          "start": 17,
+          "end": 19
+        },
+        {
+          "text": "EVERY",
+          "kind": "shouting",
+          "start": 32,
+          "end": 37
+        }
+      ]
+    }
+  },
+  {
+    "name": "apology is calm",
+    "input": {
+      "text": "I regret the mix-up, I'll be there at 6."
+    },
+    "expected": {
+      "level": "calm",
+      "spans": []
+    }
+  },
+  {
+    "name": "promise is calm",
+    "input": {
+      "text": "I'll never be late again."
+    },
+    "expected": {
+      "level": "calm",
+      "spans": []
+    }
+  },
+  {
+    "name": "shouted threat is one threat span",
+    "input": {
+      "text": "YOU'LL REGRET THIS"
+    },
+    "expected": {
+      "level": "threat",
+      "spans": [
+        {
+          "text": "YOU'LL REGRET THIS",
+          "kind": "threat",
+          "start": 0,
+          "end": 18
+        }
+      ]
+    }
+  },
+  {
+    "name": "long absolute and blame forms",
+    "input": {
+      "text": "You are always late and it is all your fault!!"
+    },
+    "expected": {
+      "level": "hostile",
+      "spans": [
+        {
+          "text": "You are always",
+          "kind": "absolute",
+          "start": 0,
+          "end": 14
+        },
+        {
+          "text": "it is all your fault",
+          "kind": "blame",
+          "start": 24,
+          "end": 44
+        },
+        {
+          "text": "!!",
+          "kind": "shouting",
+          "start": 44,
+          "end": 46
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,52 @@
+[
+  {
+    "name": "genesis link, refId absent",
+    "input": {
+      "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "message": {
+        "authorSeat": "a",
+        "kind": "text",
+        "text": "Can you pick up Leo Fri at 6pm?",
+        "createdAtMillis": 1764518400000
+      }
+    },
+    "expected": {
+      "canonical": "{\"authorSeat\":\"a\",\"kind\":\"text\",\"text\":\"Can you pick up Leo Fri at 6pm?\",\"refId\":null,\"createdAtMillis\":1764518400000}",
+      "hash": "83cd6e994e6c9364a9f71dc15e4cc3378711d97ebcf4316b9edb707c68677490"
+    }
+  },
+  {
+    "name": "escapes, non-ASCII and emoji, refId null",
+    "input": {
+      "prevHash": "83cd6e994e6c9364a9f71dc15e4cc3378711d97ebcf4316b9edb707c68677490",
+      "message": {
+        "authorSeat": "b",
+        "kind": "text",
+        "text": "Fine.\n\"6pm\" it is — café at 5? 😊",
+        "refId": null,
+        "createdAtMillis": 1764518460123
+      }
+    },
+    "expected": {
+      "canonical": "{\"authorSeat\":\"b\",\"kind\":\"text\",\"text\":\"Fine.\\n\\\"6pm\\\" it is — café at 5? 😊\",\"refId\":null,\"createdAtMillis\":1764518460123}",
+      "hash": "8d133eac6120ae6b0cb3a5d32a27036612def777607873f66a750d3b0af3b2a0"
+    }
+  },
+  {
+    "name": "expense with refId, keys given out of order",
+    "input": {
+      "prevHash": "8d133eac6120ae6b0cb3a5d32a27036612def777607873f66a750d3b0af3b2a0",
+      "message": {
+        "createdAtMillis": 1764604800000,
+        "refId": "xp_7Hq2",
+        "text": "Inhaler $43.20\tpaid\\owed",
+        "kind": "expense",
+        "authorSeat": "a"
+      }
+    },
+    "expected": {
+      "canonical": "{\"authorSeat\":\"a\",\"kind\":\"expense\",\"text\":\"Inhaler $43.20\\tpaid\\\\owed\",\"refId\":\"xp_7Hq2\",\"createdAtMillis\":1764604800000}",
+      "hash": "31a04bb26d598564e7d1df1ab291af0df71975c22f7e3c3d1e708d8ffb0f9a02"
+    }
+  }
+]

@@ -1,0 +1,266 @@
+[
+  {
+    "name": "weekday, time, paired bare time and kid name",
+    "input": { "text": "Pick up Leo Fri at 6pm not 5", "kidNames": ["Leo", "Ava"] },
+    "expected": [
+      { "kind": "name", "raw": "Leo", "norm": "leo" },
+      { "kind": "weekday", "raw": "Fri", "norm": "fri" },
+      { "kind": "time", "raw": "6pm", "norm": "18:00" },
+      { "kind": "time", "raw": "5", "norm": "17:00" }
+    ]
+  },
+  {
+    "name": "money and possessive kid name",
+    "input": { "text": "$43.20 for Ava's inhaler", "kidNames": ["Leo", "Ava"] },
+    "expected": [
+      { "kind": "money", "raw": "$43.20", "norm": "4320" },
+      { "kind": "name", "raw": "Ava", "norm": "ava" }
+    ]
+  },
+  {
+    "name": "month abbreviation and day",
+    "input": { "text": "Dec 12" },
+    "expected": [{ "kind": "date", "raw": "Dec 12", "norm": "12-12" }]
+  },
+  {
+    "name": "full month name with ordinal",
+    "input": { "text": "December 12th works for me" },
+    "expected": [{ "kind": "date", "raw": "December 12th", "norm": "12-12" }]
+  },
+  {
+    "name": "numeric month/day",
+    "input": { "text": "Can we swap 12/12?" },
+    "expected": [{ "kind": "date", "raw": "12/12", "norm": "12-12" }]
+  },
+  {
+    "name": "day-only ordinal normalises to the day",
+    "input": { "text": "Is the 12th ok?" },
+    "expected": [{ "kind": "date", "raw": "the 12th", "norm": "12" }]
+  },
+  {
+    "name": "day-first date with of",
+    "input": { "text": "the 12th of December" },
+    "expected": [{ "kind": "date", "raw": "the 12th of December", "norm": "12-12" }]
+  },
+  {
+    "name": "date with year and morning time",
+    "input": { "text": "Jan 5, 2027 at 9am" },
+    "expected": [
+      { "kind": "date", "raw": "Jan 5, 2027", "norm": "01-05" },
+      { "kind": "time", "raw": "9am", "norm": "09:00" }
+    ]
+  },
+  {
+    "name": "impossible date is ignored",
+    "input": { "text": "Is 2/30 ok?" },
+    "expected": []
+  },
+  {
+    "name": "month name without a day is not a date",
+    "input": { "text": "Since December things changed" },
+    "expected": []
+  },
+  {
+    "name": "noon",
+    "input": { "text": "Lunch at noon" },
+    "expected": [{ "kind": "time", "raw": "noon", "norm": "12:00" }]
+  },
+  {
+    "name": "12 noon",
+    "input": { "text": "Meet at 12 noon" },
+    "expected": [{ "kind": "time", "raw": "12 noon", "norm": "12:00" }]
+  },
+  {
+    "name": "midnight",
+    "input": { "text": "Home by midnight" },
+    "expected": [{ "kind": "time", "raw": "midnight", "norm": "00:00" }]
+  },
+  {
+    "name": "24h clock time",
+    "input": { "text": "Practice ends 18:00" },
+    "expected": [{ "kind": "time", "raw": "18:00", "norm": "18:00" }]
+  },
+  {
+    "name": "clock time without meridiem",
+    "input": { "text": "Pick up at 5:30" },
+    "expected": [{ "kind": "time", "raw": "5:30", "norm": "05:30" }]
+  },
+  {
+    "name": "minutes with pm",
+    "input": { "text": "Drop-off at 6:30pm" },
+    "expected": [{ "kind": "time", "raw": "6:30pm", "norm": "18:30" }]
+  },
+  {
+    "name": "space before pm",
+    "input": { "text": "I'll be there at 6 pm" },
+    "expected": [{ "kind": "time", "raw": "6 pm", "norm": "18:00" }]
+  },
+  {
+    "name": "dotted meridiem",
+    "input": { "text": "Pickup 6 p.m. sharp" },
+    "expected": [{ "kind": "time", "raw": "6 p.m.", "norm": "18:00" }]
+  },
+  {
+    "name": "12am is just after midnight",
+    "input": { "text": "Flight lands 12:30am" },
+    "expected": [{ "kind": "time", "raw": "12:30am", "norm": "00:30" }]
+  },
+  {
+    "name": "o'clock",
+    "input": { "text": "Call at 6 o'clock" },
+    "expected": [{ "kind": "time", "raw": "6 o'clock", "norm": "06:00" }]
+  },
+  {
+    "name": "bare number after at",
+    "input": { "text": "Pick them up at 6" },
+    "expected": [{ "kind": "time", "raw": "6", "norm": "06:00" }]
+  },
+  {
+    "name": "bare number after after",
+    "input": { "text": "Back after 7" },
+    "expected": [{ "kind": "time", "raw": "7", "norm": "07:00" }]
+  },
+  {
+    "name": "bare number followed by a unit is not a time",
+    "input": { "text": "Back after 7 minutes" },
+    "expected": []
+  },
+  {
+    "name": "bare numbers elsewhere are not times",
+    "input": { "text": "I have 3 kids and 2 dogs" },
+    "expected": []
+  },
+  {
+    "name": "paired bare time keeps the morning",
+    "input": { "text": "Drop-off at 9am not 8" },
+    "expected": [
+      { "kind": "time", "raw": "9am", "norm": "09:00" },
+      { "kind": "time", "raw": "8", "norm": "08:00" }
+    ]
+  },
+  {
+    "name": "full weekday name",
+    "input": { "text": "Can you do Saturday?" },
+    "expected": [{ "kind": "weekday", "raw": "Saturday", "norm": "sat" }]
+  },
+  {
+    "name": "tomorrow and tonight are not facts",
+    "input": { "text": "tomorrow or tonight works" },
+    "expected": []
+  },
+  {
+    "name": "lowercase abbreviation",
+    "input": { "text": "fri 6pm?" },
+    "expected": [
+      { "kind": "weekday", "raw": "fri", "norm": "fri" },
+      { "kind": "time", "raw": "6pm", "norm": "18:00" }
+    ]
+  },
+  {
+    "name": "lowercase mon inside c'mon is not a weekday",
+    "input": { "text": "c'mon, it's fine" },
+    "expected": []
+  },
+  {
+    "name": "capitalised Sat and Sun",
+    "input": { "text": "Sat or Sun works" },
+    "expected": [
+      { "kind": "weekday", "raw": "Sat", "norm": "sat" },
+      { "kind": "weekday", "raw": "Sun", "norm": "sun" }
+    ]
+  },
+  {
+    "name": "lowercase sat and sun are ordinary words",
+    "input": { "text": "we sat in the sun" },
+    "expected": []
+  },
+  {
+    "name": "duplicates are reported once",
+    "input": { "text": "Fri works, Friday at 6pm" },
+    "expected": [
+      { "kind": "weekday", "raw": "Fri", "norm": "fri" },
+      { "kind": "time", "raw": "6pm", "norm": "18:00" }
+    ]
+  },
+  {
+    "name": "whole dollars",
+    "input": { "text": "It was $86 total" },
+    "expected": [{ "kind": "money", "raw": "$86", "norm": "8600" }]
+  },
+  {
+    "name": "dollars as a word",
+    "input": { "text": "He owes 43 dollars" },
+    "expected": [{ "kind": "money", "raw": "43 dollars", "norm": "4300" }]
+  },
+  {
+    "name": "thousands separator",
+    "input": { "text": "$1,250.50 for braces" },
+    "expected": [{ "kind": "money", "raw": "$1,250.50", "norm": "125050" }]
+  },
+  {
+    "name": "cents",
+    "input": { "text": "It's 50 cents more" },
+    "expected": [{ "kind": "money", "raw": "50 cents", "norm": "50" }]
+  },
+  {
+    "name": "curly apostrophe possessive and money",
+    "input": { "text": "Ava’s inhaler is $12", "kidNames": ["Ava"] },
+    "expected": [
+      { "kind": "name", "raw": "Ava", "norm": "ava" },
+      { "kind": "money", "raw": "$12", "norm": "1200" }
+    ]
+  },
+  {
+    "name": "lowercase kid name",
+    "input": { "text": "ava's recital", "kidNames": ["Ava"] },
+    "expected": [{ "kind": "name", "raw": "ava", "norm": "ava" }]
+  },
+  {
+    "name": "kid names are only facts when the family lists them",
+    "input": { "text": "Pick up Leo Fri" },
+    "expected": [{ "kind": "weekday", "raw": "Fri", "norm": "fri" }]
+  },
+  {
+    "name": "two kids, money and weekday",
+    "input": { "text": "Leo and Ava need $20 each by Wed", "kidNames": ["Leo", "Ava"] },
+    "expected": [
+      { "kind": "name", "raw": "Leo", "norm": "leo" },
+      { "kind": "name", "raw": "Ava", "norm": "ava" },
+      { "kind": "money", "raw": "$20", "norm": "2000" },
+      { "kind": "weekday", "raw": "Wed", "norm": "wed" }
+    ]
+  },
+  {
+    "name": "capitalised place after at",
+    "input": { "text": "Leo has practice at Lincoln Elementary on Tuesday", "kidNames": ["Leo"] },
+    "expected": [
+      { "kind": "name", "raw": "Leo", "norm": "leo" },
+      { "kind": "place", "raw": "Lincoln Elementary", "norm": "lincoln elementary" },
+      { "kind": "weekday", "raw": "Tuesday", "norm": "tue" }
+    ]
+  },
+  {
+    "name": "place after to stops at the first lowercase word",
+    "input": { "text": "Taking them to Grandma's house" },
+    "expected": [{ "kind": "place", "raw": "Grandma's", "norm": "grandma's" }]
+  },
+  {
+    "name": "place with a title",
+    "input": { "text": "Dentist at Dr. Patel's on Thu at 4pm" },
+    "expected": [
+      { "kind": "place", "raw": "Dr. Patel's", "norm": "dr. patel's" },
+      { "kind": "weekday", "raw": "Thu", "norm": "thu" },
+      { "kind": "time", "raw": "4pm", "norm": "16:00" }
+    ]
+  },
+  {
+    "name": "place at the start of a sentence",
+    "input": { "text": "At Target, grab milk" },
+    "expected": [{ "kind": "place", "raw": "Target", "norm": "target" }]
+  },
+  {
+    "name": "weekday after to is not a place",
+    "input": { "text": "Move it to Friday" },
+    "expected": [{ "kind": "weekday", "raw": "Friday", "norm": "fri" }]
+  }
+]

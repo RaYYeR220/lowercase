@@ -1,0 +1,105 @@
+[
+  {
+    "name": "paid by a, 60/40: b owes 40%",
+    "input": { "fn": "splitExpense", "amountCents": 4320, "paidBy": "a", "split": { "a": 60, "b": 40 } },
+    "expected": { "owedBy": "b", "owedCents": 1728 }
+  },
+  {
+    "name": "paid by b, 60/40: a owes 60%",
+    "input": { "fn": "splitExpense", "amountCents": 4320, "paidBy": "b", "split": { "a": 60, "b": 40 } },
+    "expected": { "owedBy": "a", "owedCents": 2592 }
+  },
+  {
+    "name": "half a cent rounds up (500.5)",
+    "input": { "fn": "splitExpense", "amountCents": 1001, "paidBy": "a", "split": { "a": 50, "b": 50 } },
+    "expected": { "owedBy": "b", "owedCents": 501 }
+  },
+  {
+    "name": "half a cent rounds up (499.5)",
+    "input": { "fn": "splitExpense", "amountCents": 999, "paidBy": "b", "split": { "a": 50, "b": 50 } },
+    "expected": { "owedBy": "a", "owedCents": 500 }
+  },
+  {
+    "name": "below half a cent rounds down (1512.35)",
+    "input": { "fn": "splitExpense", "amountCents": 4321, "paidBy": "a", "split": { "a": 65, "b": 35 } },
+    "expected": { "owedBy": "b", "owedCents": 1512 }
+  },
+  {
+    "name": "zero amount",
+    "input": { "fn": "splitExpense", "amountCents": 0, "paidBy": "a", "split": { "a": 60, "b": 40 } },
+    "expected": { "owedBy": "b", "owedCents": 0 }
+  },
+  {
+    "name": "payer carries 100%",
+    "input": { "fn": "splitExpense", "amountCents": 5000, "paidBy": "a", "split": { "a": 100, "b": 0 } },
+    "expected": { "owedBy": "b", "owedCents": 0 }
+  },
+  {
+    "name": "other parent carries 100%",
+    "input": { "fn": "splitExpense", "amountCents": 5000, "paidBy": "a", "split": { "a": 0, "b": 100 } },
+    "expected": { "owedBy": "b", "owedCents": 5000 }
+  },
+  {
+    "name": "split must sum to 100",
+    "input": { "fn": "splitExpense", "amountCents": 1000, "paidBy": "a", "split": { "a": 60, "b": 50 } },
+    "expected": { "throws": true }
+  },
+  {
+    "name": "amount must be whole cents",
+    "input": { "fn": "splitExpense", "amountCents": 10.5, "paidBy": "a", "split": { "a": 50, "b": 50 } },
+    "expected": { "throws": true }
+  },
+  {
+    "name": "amount must not be negative",
+    "input": { "fn": "splitExpense", "amountCents": -100, "paidBy": "a", "split": { "a": 50, "b": 50 } },
+    "expected": { "throws": true }
+  },
+  {
+    "name": "balance nets requested items only",
+    "input": {
+      "fn": "balance",
+      "split": { "a": 60, "b": 40 },
+      "expenses": [
+        { "paidBy": "a", "amountCents": 4320, "status": "requested" },
+        { "paidBy": "b", "amountCents": 1000, "status": "requested" },
+        { "paidBy": "a", "amountCents": 9999, "status": "paid" }
+      ]
+    },
+    "expected": { "owedBy": "b", "cents": 1128 }
+  },
+  {
+    "name": "balance where a owes, rounded per expense",
+    "input": {
+      "fn": "balance",
+      "split": { "a": 50, "b": 50 },
+      "expenses": [{ "paidBy": "b", "amountCents": 3001, "status": "requested" }]
+    },
+    "expected": { "owedBy": "a", "cents": 1501 }
+  },
+  {
+    "name": "balance that evens out",
+    "input": {
+      "fn": "balance",
+      "split": { "a": 50, "b": 50 },
+      "expenses": [
+        { "paidBy": "a", "amountCents": 2000, "status": "requested" },
+        { "paidBy": "b", "amountCents": 2000, "status": "requested" }
+      ]
+    },
+    "expected": { "owedBy": null, "cents": 0 }
+  },
+  {
+    "name": "balance with everything paid",
+    "input": {
+      "fn": "balance",
+      "split": { "a": 50, "b": 50 },
+      "expenses": [{ "paidBy": "a", "amountCents": 2000, "status": "paid" }]
+    },
+    "expected": { "owedBy": null, "cents": 0 }
+  },
+  {
+    "name": "balance of nothing",
+    "input": { "fn": "balance", "split": { "a": 60, "b": 40 }, "expenses": [] },
+    "expected": { "owedBy": null, "cents": 0 }
+  }
+]

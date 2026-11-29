@@ -1,0 +1,532 @@
+[
+  {
+    "name": "2-2-3 anchor Monday belongs to first",
+    "input": {
+      "fn": "ownerOn",
+      "date": "2026-11-30",
+      "custody": {
+        "pattern": "2-2-3",
+        "anchor": "2026-11-30",
+        "first": "a",
+        "handoffTime": "18:00"
+      }
+    },
+    "expected": {
+      "owner": "a"
+    }
+  },
+  {
+    "name": "2-2-3 week 1 Tuesday is first",
+    "input": {
+      "fn": "ownerOn",
+      "date": "2026-12-01",
+      "custody": {
+        "pattern": "2-2-3",
+        "anchor": "2026-11-30",
+        "first": "a",
+        "handoffTime": "18:00"
+      }
+    },
+    "expected": {
+      "owner": "a"
+    }
+  },
+  {
+    "name": "2-2-3 week 1 Wednesday is other",
+    "input": {
+      "fn": "ownerOn",
+      "date": "2026-12-02",
+      "custody": {
+        "pattern": "2-2-3",
+        "anchor": "2026-11-30",
+        "first": "a",
+        "handoffTime": "18:00"
+      }
+    },
+    "expected": {
+      "owner": "b"
+    }
+  },
+  {
+    "name": "2-2-3 week 1 Thursday is other",
+    "input": {
+      "fn": "ownerOn",
+      "date": "2026-12-03",
+      "custody": {
+        "pattern": "2-2-3",
+        "anchor": "2026-11-30",
+        "first": "a",
+        "handoffTime": "18:00"
+      }
+    },
+    "expected": {
+      "owner": "b"
+    }
+  },
+  {
+    "name": "2-2-3 week 1 Sunday is first",
+    "input": {
+      "fn": "ownerOn",
+      "date": "2026-12-06",
+      "custody": {
+        "pattern": "2-2-3",
+        "anchor": "2026-11-30",
+        "first": "a",
+        "handoffTime": "18:00"
+      }
+    },
+    "expected": {
+      "owner": "a"
+    }
+  },
+  {
+    "name": "2-2-3 week 2 Monday is other",
+    "input": {
+      "fn": "ownerOn",
+      "date": "2026-12-07",
+      "custody": {
+        "pattern": "2-2-3",
+        "anchor": "2026-11-30",
+        "first": "a",
+        "handoffTime": "18:00"
+      }
+    },
+    "expected": {
+      "owner": "b"
+    }
+  },
+  {
+    "name": "2-2-3 week 2 Wednesday is first",
+    "input": {
+      "fn": "ownerOn",
+      "date": "2026-12-09",
+      "custody": {
+        "pattern": "2-2-3",
+        "anchor": "2026-11-30",
+        "first": "a",
+        "handoffTime": "18:00"
+      }
+    },
+    "expected": {
+      "owner": "a"
+    }
+  },
+  {
+    "name": "2-2-3 week 2 Sunday is other",
+    "input": {
+      "fn": "ownerOn",
+      "date": "2026-12-13",
+      "custody": {
+        "pattern": "2-2-3",
+        "anchor": "2026-11-30",
+        "first": "a",
+        "handoffTime": "18:00"
+      }
+    },
+    "expected": {
+      "owner": "b"
+    }
+  },
+  {
+    "name": "2-2-3 cycle restarts after 14 days",
+    "input": {
+      "fn": "ownerOn",
+      "date": "2026-12-14",
+      "custody": {
+        "pattern": "2-2-3",
+        "anchor": "2026-11-30",
+        "first": "a",
+        "handoffTime": "18:00"
+      }
+    },
+    "expected": {
+      "owner": "a"
+    }
+  },
+  {
+    "name": "2-2-3 day before the anchor",
+    "input": {
+      "fn": "ownerOn",
+      "date": "2026-11-29",
+      "custody": {
+        "pattern": "2-2-3",
+        "anchor": "2026-11-30",
+        "first": "a",
+        "handoffTime": "18:00"
+      }
+    },
+    "expected": {
+      "owner": "b"
+    }
+  },
+  {
+    "name": "2-2-3 December 2026",
+    "input": {
+      "fn": "monthGrid",
+      "year": 2026,
+      "month": 12,
+      "custody": {
+        "pattern": "2-2-3",
+        "anchor": "2026-11-30",
+        "first": "a",
+        "handoffTime": "18:00"
+      }
+    },
+    "expected": {
+      "owners": "abbaaabbaabbbaabbaaabbaabbbaabb",
+      "handoffs": [
+        "2026-12-02",
+        "2026-12-04",
+        "2026-12-07",
+        "2026-12-09",
+        "2026-12-11",
+        "2026-12-14",
+        "2026-12-16",
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-23",
+        "2026-12-25",
+        "2026-12-28",
+        "2026-12-30"
+      ]
+    }
+  },
+  {
+    "name": "alt-week first week Sunday",
+    "input": {
+      "fn": "ownerOn",
+      "date": "2026-12-06",
+      "custody": {
+        "pattern": "alt-week",
+        "anchor": "2026-11-30",
+        "first": "b",
+        "handoffTime": "17:00"
+      }
+    },
+    "expected": {
+      "owner": "b"
+    }
+  },
+  {
+    "name": "alt-week second week Monday",
+    "input": {
+      "fn": "ownerOn",
+      "date": "2026-12-07",
+      "custody": {
+        "pattern": "alt-week",
+        "anchor": "2026-11-30",
+        "first": "b",
+        "handoffTime": "17:00"
+      }
+    },
+    "expected": {
+      "owner": "a"
+    }
+  },
+  {
+    "name": "alt-week December 2026",
+    "input": {
+      "fn": "monthGrid",
+      "year": 2026,
+      "month": 12,
+      "custody": {
+        "pattern": "alt-week",
+        "anchor": "2026-11-30",
+        "first": "b",
+        "handoffTime": "17:00"
+      }
+    },
+    "expected": {
+      "owners": "bbbbbbaaaaaaabbbbbbbaaaaaaabbbb",
+      "handoffs": [
+        "2026-12-07",
+        "2026-12-14",
+        "2026-12-21",
+        "2026-12-28"
+      ]
+    }
+  },
+  {
+    "name": "alt-week leap February 2028",
+    "input": {
+      "fn": "monthGrid",
+      "year": 2028,
+      "month": 2,
+      "custody": {
+        "pattern": "alt-week",
+        "anchor": "2028-01-31",
+        "first": "a",
+        "handoffTime": "09:00"
+      }
+    },
+    "expected": {
+      "owners": "aaaaaabbbbbbbaaaaaaabbbbbbbaa",
+      "handoffs": [
+        "2028-02-07",
+        "2028-02-14",
+        "2028-02-21",
+        "2028-02-28"
+      ]
+    }
+  },
+  {
+    "name": "eow first weekend is first",
+    "input": {
+      "fn": "ownerOn",
+      "date": "2026-12-05",
+      "custody": {
+        "pattern": "eow",
+        "anchor": "2026-11-30",
+        "first": "a",
+        "handoffTime": "18:00"
+      }
+    },
+    "expected": {
+      "owner": "a"
+    }
+  },
+  {
+    "name": "eow second weekend is other",
+    "input": {
+      "fn": "ownerOn",
+      "date": "2026-12-12",
+      "custody": {
+        "pattern": "eow",
+        "anchor": "2026-11-30",
+        "first": "a",
+        "handoffTime": "18:00"
+      }
+    },
+    "expected": {
+      "owner": "b"
+    }
+  },
+  {
+    "name": "eow second weekend Sunday is other",
+    "input": {
+      "fn": "ownerOn",
+      "date": "2026-12-13",
+      "custody": {
+        "pattern": "eow",
+        "anchor": "2026-11-30",
+        "first": "a",
+        "handoffTime": "18:00"
+      }
+    },
+    "expected": {
+      "owner": "b"
+    }
+  },
+  {
+    "name": "eow weekdays are always first",
+    "input": {
+      "fn": "ownerOn",
+      "date": "2026-12-16",
+      "custody": {
+        "pattern": "eow",
+        "anchor": "2026-11-30",
+        "first": "a",
+        "handoffTime": "18:00"
+      }
+    },
+    "expected": {
+      "owner": "a"
+    }
+  },
+  {
+    "name": "eow December 2026",
+    "input": {
+      "fn": "monthGrid",
+      "year": 2026,
+      "month": 12,
+      "custody": {
+        "pattern": "eow",
+        "anchor": "2026-11-30",
+        "first": "a",
+        "handoffTime": "18:00"
+      }
+    },
+    "expected": {
+      "owners": "aaaaaaaaaaabbaaaaaaaaaaaabbaaaa",
+      "handoffs": [
+        "2026-12-12",
+        "2026-12-14",
+        "2026-12-26",
+        "2026-12-28"
+      ]
+    }
+  },
+  {
+    "name": "override wins",
+    "input": {
+      "fn": "ownerOn",
+      "date": "2026-12-02",
+      "custody": {
+        "pattern": "2-2-3",
+        "anchor": "2026-11-30",
+        "first": "a",
+        "handoffTime": "18:00"
+      },
+      "overrides": [
+        {
+          "date": "2026-12-02",
+          "owner": "a"
+        }
+      ]
+    },
+    "expected": {
+      "owner": "a"
+    }
+  },
+  {
+    "name": "later override for the same date wins",
+    "input": {
+      "fn": "ownerOn",
+      "date": "2026-12-04",
+      "custody": {
+        "pattern": "2-2-3",
+        "anchor": "2026-11-30",
+        "first": "a",
+        "handoffTime": "18:00"
+      },
+      "overrides": [
+        {
+          "date": "2026-12-04",
+          "owner": "a"
+        },
+        {
+          "date": "2026-12-04",
+          "owner": "b"
+        }
+      ]
+    },
+    "expected": {
+      "owner": "b"
+    }
+  },
+  {
+    "name": "2-2-3 December 2026 with a swapped weekend",
+    "input": {
+      "fn": "monthGrid",
+      "year": 2026,
+      "month": 12,
+      "custody": {
+        "pattern": "2-2-3",
+        "anchor": "2026-11-30",
+        "first": "a",
+        "handoffTime": "18:00"
+      },
+      "overrides": [
+        {
+          "date": "2026-12-11",
+          "owner": "a"
+        },
+        {
+          "date": "2026-12-12",
+          "owner": "a"
+        },
+        {
+          "date": "2026-12-13",
+          "owner": "a"
+        }
+      ]
+    },
+    "expected": {
+      "owners": "abbaaabbaaaaaaabbaaabbaabbbaabb",
+      "handoffs": [
+        "2026-12-02",
+        "2026-12-04",
+        "2026-12-07",
+        "2026-12-09",
+        "2026-12-16",
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-23",
+        "2026-12-25",
+        "2026-12-28",
+        "2026-12-30"
+      ]
+    }
+  },
+  {
+    "name": "2-2-3 January 2027 (handoff on the 1st depends on Dec 31)",
+    "input": {
+      "fn": "monthGrid",
+      "year": 2027,
+      "month": 1,
+      "custody": {
+        "pattern": "2-2-3",
+        "anchor": "2026-11-30",
+        "first": "a",
+        "handoffTime": "18:00"
+      }
+    },
+    "expected": {
+      "owners": "aaabbaabbbaabbaaabbaabbbaabbaaa",
+      "handoffs": [
+        "2027-01-01",
+        "2027-01-04",
+        "2027-01-06",
+        "2027-01-08",
+        "2027-01-11",
+        "2027-01-13",
+        "2027-01-15",
+        "2027-01-18",
+        "2027-01-20",
+        "2027-01-22",
+        "2027-01-25",
+        "2027-01-27",
+        "2027-01-29"
+      ]
+    }
+  },
+  {
+    "name": "anchor must be a Monday",
+    "input": {
+      "fn": "ownerOn",
+      "date": "2026-12-02",
+      "custody": {
+        "pattern": "2-2-3",
+        "anchor": "2026-12-01",
+        "first": "a",
+        "handoffTime": "18:00"
+      }
+    },
+    "expected": {
+      "throws": true
+    }
+  },
+  {
+    "name": "date must be a real YYYY-MM-DD",
+    "input": {
+      "fn": "ownerOn",
+      "date": "2026-13-01",
+      "custody": {
+        "pattern": "2-2-3",
+        "anchor": "2026-11-30",
+        "first": "a",
+        "handoffTime": "18:00"
+      }
+    },
+    "expected": {
+      "throws": true
+    }
+  },
+  {
+    "name": "month must be 1..12",
+    "input": {
+      "fn": "monthGrid",
+      "year": 2026,
+      "month": 13,
+      "custody": {
+        "pattern": "2-2-3",
+        "anchor": "2026-11-30",
+        "first": "a",
+        "handoffTime": "18:00"
+      }
+    },
+    "expected": {
+      "throws": true
+    }
+  }
+]

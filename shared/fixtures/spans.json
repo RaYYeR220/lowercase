@@ -1,0 +1,240 @@
+[
+  {
+    "name": "exact match",
+    "input": {
+      "text": "You never listen to me.",
+      "spans": [
+        {
+          "text": "You never",
+          "kind": "absolute",
+          "why": "absolute reason"
+        }
+      ]
+    },
+    "expected": [
+      {
+        "text": "You never",
+        "kind": "absolute",
+        "why": "absolute reason",
+        "start": 0,
+        "end": 9
+      }
+    ]
+  },
+  {
+    "name": "case-insensitive, original casing kept",
+    "input": {
+      "text": "You ALWAYS do this.",
+      "spans": [
+        {
+          "text": "you always",
+          "kind": "absolute",
+          "why": "absolute reason"
+        }
+      ]
+    },
+    "expected": [
+      {
+        "text": "You ALWAYS",
+        "kind": "absolute",
+        "why": "absolute reason",
+        "start": 0,
+        "end": 10
+      }
+    ]
+  },
+  {
+    "name": "unmatched span is dropped",
+    "input": {
+      "text": "Pick up at 6pm.",
+      "spans": [
+        {
+          "text": "your fault",
+          "kind": "blame",
+          "why": "blame reason"
+        }
+      ]
+    },
+    "expected": []
+  },
+  {
+    "name": "overlap: earliest wins",
+    "input": {
+      "text": "you never listen",
+      "spans": [
+        {
+          "text": "never listen",
+          "kind": "absolute",
+          "why": "absolute reason"
+        },
+        {
+          "text": "you never",
+          "kind": "absolute",
+          "why": "absolute reason"
+        }
+      ]
+    },
+    "expected": [
+      {
+        "text": "you never",
+        "kind": "absolute",
+        "why": "absolute reason",
+        "start": 0,
+        "end": 9
+      }
+    ]
+  },
+  {
+    "name": "overlap at the same start: longest wins",
+    "input": {
+      "text": "it's your fault again",
+      "spans": [
+        {
+          "text": "it's your",
+          "kind": "blame",
+          "why": "blame reason"
+        },
+        {
+          "text": "it's your fault",
+          "kind": "blame",
+          "why": "blame reason"
+        }
+      ]
+    },
+    "expected": [
+      {
+        "text": "it's your fault",
+        "kind": "blame",
+        "why": "blame reason",
+        "start": 0,
+        "end": 15
+      }
+    ]
+  },
+  {
+    "name": "repeated span maps to the next occurrence",
+    "input": {
+      "text": "Nice job. Really, nice job.",
+      "spans": [
+        {
+          "text": "nice job",
+          "kind": "sarcasm",
+          "why": "sarcasm reason"
+        },
+        {
+          "text": "nice job",
+          "kind": "sarcasm",
+          "why": "sarcasm reason"
+        }
+      ]
+    },
+    "expected": [
+      {
+        "text": "Nice job",
+        "kind": "sarcasm",
+        "why": "sarcasm reason",
+        "start": 0,
+        "end": 8
+      },
+      {
+        "text": "nice job",
+        "kind": "sarcasm",
+        "why": "sarcasm reason",
+        "start": 18,
+        "end": 26
+      }
+    ]
+  },
+  {
+    "name": "curly apostrophe matches straight",
+    "input": {
+      "text": "it’s your fault",
+      "spans": [
+        {
+          "text": "it's your fault",
+          "kind": "blame",
+          "why": "blame reason"
+        }
+      ]
+    },
+    "expected": [
+      {
+        "text": "it’s your fault",
+        "kind": "blame",
+        "why": "blame reason",
+        "start": 0,
+        "end": 15
+      }
+    ]
+  },
+  {
+    "name": "blank span text is dropped",
+    "input": {
+      "text": "anything at all",
+      "spans": [
+        {
+          "text": "  ",
+          "kind": "insult",
+          "why": "insult reason"
+        }
+      ]
+    },
+    "expected": []
+  },
+  {
+    "name": "output is ordered by position",
+    "input": {
+      "text": "You always say that, you idiot",
+      "spans": [
+        {
+          "text": "idiot",
+          "kind": "insult",
+          "why": "insult reason"
+        },
+        {
+          "text": "You always",
+          "kind": "absolute",
+          "why": "absolute reason"
+        }
+      ]
+    },
+    "expected": [
+      {
+        "text": "You always",
+        "kind": "absolute",
+        "why": "absolute reason",
+        "start": 0,
+        "end": 10
+      },
+      {
+        "text": "idiot",
+        "kind": "insult",
+        "why": "insult reason",
+        "start": 25,
+        "end": 30
+      }
+    ]
+  },
+  {
+    "name": "surrounding whitespace in span text is ignored",
+    "input": {
+      "text": "Thanks a lot.",
+      "spans": [
+        {
+          "text": " thanks a lot ",
+          "kind": "sarcasm",
+          "why": "sarcasm reason"
+        }
+      ]
+    },
+    "expected": [
+      {
+        "text": "Thanks a lot",
+        "kind": "sarcasm",
+        "why": "sarcasm reason",
+        "start": 0,
+        "end": 12
+      }
+    ]
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "name": "lowercase",
+  "private": true,
+  "workspaces": ["shared", "web", "functions"],
+  "scripts": {
+    "test": "npm run test --workspaces --if-present"
+  },
+  "engines": { "node": ">=22" }
+}

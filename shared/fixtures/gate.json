@@ -1,0 +1,109 @@
+[
+  {
+    "name": "weekday and time survive rephrasing",
+    "input": { "draft": "Pick up Leo Fri 6pm", "suggestion": "Could you pick up Leo on Friday at 6 pm?", "kidNames": ["Leo", "Ava"] },
+    "expected": { "ok": true, "missing": [] }
+  },
+  {
+    "name": "dropped amount is missing",
+    "input": { "draft": "You owe me $43.20 for Ava's inhaler", "suggestion": "Could you send your share for Ava's inhaler?", "kidNames": ["Leo", "Ava"] },
+    "expected": { "ok": false, "missing": [{ "kind": "money", "norm": "4320" }] }
+  },
+  {
+    "name": "empty suggestion is rejected with every draft fact missing",
+    "input": { "draft": "Pick up Leo Fri 6pm", "suggestion": "", "kidNames": ["Leo", "Ava"] },
+    "expected": {
+      "ok": false,
+      "missing": [
+        { "kind": "name", "norm": "leo" },
+        { "kind": "weekday", "norm": "fri" },
+        { "kind": "time", "norm": "18:00" }
+      ]
+    }
+  },
+  {
+    "name": "blank suggestion is rejected even when the draft has no facts",
+    "input": { "draft": "Thanks", "suggestion": "   " },
+    "expected": { "ok": false, "missing": [] }
+  },
+  {
+    "name": "changed time is missing",
+    "input": { "draft": "Pick up at 6pm", "suggestion": "Pick up at 5pm please" },
+    "expected": { "ok": false, "missing": [{ "kind": "time", "norm": "18:00" }] }
+  },
+  {
+    "name": "changed weekday is missing",
+    "input": { "draft": "Swap to Fri", "suggestion": "Can we swap to Saturday?" },
+    "expected": { "ok": false, "missing": [{ "kind": "weekday", "norm": "fri" }] }
+  },
+  {
+    "name": "dropped kid name is missing",
+    "input": { "draft": "Ava needs her inhaler by Thu", "suggestion": "The inhaler is needed by Thursday.", "kidNames": ["Leo", "Ava"] },
+    "expected": { "ok": false, "missing": [{ "kind": "name", "norm": "ava" }] }
+  },
+  {
+    "name": "possessive kid name satisfies a plain one",
+    "input": { "draft": "Ava's inhaler costs $43.20", "suggestion": "The inhaler for Ava was $43.20.", "kidNames": ["Ava"] },
+    "expected": { "ok": true, "missing": [] }
+  },
+  {
+    "name": "place kept in a different position",
+    "input": { "draft": "Drop them at Lincoln Elementary by 8", "suggestion": "Lincoln Elementary drop-off is by 8, thanks." },
+    "expected": { "ok": true, "missing": [] }
+  },
+  {
+    "name": "dropped place is missing",
+    "input": { "draft": "Meet at Lincoln Elementary at 3pm", "suggestion": "Let's meet at school at 3pm." },
+    "expected": { "ok": false, "missing": [{ "kind": "place", "norm": "lincoln elementary" }] }
+  },
+  {
+    "name": "month date rephrased",
+    "input": { "draft": "Can I have them Dec 12?", "suggestion": "Would December 12th work for me to have them?" },
+    "expected": { "ok": true, "missing": [] }
+  },
+  {
+    "name": "numeric dates match month names",
+    "input": { "draft": "Swap 12/12 for 12/19", "suggestion": "Could we swap Dec 12 for Dec 19?" },
+    "expected": { "ok": true, "missing": [] }
+  },
+  {
+    "name": "day-only date is satisfied by a full date on that day",
+    "input": { "draft": "Can I take them the 12th?", "suggestion": "Could I take them on December 12?" },
+    "expected": { "ok": true, "missing": [] }
+  },
+  {
+    "name": "full date is not satisfied by a day-only date",
+    "input": { "draft": "Can I take them Dec 12?", "suggestion": "Could I take them on the 12th?" },
+    "expected": { "ok": false, "missing": [{ "kind": "date", "norm": "12-12" }] }
+  },
+  {
+    "name": "noon equals 12pm",
+    "input": { "draft": "Pickup at noon", "suggestion": "Pickup at 12pm works." },
+    "expected": { "ok": true, "missing": [] }
+  },
+  {
+    "name": "24h time equals pm time",
+    "input": { "draft": "Practice ends 18:00", "suggestion": "Practice ends at 6 pm." },
+    "expected": { "ok": true, "missing": [] }
+  },
+  {
+    "name": "dollars word equals dollar sign",
+    "input": { "draft": "That was 43 dollars", "suggestion": "The total was $43.00." },
+    "expected": { "ok": true, "missing": [] }
+  },
+  {
+    "name": "no facts, any non-empty suggestion passes",
+    "input": { "draft": "Why are you like this", "suggestion": "Can we talk about this calmly?" },
+    "expected": { "ok": true, "missing": [] }
+  },
+  {
+    "name": "extra facts in the suggestion are fine",
+    "input": { "draft": "Pick up at 6pm", "suggestion": "Pick up at 6pm on Friday?" },
+    "expected": { "ok": true, "missing": [] }
+  },
+  {
+    "name": "paired bare time must survive",
+    "input": { "draft": "Pick up Leo Fri at 6pm not 5", "suggestion": "Could you pick up Leo Friday at 6pm?", "kidNames": ["Leo"] },
+    "expected": { "ok": false, "missing": [{ "kind": "time", "norm": "17:00" }] }
+  }
+]
