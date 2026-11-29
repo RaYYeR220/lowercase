@@ -5,7 +5,7 @@ import { expect, test } from '@playwright/test';
 
 test('demo family: seeded thread, rules highlights, threat stop, send with a hash', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Try it as Maya' }).click();
+  await page.getByRole('button', { name: 'Try it as Maya' }).first().click();
   await expect(page).toHaveURL(/\/app$/, { timeout: 30_000 });
 
   // The server seeds two weeks of history; every message carries its place in the hash chain.
