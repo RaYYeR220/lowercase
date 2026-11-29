@@ -28,6 +28,18 @@ describe('render.mjs', () => {
     expect(results[0].runAt).toBe('2026-11-29T18:00:00.000Z');
   });
 
+  test("a hybrid run with a second opinion adds Nano's own reading as the row above it", () => {
+    const dir = tempDir();
+    const [hybrid] = loadResults(fixtures).filter((r) => r.arm === 'hybrid');
+    const deviceSummary = { ...hybrid.summary, neutralFalseFlagPct: 16.7 };
+    writeFileSync(join(dir, 'hybrid.json'), JSON.stringify({ ...hybrid, deviceOnly: { items: hybrid.items, summary: deviceSummary } }));
+    const results = loadResults(dir);
+    expect(results.map((r) => r.arm)).toEqual(['device', 'hybrid']);
+    const table = renderTable(results);
+    expect(table).toMatch(/\| Gemini Nano alone \| [^|]+ \| 16\.7% \|/);
+    expect(table).toContain('| lowercase hybrid (Nano + cloud second opinion) |');
+  });
+
   test('a missing price is shown as "price not set" and an estimate is marked', () => {
     const [cloud] = loadResults(fixtures).filter((r) => r.arm === 'cloud');
     expect(renderTable([cloud])).toContain('| price not set |');

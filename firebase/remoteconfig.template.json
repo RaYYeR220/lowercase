@@ -58,6 +58,12 @@
           },
           "valueType": "STRING"
         },
+        "mode_tone_confirm": {
+          "defaultValue": {
+            "value": "only_in_cloud"
+          },
+          "valueType": "STRING"
+        },
         "mode_facts": {
           "defaultValue": {
             "value": "prefer_on_device"
@@ -92,6 +98,12 @@
     },
     "Tuning": {
       "parameters": {
+        "second_opinion": {
+          "defaultValue": {
+            "value": "true"
+          },
+          "valueType": "BOOLEAN"
+        },
         "tone_debounce_ms": {
           "defaultValue": {
             "value": "700"

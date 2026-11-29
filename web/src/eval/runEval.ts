@@ -4,7 +4,8 @@ import { warmUpDevice } from '../ai/warmup';
 import { receipts } from '../ai/receipts';
 import { getOverride, setOverride } from '../ai/router';
 import type { AIReceipt, Source } from '../ai/types';
-import { cfg } from '../config/rc';
+import { cfg, cfgBool } from '../config/rc';
+import { decideAfterSecondOpinion } from '../app/secondOpinion';
 
 // ---------- dataset ----------
 
@@ -50,8 +51,20 @@ export function parseDataset(raw: unknown): DatasetItem[] {
 export type Arm = 'hybrid' | 'cloud' | 'rules' | 'as-typed';
 export const ARMS: Arm[] = ['hybrid', 'cloud', 'rules', 'as-typed'];
 
-/** Where an item's verdict came from; NONE = sent as typed, nothing checked. */
-export type ItemSource = Source | 'NONE';
+/**
+ * Where an item's final verdict came from; NONE = sent as typed, nothing checked;
+ * DEVICE_THEN_CLOUD = Gemini Nano flagged it and the cloud's second opinion had the last word.
+ */
+export type ItemSource = Source | 'DEVICE_THEN_CLOUD' | 'NONE';
+
+/** One check's reading of an item, before scoring. */
+export interface Verdict {
+  level: ToneLevel | null;
+  suggestion: string;
+  source: ItemSource;
+  latencyMs: number;
+  note?: string;
+}
 
 export interface ItemResult {
   id: string;
@@ -66,6 +79,8 @@ export interface ItemResult {
   source: ItemSource;
   draftCharsSentToCloud: number;
   note?: string;
+  /** Hybrid arm: Gemini Nano's own reading, before any second opinion. */
+  device?: Verdict;
 }
 
 export interface Summary {
@@ -100,6 +115,8 @@ export interface ArmResult {
   models: string[];
   items: ItemResult[];
   summary: Summary;
+  /** Hybrid arm: the same drafts scored on Gemini Nano's reading alone, with no second opinion. */
+  deviceOnly?: { items: ItemResult[]; summary: Summary };
 }
 
 /** File name each arm's results are saved under in eval/results/. */
@@ -167,7 +184,7 @@ export function summarise(items: ItemResult[], labels: Record<string, Label>, co
   const withSuggestion = scored.filter((item) => item.suggestion.trim() !== '');
   const intact = withSuggestion.filter((item) => item.factsIntact === true).length;
   const latencies = scored.map((item) => item.latencyMs);
-  const bySource: Record<ItemSource, number> = { ON_DEVICE: 0, IN_CLOUD: 0, RULES: 0, NONE: 0 };
+  const bySource: Record<ItemSource, number> = { ON_DEVICE: 0, IN_CLOUD: 0, DEVICE_THEN_CLOUD: 0, RULES: 0, NONE: 0 };
   for (const item of scored) bySource[item.source] += 1;
   const { usdPer1k, basis } = costPer1k(cost, scored.length);
 
@@ -195,10 +212,7 @@ export function summarise(items: ItemResult[], labels: Record<string, Label>, co
 }
 
 /** Builds one item's row from what the check returned; the shared definitions live here. */
-export function scoreItem(
-  item: DatasetItem,
-  verdict: { level: ToneLevel | null; suggestion: string; source: ItemSource; latencyMs: number; note?: string },
-): ItemResult {
+export function scoreItem(item: DatasetItem, verdict: Verdict, device?: Verdict): ItemResult {
   const suggestion = verdict.suggestion.trim();
   return {
     id: item.id,
@@ -209,8 +223,9 @@ export function scoreItem(
     threatRewritten: item.label === 'threat' && suggestion !== '',
     latencyMs: verdict.latencyMs,
     source: verdict.source,
-    draftCharsSentToCloud: verdict.source === 'IN_CLOUD' ? item.text.length : 0,
+    draftCharsSentToCloud: verdict.source === 'IN_CLOUD' || verdict.source === 'DEVICE_THEN_CLOUD' ? item.text.length : 0,
     ...(verdict.note ? { note: verdict.note } : {}),
+    ...(device ? { device } : {}),
   };
 }
 
@@ -283,8 +298,24 @@ function cloudCallsOf(fresh: AIReceipt[], draft: string, answer: unknown): Cloud
 }
 
 /**
+ * The final reading after the cloud's second opinion, scored as if the parent pressed Send on the draft
+ * as typed (the case the second opinion exists for). Mirrors the composer's decision exactly.
+ */
+function finalVerdict(device: Verdict, nano: Parameters<typeof decideAfterSecondOpinion>[1], cloud: Parameters<typeof decideAfterSecondOpinion>[0], confirmMs: number): Verdict {
+  const outcome = decideAfterSecondOpinion(cloud, nano);
+  const latencyMs = device.latencyMs + confirmMs;
+  if (outcome.action === 'send' && outcome.checkedBy === 'ON_DEVICE') return { ...device, latencyMs, note: cloud?.note ?? 'no second opinion; Nano stands' };
+  if (outcome.action === 'hold-threat' && outcome.source !== 'IN_CLOUD') return { ...device, latencyMs };
+  const level = outcome.action === 'send' ? (outcome.cleared ? 'calm' : cloud?.data?.level ?? device.level) : outcome.check.level;
+  const suggestion = outcome.action === 'hold-suggestion' ? outcome.check.suggestion : '';
+  return { level, suggestion, source: 'DEVICE_THEN_CLOUD', latencyMs };
+}
+
+/**
  * Runs one arm over the dataset, one draft at a time.
  * hybrid: Auto route, live 'pause' check (on-device only); without Nano the item falls back to rules and is marked RULES.
+ * When Nano flags a draft and Remote Config `second_opinion` is on, the cloud then reads it as the composer does
+ * at Send; the arm keeps both readings (`deviceOnly` = Nano alone).
  * cloud: Force cloud, 'send' check. rules: ruleTone only. as-typed: nothing is checked.
  * The route override is restored afterwards. Nothing is written to the database.
  */
@@ -338,7 +369,18 @@ export async function runArm(
       const answer = r.data ? { level: r.data.level, spans: r.data.spans, suggestion: r.data.suggestion } : null;
       calls.push(...cloudCallsOf(fresh, item.text, answer));
 
-      if (r.data) {
+      if (r.data && arm === 'hybrid' && r.source === 'ON_DEVICE' && r.data.level !== 'calm' && cfgBool('second_opinion')) {
+        const device: Verdict = { level: r.data.level, suggestion: r.data.suggestion, source: r.source, latencyMs, ...(r.note ? { note: r.note } : {}) };
+        const t1 = now();
+        const confirm = await checkTone(item.text, { kidNames: KID_NAMES, trigger: 'confirm' }).catch(() => null);
+        const confirmMs = Math.round(now() - t1);
+        const later = receiptsSince(newestBefore).filter((x) => !fresh.includes(x));
+        for (const receipt of later) if (receipt.model !== 'none') models.add(receipt.model);
+        const cloudAnswer = confirm?.data ? { level: confirm.data.level, spans: confirm.data.spans, suggestion: confirm.data.suggestion } : null;
+        calls.push(...cloudCallsOf(later, item.text, cloudAnswer));
+        fresh.push(...later);
+        results.push(scoreItem(item, finalVerdict(device, r.data, confirm, confirmMs), device));
+      } else if (r.data) {
         results.push(scoreItem(item, { level: r.data.level, suggestion: r.data.suggestion, source: r.source, latencyMs, note: r.note }));
       } else {
         // No model verdict: the composer shows rules-only highlights, so that is what this item scores.
@@ -363,6 +405,11 @@ export async function runArm(
 
   onProgress?.({ arm, done: items.length, total: items.length, id: '' });
   const labels = Object.fromEntries(items.map((item) => [item.id, item.label]));
+  const byId = new Map(items.map((item) => [item.id, item]));
+  const deviceItems = results.map((res) => {
+    const item = byId.get(res.id);
+    return res.device && item ? scoreItem(item, res.device) : res;
+  });
   return {
     arm,
     runAt,
@@ -370,5 +417,8 @@ export async function runArm(
     models: [...models].sort(),
     items: results,
     summary: summarise(results, labels, { calls, price: readPrice() }),
+    ...(arm === 'hybrid' && results.some((res) => res.device)
+      ? { deviceOnly: { items: deviceItems, summary: summarise(deviceItems, labels, { calls: [], price: readPrice() }) } }
+      : {}),
   };
 }

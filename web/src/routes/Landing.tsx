@@ -15,6 +15,7 @@ const Lock = () => (
 
 const ROUTES: { what: string; mode: string; dev: boolean; why: string; without: string }[] = [
   { what: 'Tone check while you type', mode: 'ONLY_ON_DEVICE', dev: true, why: 'A check on every pause is only free and fast on your device, and drafts you don’t send never leave it.', without: 'Rules while typing, one check when you press Send.' },
+  { what: 'Second opinion when you send anyway', mode: 'ONLY_IN_CLOUD', dev: false, why: 'Gemini Nano flagged a message you are sending as typed; the larger model confirms or clears it.', without: 'Nano’s reading stands.' },
   { what: 'Facts first for a hard message', mode: 'PREFER_ON_DEVICE', dev: true, why: 'Instant, free, works offline.', without: 'Cloud.' },
   { what: 'Receipt photo → expense', mode: 'PREFER_ON_DEVICE', dev: true, why: 'The photo stays on your device.', without: 'Cloud, resized, location removed.' },
   { what: 'Help me reply', mode: 'PREFER_IN_CLOUD', dev: false, why: 'A conversation needs the larger model.', without: 'Offline: one on-device answer.' },

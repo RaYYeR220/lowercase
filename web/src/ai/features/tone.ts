@@ -14,8 +14,11 @@ import { threatLexicon } from './lexicon';
 
 export interface ToneContext {
   kidNames: string[];
-  /** 'pause' = live check while typing (on-device only); 'send' = the one check before sending. */
-  trigger: 'pause' | 'send';
+  /**
+   * 'pause' = live check while typing (on-device only); 'send' = the one check before sending;
+   * 'confirm' = the cloud's second opinion on a message Gemini Nano flagged, read only when it is being sent.
+   */
+  trigger: 'pause' | 'send' | 'confirm';
 }
 
 const LEVELS = new Set(['calm', 'tense', 'hostile', 'threat']);
@@ -115,12 +118,18 @@ export async function checkTone(draft: string, ctx: ToneContext): Promise<AIResu
 
   const spec = {
     feature: 'tone' as const,
-    modeKey: ctx.trigger === 'pause' ? ('mode_tone_live' as const) : ('mode_tone_send' as const),
+    modeKey:
+      ctx.trigger === 'pause'
+        ? ('mode_tone_live' as const)
+        : ctx.trigger === 'confirm'
+          ? ('mode_tone_confirm' as const)
+          : ('mode_tone_send' as const),
     modelKey: 'model_main' as const,
     system: cfg('prompt_tone'),
     schema: toneJsonSchema,
     maxOutputTokens: 600,
-    uploadDescription: `the draft (${draft.length} characters)`,
+    uploadDescription:
+      ctx.trigger === 'confirm' ? `the message being sent (${draft.length} characters)` : `the draft (${draft.length} characters)`,
   };
 
   const first = await runModel<ToneResult>(spec, `Message:\n${draft}`);

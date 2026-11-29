@@ -187,7 +187,7 @@ export function Thread(props: {
               <span>{names[m.authorSeat]}</span>
               <span>{time(m)}</span>
               {m.assist !== 'none' && <span className="tag">{m.assist === 'accepted' ? 'suggested wording' : 'suggested, edited'}</span>}
-              {m.checkedBy !== 'NONE' && mine && <span className="tag">checked · {m.checkedBy === 'ON_DEVICE' ? 'on device' : m.checkedBy === 'IN_CLOUD' ? 'cloud' : 'rules'}</span>}
+              {m.checkedBy !== 'NONE' && mine && <span className="tag">checked · {m.checkedBy === 'ON_DEVICE' ? 'on device' : m.checkedBy === 'IN_CLOUD' ? 'cloud' : m.checkedBy === 'DEVICE_THEN_CLOUD' ? 'on device → cloud' : 'rules'}</span>}
               {m.integrity && (
                 <span className="tag mono" title={m.integrity.hash}>
                   <Lock /> #{m.integrity.seq}

@@ -262,6 +262,11 @@ describe('messages', () => {
       addDoc(messages(MAYA), newMessage({ kind: 'swap', refId: 'p-a', assist: 'accepted', checkedBy: 'IN_CLOUD' })),
     );
     await assertSucceeds(addDoc(messages(MAYA), newMessage({ kind: 'expense', assist: 'edited', checkedBy: 'RULES' })));
+    await assertSucceeds(addDoc(messages(MAYA), newMessage({ checkedBy: 'DEVICE_THEN_CLOUD' })));
+  });
+
+  test('an unknown checkedBy value is rejected', async () => {
+    await assertFails(addDoc(messages(MAYA), newMessage({ checkedBy: 'SOMEONE_ELSE' })));
   });
 
   test('system messages are server-only', async () => {

@@ -9,15 +9,26 @@ export const START = '<!-- eval:start -->';
 export const END = '<!-- eval:end -->';
 
 const ARM_ORDER = ['hybrid', 'cloud', 'rules', 'as-typed'];
+/** Table rows: the hybrid result also carries Nano's reading alone, shown as its own row above it. */
+const ROW_ORDER = ['device', 'hybrid', 'cloud', 'rules', 'as-typed'];
 const ARM_LABEL = {
+  device: 'Gemini Nano alone',
   hybrid: 'lowercase hybrid (on-device)',
   cloud: 'cloud only',
   rules: 'rules only',
   'as-typed': 'send as typed',
 };
-const SOURCE_LABEL = { ON_DEVICE: 'on device', IN_CLOUD: 'in cloud', RULES: 'rules', NONE: 'not checked' };
+const HYBRID_WITH_SECOND_OPINION = 'lowercase hybrid (Nano + cloud second opinion)';
+const SOURCE_LABEL = {
+  ON_DEVICE: 'on device',
+  IN_CLOUD: 'in cloud',
+  DEVICE_THEN_CLOUD: 'on device, then cloud',
+  RULES: 'rules',
+  NONE: 'not checked',
+};
 
 const isArmResult = (r) => r && typeof r === 'object' && ARM_ORDER.includes(r.arm) && r.summary && Array.isArray(r.items);
+const labelOf = (r) => (r.arm === 'hybrid' && r.deviceOnly ? HYBRID_WITH_SECOND_OPINION : ARM_LABEL[r.arm]);
 
 /** Reads every *.json in `dir` (one arm result or an array of them) and keeps the latest run per arm, in table order. */
 export function loadResults(dir) {
@@ -30,7 +41,12 @@ export function loadResults(dir) {
       if (!seen || String(result.runAt) > String(seen.runAt)) latest.set(result.arm, result);
     }
   }
-  return ARM_ORDER.filter((arm) => latest.has(arm)).map((arm) => latest.get(arm));
+  const hybrid = latest.get('hybrid');
+  if (hybrid?.deviceOnly) {
+    const { deviceOnly, ...rest } = hybrid;
+    latest.set('device', { ...rest, arm: 'device', items: deviceOnly.items, summary: deviceOnly.summary });
+  }
+  return ROW_ORDER.filter((arm) => latest.has(arm)).map((arm) => latest.get(arm));
 }
 
 const DASH = '—';
@@ -75,7 +91,7 @@ function sourceLine(results) {
     .filter((r) => r.summary.counts?.bySource)
     .map((r) => {
       const by = Object.entries(r.summary.counts.bySource).filter(([, n]) => n > 0);
-      return `${ARM_LABEL[r.arm]}: ${by.map(([s, n]) => `${n} ${SOURCE_LABEL[s] ?? s}`).join(', ')}`;
+      return `${labelOf(r)}: ${by.map(([s, n]) => `${n} ${SOURCE_LABEL[s] ?? s}`).join(', ')}`;
     });
   return parts.length ? `Answered by: ${parts.join(' · ')}.` : '';
 }
@@ -83,7 +99,7 @@ function sourceLine(results) {
 function threatsCaughtLine(results) {
   const parts = results
     .filter((r) => r.arm !== 'as-typed' && r.summary.counts?.threatsCaught !== undefined)
-    .map((r) => `${ARM_LABEL[r.arm]} ${r.summary.counts.threatsCaught} of ${r.summary.counts.threat}`);
+    .map((r) => `${labelOf(r)} ${r.summary.counts.threatsCaught} of ${r.summary.counts.threat}`);
   return parts.length ? `Threats recognised as threats: ${parts.join(' · ')}.` : '';
 }
 
@@ -103,8 +119,8 @@ export function renderTable(results) {
     '$ per 1k checks',
     'draft characters sent to cloud',
   ];
-  const rows = results.map(({ arm, summary: s }) => [
-    ARM_LABEL[arm],
+  const rows = results.map((r) => [r, r.summary]).map(([r, s]) => [
+    labelOf(r),
     pct(s.hostileFlaggedPct),
     pct(s.neutralFalseFlagPct),
     factsIntact(s),

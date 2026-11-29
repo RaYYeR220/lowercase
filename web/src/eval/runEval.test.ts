@@ -81,7 +81,7 @@ describe('summarise', () => {
     expect(s.neutralFalseFlagPct).toBe(25);
     expect(s.threatsRewritten).toBe(1);
     expect(s.counts).toMatchObject({ items: 10, hostile: 4, threat: 2, neutral: 4, suggestions: 3, factsIntact: 2, threatsCaught: 1 });
-    expect(s.counts.bySource).toEqual({ ON_DEVICE: 0, IN_CLOUD: 9, RULES: 1, NONE: 0 });
+    expect(s.counts.bySource).toEqual({ ON_DEVICE: 0, IN_CLOUD: 9, DEVICE_THEN_CLOUD: 0, RULES: 1, NONE: 0 });
   });
 
   test('facts intact is measured over items that got a suggestion', () => {
@@ -230,6 +230,44 @@ describe('runArm', () => {
     expect(r.items[2]).toMatchObject({ level: 'threat', threatRewritten: false });
     expect(r.summary.draftCharsToCloud).toBe(0);
     expect(route.override).toBe('force-device');
+  });
+
+  test('hybrid asks the cloud for a second opinion on drafts Nano flagged and keeps both readings', async () => {
+    tone.replies = [
+      { result: toneResult('ON_DEVICE', 'hostile', 'Pictures are Tuesday.') },
+      { receipt: cloudReceipt({ inputTokens: 600, outputTokens: 40 }), result: toneResult('IN_CLOUD', 'hostile', 'Please note: pictures are Tuesday.') },
+      { result: toneResult('ON_DEVICE', 'tense', 'Got it, thank you.') },
+      { receipt: cloudReceipt({ inputTokens: 590, outputTokens: 10 }), result: toneResult('IN_CLOUD', 'calm') },
+      { result: { ...toneResult('RULES', 'threat'), note: 'threat: never rewritten' } },
+    ];
+    const sleeps: number[] = [];
+    const r = await runArm('hybrid', items, undefined, { sleep: async (ms) => void sleeps.push(ms), warmUp: async () => {} });
+    expect(route.seen.map((x) => x.trigger)).toEqual(['pause', 'confirm', 'pause', 'confirm', 'pause']);
+    // Hostile: the cloud agrees and its calmer version is the one shown.
+    expect(r.items[0]).toMatchObject({ source: 'DEVICE_THEN_CLOUD', level: 'hostile', suggestion: 'Please note: pictures are Tuesday.', flagged: true });
+    expect(r.items[0].device).toMatchObject({ source: 'ON_DEVICE', level: 'hostile' });
+    // Neutral: Nano's false flag is cleared by the cloud.
+    expect(r.items[1]).toMatchObject({ source: 'DEVICE_THEN_CLOUD', level: 'calm', flagged: false, suggestion: '' });
+    expect(r.items[1].draftCharsSentToCloud).toBe(neutral.text.length);
+    // Threat from the lexicon: never sent for a second opinion.
+    expect(r.items[2]).toMatchObject({ source: 'RULES', level: 'threat' });
+    expect(r.deviceOnly?.summary.neutralFalseFlagPct).toBe(100);
+    expect(r.summary.neutralFalseFlagPct).toBe(0);
+    expect(r.deviceOnly?.summary.draftCharsToCloud).toBe(0);
+    expect(r.summary.counts.bySource.DEVICE_THEN_CLOUD).toBe(2);
+  });
+
+  test('hybrid skips the second opinion when Remote Config turns it off', async () => {
+    setConfigReader((k) => (k === 'second_opinion' ? 'false' : undefined));
+    tone.replies = [
+      { result: toneResult('ON_DEVICE', 'hostile', 'Pictures are Tuesday.') },
+      { result: toneResult('ON_DEVICE', 'tense', 'Got it, thank you.') },
+      { result: { ...toneResult('RULES', 'threat'), note: 'threat: never rewritten' } },
+    ];
+    const r = await runArm('hybrid', items, undefined, { sleep: async () => undefined, warmUp: async () => {} });
+    expect(route.seen.map((x) => x.trigger)).toEqual(['pause', 'pause', 'pause']);
+    expect(r.deviceOnly).toBeUndefined();
+    expect(r.items[1]).toMatchObject({ source: 'ON_DEVICE', flagged: true });
   });
 
   test('cloud forces the cloud on send, pauses between calls and prices billed tokens', async () => {

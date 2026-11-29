@@ -85,7 +85,7 @@ service cloud.firestore {
         && optText(d, 'refId', 200)
         && d.createdAt == request.time
         && d.assist in ['none', 'accepted', 'edited']
-        && d.checkedBy in ['ON_DEVICE', 'IN_CLOUD', 'RULES', 'NONE'];
+        && d.checkedBy in ['ON_DEVICE', 'IN_CLOUD', 'DEVICE_THEN_CLOUD', 'RULES', 'NONE'];
     }
 
     // ---------- proposals ----------

@@ -10,6 +10,12 @@ import { useState } from 'react';
 const ROUTES: { feature: string; key: Parameters<typeof cfg>[0]; why: string; without: string }[] = [
   { feature: 'Tone check while typing', key: 'mode_tone_live', why: 'A check on every pause is only free and fast on the device; unsent drafts never leave it.', without: 'Rules while typing, one check when you send.' },
   { feature: 'Tone check on send', key: 'mode_tone_send', why: 'One check on text you are already sending.', without: 'Cloud.' },
+  {
+    feature: 'Second opinion on send',
+    key: 'mode_tone_confirm',
+    why: 'Gemini Nano flagged a message you are sending as typed; the larger model confirms or clears it.',
+    without: "Nano's reading stands.",
+  },
   { feature: 'Facts view for incoming', key: 'mode_facts', why: 'Instant, free and works offline.', without: 'Cloud.' },
   { feature: 'Receipt photo → expense', key: 'mode_receipt', why: 'The photo stays on the device.', without: 'Cloud, resized, location data removed.' },
   { feature: 'Help me reply', key: 'mode_reply', why: 'Multi-turn chat needs the cloud.', without: 'Offline: one on-device answer.' },

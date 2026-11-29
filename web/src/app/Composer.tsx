@@ -88,6 +88,8 @@ export function Composer(props: {
         ? 'writing a calmer version · on this device'
         : s.stage === 'checking-send'
           ? 'checking before sending · cloud'
+          : s.stage === 'confirming'
+            ? 'Gemini Nano flagged this · second opinion · cloud'
           : props.deviceReady
             ? 'checks as you type · on this device'
             : 'rules while you type · one check when you send';
@@ -95,7 +97,7 @@ export function Composer(props: {
   return (
     <div className={`composer${isThreat ? ' is-threat' : ''}`}>
       <div className="composer-head">
-        <span className={`composer-status${busy || s.stage === 'checking-send' ? ' is-busy' : ''}`}>{status}</span>
+        <span className={`composer-status${busy || s.stage === 'checking-send' || s.stage === 'confirming' ? ' is-busy' : ''}`}>{status}</span>
         {s.liveSource && s.live && <AIChip source={s.liveSource} latencyMs={s.liveLatencyMs} />}
       </div>
 
@@ -185,10 +187,10 @@ export function Composer(props: {
         <span className="hint">{s.assist !== 'none' ? `wording: ${s.assist === 'accepted' ? 'suggested, accepted' : 'suggested, edited'}` : 'Ctrl + Enter to send'}</span>
         <button
           className="btn btn-primary"
-          disabled={!s.draft.trim() || s.stage === 'checking-send' || s.stage === 'sending'}
+          disabled={!s.draft.trim() || s.stage === 'checking-send' || s.stage === 'confirming' || s.stage === 'sending'}
           onClick={() => void send()}
         >
-          {s.stage === 'checking-send' ? 'Checking…' : s.stage === 'sending' ? 'Sending…' : 'Send'}
+          {s.stage === 'checking-send' || s.stage === 'confirming' ? 'Checking…' : s.stage === 'sending' ? 'Sending…' : 'Send'}
         </button>
       </div>
     </div>

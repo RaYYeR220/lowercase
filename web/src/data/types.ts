@@ -15,7 +15,8 @@ export interface Family {
   seatClaim?: { code: string; expiresAt: Timestamp };
 }
 
-export type CheckedBy = 'ON_DEVICE' | 'IN_CLOUD' | 'RULES' | 'NONE';
+/** Who gave the final reading before Send; DEVICE_THEN_CLOUD = Gemini Nano flagged it and the cloud model had the last word. */
+export type CheckedBy = 'ON_DEVICE' | 'IN_CLOUD' | 'DEVICE_THEN_CLOUD' | 'RULES' | 'NONE';
 
 export interface Message {
   id: string;

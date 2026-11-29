@@ -1,12 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { detectThreat } from '@lowercase/shared';
-import { cfgNum } from '../config/rc';
+import { cfgBool, cfgNum } from '../config/rc';
 import { checkTone, ruleHighlights } from '../ai/features/tone';
 import { threatLexicon } from '../ai/features/lexicon';
 import type { Source, ToneCheck } from '../ai/types';
 import type { CheckedBy } from '../data/types';
+import { decideAfterSecondOpinion, needsSecondOpinion } from './secondOpinion';
 
-export type Stage = 'idle' | 'highlighting' | 'suggesting' | 'checking-send' | 'sending';
+export type Stage = 'idle' | 'highlighting' | 'suggesting' | 'checking-send' | 'confirming' | 'sending';
 
 export interface ComposerState {
   draft: string;
@@ -22,6 +23,8 @@ export interface ComposerState {
   note: string | null;
   /** True once the parent accepted the suggestion (and true→edited when they change it after). */
   assist: 'none' | 'accepted' | 'edited';
+  /** The cloud gave a second opinion on this message after Gemini Nano flagged it. */
+  secondOpinion: boolean;
 }
 
 const EMPTY: ComposerState = {
@@ -35,6 +38,7 @@ const EMPTY: ComposerState = {
   suggestionLatencyMs: null,
   note: null,
   assist: 'none',
+  secondOpinion: false,
 };
 
 export interface SendPayload {
@@ -102,6 +106,7 @@ export function useComposer(opts: { kidNames: string[]; deviceReady: boolean; on
           draft,
           // Clearing the box starts a new message; editing an accepted suggestion marks it edited.
           assist: !draft.trim() ? 'none' : p.assist === 'accepted' ? 'edited' : p.assist,
+          secondOpinion: draft.trim() ? p.secondOpinion : false,
           // Rules answer instantly; the model replaces them after the pause when there is one.
           live: rules,
           liveSource: rules ? 'RULES' : null,
@@ -166,9 +171,52 @@ export function useComposer(opts: { kidNames: string[]; deviceReady: boolean; on
               return 'held';
             }
           }
+        } else if (
+          s.live &&
+          needsSecondOpinion({
+            enabled: cfgBool('second_opinion'),
+            deviceReady,
+            force,
+            alreadyKept,
+            assist: s.assist,
+            live: s.live,
+            liveSource: s.liveSource,
+          })
+        ) {
+          // Gemini Nano flagged this and it is being sent as typed: the cloud model reads the message
+          // once before it goes. Unsent drafts never reach this point.
+          const nano = s.live;
+          const v = ++version.current;
+          setS((p) => ({ ...p, stage: 'confirming' }));
+          const hold = cfgNum('send_hold_ms');
+          const timeout = new Promise<null>((r) => setTimeout(() => r(null), hold));
+          const res = await Promise.race([checkTone(text, { kidNames, trigger: 'confirm' }).catch(() => null), timeout]);
+          if (version.current !== v) return 'held';
+          const outcome = decideAfterSecondOpinion(res, nano);
+          if (outcome.action === 'hold-threat') {
+            setS((p) => ({ ...p, stage: 'idle', live: outcome.check, liveSource: outcome.source, suggestion: null, secondOpinion: outcome.source === 'IN_CLOUD' }));
+            return 'held';
+          }
+          if (outcome.action === 'hold-suggestion') {
+            setS((p) => ({
+              ...p,
+              stage: 'idle',
+              live: outcome.check,
+              liveSource: outcome.source,
+              liveLatencyMs: outcome.latencyMs,
+              suggestion: outcome.check,
+              suggestionSource: outcome.source,
+              suggestionLatencyMs: outcome.latencyMs,
+              secondOpinion: true,
+              note: 'second opinion: the cloud model reads it the same way',
+            }));
+            return 'held';
+          }
+          checkedBy = outcome.checkedBy;
         } else if (!force && !alreadyKept && s.live?.level === 'threat') {
           return 'held';
         }
+        if (s.secondOpinion && checkedBy !== 'NONE') checkedBy = 'DEVICE_THEN_CLOUD';
         setS((p) => ({ ...p, stage: 'sending' }));
         await onSend({ text, assist: s.assist, checkedBy });
         kept.current = null;

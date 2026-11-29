@@ -5,6 +5,8 @@
   "model_live": "gemini-3.1-flash-live-preview",
   "mode_tone_live": "only_on_device",
   "mode_tone_send": "prefer_on_device",
+  "mode_tone_confirm": "only_in_cloud",
+  "second_opinion": "true",
   "mode_facts": "prefer_on_device",
   "mode_receipt": "prefer_on_device",
   "mode_reply": "prefer_in_cloud",
