@@ -161,7 +161,7 @@ export function Composer(props: {
       {s.suggestion && !isThreat && (
         <div className="suggestion">
           <div className="suggestion-head">
-            <span>Calmer version</span>
+            <span>{s.secondOpinion ? 'Second opinion · calmer version' : 'Calmer version'}</span>
             <AIChip source={s.suggestionSource} latencyMs={s.suggestionLatencyMs} />
           </div>
           <p>{s.suggestion.suggestion}</p>

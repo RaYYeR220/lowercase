@@ -537,7 +537,7 @@ fun Composer(
         if (suggestion != null && !s.isThreat) {
             Panel(Modifier.fillMaxWidth(), border = c.accent.copy(alpha = 0.35f), background = c.surface) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Overline("Calmer version", Modifier.weight(1f))
+                    Overline(if (s.secondOpinion) "Second opinion · calmer version" else "Calmer version", Modifier.weight(1f))
                     s.suggestionSource?.let { AiChip(it, s.suggestionLatencyMs, s.suggestionModel) }
                 }
                 Text(suggestion.suggestion, style = MaterialTheme.typography.bodyMedium, color = c.ink)
