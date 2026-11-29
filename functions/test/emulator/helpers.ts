@@ -34,15 +34,25 @@ export interface TestUser {
   idToken: string;
 }
 
-/** Creates an anonymous user in the Auth emulator. */
-export async function signUp(): Promise<TestUser> {
+async function authSignUp(fields: Record<string, unknown>): Promise<TestUser> {
   const res = await fetch(
     `http://${hostOf('auth')}/identitytoolkit.googleapis.com/v1/accounts:signUp?key=demo-api-key`,
-    { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ returnSecureToken: true }) },
+    { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...fields, returnSecureToken: true }) },
   );
   if (!res.ok) throw new Error(`signUp failed: ${res.status} ${await res.text()}`);
   const body = (await res.json()) as { localId: string; idToken: string };
   return { uid: body.localId, idToken: body.idToken };
+}
+
+/** Creates an anonymous (guest) user in the Auth emulator: enough for the demo, not for a real family. */
+export function signUp(): Promise<TestUser> {
+  return authSignUp({});
+}
+
+/** Creates an email/password user in the Auth emulator (`sign_in_provider: 'password'`). */
+export function signUpWithEmail(): Promise<TestUser> {
+  const id = Math.random().toString(36).slice(2, 12);
+  return authSignUp({ email: `parent-${id}@example.com`, password: `pw-${id}-secret` });
 }
 
 export type CallOutcome<T> = { ok: true; data: T } | { ok: false; code: string; message: string };

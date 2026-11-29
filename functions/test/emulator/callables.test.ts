@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import { FieldValue, Timestamp } from 'firebase-admin/firestore';
 import { GENESIS_HASH, canonicalMessage, chainHash, type Seat } from '@lowercase/shared';
-import { adminDb, call, expectOk, signUp, waitFor, type TestUser } from './helpers.js';
+import { adminDb, call, expectOk, signUp, signUpWithEmail, waitFor, type TestUser } from './helpers.js';
 
 const db = adminDb();
 const CODE = /^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{6}$/;
@@ -53,7 +53,7 @@ describe('auth', () => {
 
 describe('createFamily + joinFamily', () => {
   test('round trip: create, invite, join', async () => {
-    const maya = await signUp();
+    const maya = await signUpWithEmail();
     const dan = await signUp();
     const before = Date.now();
     const { fid, inviteCode } = await expectOk(call<{ fid: string; inviteCode: string }>('createFamily', familyInput(), maya));
@@ -104,7 +104,7 @@ describe('createFamily + joinFamily', () => {
     ['child without a name', familyInput({ children: [{ name: ' ', birthYear: 2018 }] })],
     ['missing parent name', familyInput({ names: { a: '' } })],
   ])('createFamily rejects %s with invalid-argument', async (_, input) => {
-    const user = await signUp();
+    const user = await signUpWithEmail();
     const o = await call('createFamily', input, user);
     expect(o.ok).toBe(false);
     if (!o.ok) expect(o.code).toBe('invalid-argument');
@@ -117,7 +117,7 @@ describe('createFamily + joinFamily', () => {
   });
 
   test('joinFamily with an expired code is not-found', async () => {
-    const maya = await signUp();
+    const maya = await signUpWithEmail();
     const dan = await signUp();
     const { inviteCode } = await expectOk(call<{ fid: string; inviteCode: string }>('createFamily', familyInput(), maya));
     await db.doc(`invites/${inviteCode}`).update({ expiresAt: Timestamp.fromMillis(Date.now() - 1000) });
@@ -126,14 +126,14 @@ describe('createFamily + joinFamily', () => {
   });
 
   test('joinFamily by someone already in the family is already-exists', async () => {
-    const maya = await signUp();
+    const maya = await signUpWithEmail();
     const { inviteCode } = await expectOk(call<{ fid: string; inviteCode: string }>('createFamily', familyInput(), maya));
     const o = await call('joinFamily', { code: inviteCode, name: 'Maya again' }, maya);
     expect(o.ok ? 'ok' : o.code).toBe('already-exists');
   });
 
   test('joinFamily when seat b is taken is failed-precondition', async () => {
-    const maya = await signUp();
+    const maya = await signUpWithEmail();
     const late = await signUp();
     const { fid, inviteCode } = await expectOk(call<{ fid: string; inviteCode: string }>('createFamily', familyInput(), maya));
     await db.doc(`families/${fid}`).update({ 'seats.b': 'someone-else', memberUids: FieldValue.arrayUnion('someone-else') });
@@ -297,7 +297,7 @@ describe('claimSeat + releaseSeat', () => {
   });
 
   test('a real family has no claimable seat', async () => {
-    const maya = await signUp();
+    const maya = await signUpWithEmail();
     const judge = await signUp();
     const { fid } = await expectOk(call<{ fid: string; inviteCode: string }>('createFamily', familyInput(), maya));
     await db.doc(`families/${fid}`).update({ seatClaim: { code: 'REALFM', expiresAt: Timestamp.fromMillis(Date.now() + DAY) } });
@@ -324,7 +324,7 @@ describe('deleteFamily', () => {
   });
 
   test('a member erases the whole family and both parents lose the link', async () => {
-    const maya = await signUp();
+    const maya = await signUpWithEmail();
     const dan = await signUp();
     const { fid, inviteCode } = await expectOk(call<{ fid: string; inviteCode: string }>('createFamily', familyInput(), maya));
     await expectOk(call('joinFamily', { code: inviteCode, name: 'Dan' }, dan));
@@ -348,7 +348,7 @@ describe('deleteFamily', () => {
   });
 
   test('deleting a family with a pending invite removes the invite', async () => {
-    const maya = await signUp();
+    const maya = await signUpWithEmail();
     const { fid, inviteCode } = await expectOk(call<{ fid: string; inviteCode: string }>('createFamily', familyInput(), maya));
     await expectOk(call('deleteFamily', { fid }, maya));
     expect((await db.doc(`invites/${inviteCode}`).get()).exists).toBe(false);

@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, test } from 'vitest';
-import { CODE_ALPHABET, callableOptions, normalizeCode, parseCustody, parseIsoDate, randomCode } from '../../src/common.js';
+import { HttpsError, type CallableRequest } from 'firebase-functions/https';
+import { CODE_ALPHABET, callableOptions, normalizeCode, parseCustody, parseIsoDate, randomCode, requireAccount } from '../../src/common.js';
 
 describe('callableOptions', () => {
   const saved = process.env.FUNCTIONS_EMULATOR;
@@ -57,5 +58,31 @@ describe('dates and custody', () => {
     expect(() => parseCustody({ ...c, anchor: '2026-11-29' })).toThrow(/Monday/);
     expect(() => parseCustody({ ...c, handoffTime: '7:30' })).toThrow(/HH:MM/);
     expect(() => parseCustody({ ...c, first: 'c' })).toThrow(/first/);
+  });
+});
+
+describe('requireAccount', () => {
+  const req = (auth: unknown) => ({ auth, data: {}, rawRequest: {}, acceptsStreaming: false }) as unknown as CallableRequest<unknown>;
+  const as = (provider: string) => req({ uid: 'u1', token: { uid: 'u1', firebase: { sign_in_provider: provider, identities: {} } } });
+
+  test('a Google, email or other non-anonymous sign-in passes', () => {
+    expect(requireAccount(as('google.com'))).toBe('u1');
+    expect(requireAccount(as('password'))).toBe('u1');
+  });
+
+  test('a guest (anonymous) session is permission-denied with a reason', () => {
+    let err: unknown;
+    try {
+      requireAccount(as('anonymous'));
+    } catch (e) {
+      err = e;
+    }
+    expect(err).toBeInstanceOf(HttpsError);
+    expect((err as HttpsError).code).toBe('permission-denied');
+    expect((err as HttpsError).message).toMatch(/sign in/i);
+  });
+
+  test('no auth at all is unauthenticated', () => {
+    expect(() => requireAccount(req(undefined))).toThrow(/Sign in first/);
   });
 });

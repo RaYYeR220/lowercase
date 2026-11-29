@@ -1,6 +1,6 @@
 import { HttpsError, onCall } from 'firebase-functions/https';
 import { logger } from 'firebase-functions';
-import { FieldValue, getFirestore, Timestamp, type Firestore } from 'firebase-admin/firestore';
+import { FieldValue, getFirestore, Timestamp, type Firestore, type Transaction } from 'firebase-admin/firestore';
 import { GENESIS_HASH, type Custody } from '@lowercase/shared';
 import {
   DAY,
@@ -12,14 +12,18 @@ import {
   normalizeCode,
   parseCustody,
   randomCode,
+  requireAccount,
   requireFid,
   requireUid,
   type FamilyDoc,
 } from './common.js';
+import { storedCount, withCodeThrottle } from './limits.js';
 import { fcmSender, pushToUser, type PushSender } from './notify.js';
 
 export const INVITE_TTL_MS = 7 * DAY;
 export const MAX_CHILDREN = 6;
+/** Families one uid may ever create (`users/{uid}.familiesCreated`). */
+export const MAX_FAMILIES_PER_USER = 3;
 
 export interface NewFamily {
   names: { a: string };
@@ -57,20 +61,35 @@ export function parseNewFamily(data: unknown, now: Date): NewFamily {
   return { names: { a }, children, split: { a: split.a as number, b: split.b as number }, custody: parseCustody(data.custody) };
 }
 
-const ALREADY_EXISTS = 6;
+async function unusedInviteCode(db: Firestore, tx: Transaction): Promise<string> {
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const code = randomCode();
+    if (!(await tx.get(db.doc(`invites/${code}`))).exists) return code;
+  }
+  throw new HttpsError('unavailable', 'Could not allocate an invite code, try again.');
+}
 
+/**
+ * Creates a real family with the caller in seat a, plus a 7-day invite for the co-parent.
+ * The per-uid cap is a counter on `users/{uid}` read and bumped in the same transaction that
+ * writes the family, so parallel calls cannot get past it.
+ */
 export async function createFamilyHandler(db: Firestore, uid: string, data: unknown, now = new Date()): Promise<{ fid: string; inviteCode: string }> {
   const input = parseNewFamily(data, now);
   const famRef = db.collection('families').doc();
-  for (let attempt = 0; attempt < 5; attempt++) {
-    const inviteCode = randomCode();
-    const batch = db.batch();
-    batch.create(db.doc(`invites/${inviteCode}`), {
+  const userRef = db.doc(`users/${uid}`);
+  return db.runTransaction(async (tx) => {
+    const created = storedCount((await tx.get(userRef)).get('familiesCreated'));
+    if (created >= MAX_FAMILIES_PER_USER) {
+      throw new HttpsError('resource-exhausted', `One account can create up to ${MAX_FAMILIES_PER_USER} families.`);
+    }
+    const inviteCode = await unusedInviteCode(db, tx);
+    tx.create(db.doc(`invites/${inviteCode}`), {
       fid: famRef.id,
       createdBy: uid,
       expiresAt: Timestamp.fromMillis(now.getTime() + INVITE_TTL_MS),
     });
-    batch.set(famRef, {
+    tx.set(famRef, {
       seats: { a: uid },
       memberUids: [uid],
       names: input.names,
@@ -82,23 +101,24 @@ export async function createFamilyHandler(db: Firestore, uid: string, data: unkn
       chainHead: { seq: 0, hash: GENESIS_HASH },
       inviteCode,
     });
-    batch.set(db.doc(`users/${uid}`), { fids: FieldValue.arrayUnion(famRef.id) }, { merge: true });
-    try {
-      await batch.commit();
-      return { fid: famRef.id, inviteCode };
-    } catch (err) {
-      if ((err as { code?: unknown }).code !== ALREADY_EXISTS) throw err;
-    }
-  }
-  throw new HttpsError('unavailable', 'Could not allocate an invite code, try again.');
+    tx.set(userRef, { fids: FieldValue.arrayUnion(famRef.id), familiesCreated: created + 1 }, { merge: true });
+    return { fid: famRef.id, inviteCode };
+  });
 }
+
+const isWrongInvite = (err: unknown) => err instanceof HttpsError && err.code === 'not-found';
 
 export async function joinFamilyHandler(db: Firestore, uid: string, data: unknown, now = new Date()): Promise<{ fid: string }> {
   if (!isRecord(data)) invalid('code and name are required.');
   const name = cleanName(data.name, 'name');
   const code = normalizeCode(data.code);
-  if (!code) throw new HttpsError('not-found', 'That invite code is not valid.');
+  return withCodeThrottle(db, uid, now, isWrongInvite, async () => {
+    if (!code) throw new HttpsError('not-found', 'That invite code is not valid.');
+    return joinInTx(db, uid, code, name, now);
+  });
+}
 
+function joinInTx(db: Firestore, uid: string, code: string, name: string, now: Date): Promise<{ fid: string }> {
   return db.runTransaction(async (tx) => {
     const inviteRef = db.doc(`invites/${code}`);
     const invite = await tx.get(inviteRef);
@@ -166,6 +186,6 @@ export async function deleteFamilyHandler(db: Firestore, sender: PushSender, uid
   return { ok: true };
 }
 
-export const createFamily = onCall(callableOptions(), (req) => createFamilyHandler(getFirestore(), requireUid(req), req.data));
+export const createFamily = onCall(callableOptions(), (req) => createFamilyHandler(getFirestore(), requireAccount(req), req.data));
 export const joinFamily = onCall(callableOptions(), (req) => joinFamilyHandler(getFirestore(), requireUid(req), req.data));
 export const deleteFamily = onCall(callableOptions(), (req) => deleteFamilyHandler(getFirestore(), fcmSender, requireUid(req), req.data));

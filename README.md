@@ -95,7 +95,7 @@ Solid arrows run in the live demo. Dotted arrows are the fallback paths.
 - **App Check**: reCAPTCHA Enterprise on the web, limited-use tokens for AI Logic and callables, enforced on AI Logic, Firestore and Functions.
 - **Remote Config**: model names, every inference mode, every prompt, thresholds and a `cloud_enabled` kill switch, with real-time updates. One file, [`shared/config/defaults.json`](shared/config/defaults.json), seeds the web app, the Android app and the Remote Config template.
 - **Firestore**: security rules make messages create-only and seat-scoped; 75 rule tests run against the emulator.
-- **Cloud Functions**: integrity chain, push to the other parent, demo families and the seat claim, retention cleanup, and a budget guard that turns cloud features off (on-device keeps working) if spend reaches the cap.
+- **Cloud Functions**: integrity chain, push to the other parent, demo families and the seat claim, retention cleanup, a budget guard that turns cloud features off (on-device keeps working) if spend reaches the cap and back on when a new budget period starts, and per-account limits on demo families, families and invite-code guesses.
 - **Auth**: Google sign-in for real families, anonymous sessions for the demo.
 
 The deterministic parts (facts lock, threat stop, rules-only tone, custody schedule, expense split, record chain) live once in [`shared/`](shared/) with JSON fixtures; the Android port runs the same fixtures.
@@ -106,10 +106,10 @@ The deterministic parts (facts lock, threat stop, rules-only tone, custody sched
 |---|---|
 | `shared` (facts lock, threats, schedule, split, chain) | 206 |
 | `firebase/rules-tests` (security rules, emulator) | 75 |
-| `functions` (unit + emulator) | 265 |
-| `web` (AI routing, gates, features, record) | 66 |
+| `functions` (unit + emulator) | 308 |
+| `web` (AI routing, gates, features, record, eval runner) | 68 + 1 end-to-end |
 | `eval` (dataset labels, renderer) | 73 |
-| `android` (Kotlin port on the shared fixtures, AI layer, data) | 264 |
+| `android` (Kotlin port on the shared fixtures, AI layer, data, screen logic) | 306 |
 
 ## Run it locally
 

@@ -1,16 +1,26 @@
 import { HttpsError, onCall } from 'firebase-functions/https';
 import { FieldValue, getFirestore, type DocumentReference, type Firestore, type Timestamp, type Transaction } from 'firebase-admin/firestore';
 import { BOT, callableOptions, isRecord, normalizeCode, requireFid, requireUid, type FamilyDoc } from './common.js';
+import { withCodeThrottle } from './limits.js';
 
 const WRONG_CODE = 'That seat code is wrong or has expired.';
 
+const isWrongSeatCode = (err: unknown) => err instanceof HttpsError && err.code === 'permission-denied' && err.message === WRONG_CODE;
+
 /**
  * "Take Dan's seat": a second device enters the demo family's seat code and plays the
- * co-parent instead of the bot. Codes only exist on demo families.
+ * co-parent instead of the bot. Codes only exist on demo families. Wrong codes count against
+ * the caller's hourly budget.
  */
 export async function claimSeatHandler(db: Firestore, uid: string, data: unknown, now = new Date()): Promise<{ fid: string; seat: 'b' }> {
   const code = normalizeCode(isRecord(data) ? data.code : undefined);
-  if (!code) throw new HttpsError('permission-denied', WRONG_CODE);
+  return withCodeThrottle(db, uid, now, isWrongSeatCode, async () => {
+    if (!code) throw new HttpsError('permission-denied', WRONG_CODE);
+    return claimByCode(db, uid, code, now);
+  });
+}
+
+async function claimByCode(db: Firestore, uid: string, code: string, now: Date): Promise<{ fid: string; seat: 'b' }> {
   const matches = await db.collection('families').where('seatClaim.code', '==', code).get();
   const refs = matches.docs.filter((d) => d.get('demo') === true).map((d) => d.ref);
   if (refs.length === 0) throw new HttpsError('permission-denied', WRONG_CODE);

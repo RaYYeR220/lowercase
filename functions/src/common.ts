@@ -21,6 +21,15 @@ export function requireUid(req: CallableRequest<unknown>): string {
   return uid;
 }
 
+/** The caller's uid, for actions a guest (anonymous) session may not take. */
+export function requireAccount(req: CallableRequest<unknown>): string {
+  const uid = requireUid(req);
+  if (req.auth?.token.firebase?.sign_in_provider === 'anonymous') {
+    throw new HttpsError('permission-denied', 'Creating a family needs an account: sign in with Google first. Guest sessions can only try the demo.');
+  }
+  return uid;
+}
+
 /** Invite and seat codes: no 0/O/1/I, so they survive being read aloud or typed from a QR caption. */
 export const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
