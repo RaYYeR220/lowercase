@@ -95,7 +95,7 @@ export interface CallSpec {
   schema?: object;
   image?: { mimeType: 'image/jpeg' | 'image/png'; base64: string };
   maxOutputTokens?: number;
-  /** Cloud thinking level: a single check stays at the minimum; drafting a reply may think a little. Default 'thinking_check'. */
+  /** Remote Config key for the cloud thinking level of this call. Default 'thinking_check'. */
   thinkingKey?: 'thinking_check' | 'thinking_assist';
   /** Plain words for the receipt when the cloud answers, e.g. "the draft (212 characters)". */
   uploadDescription: string;

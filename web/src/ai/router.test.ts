@@ -40,12 +40,12 @@ beforeEach(() => {
 });
 
 describe('cloud request shape', () => {
-  test('a check asks the cloud model for minimal thinking and gives up after the configured timeout', async () => {
+  test('a check asks the cloud model for low thinking and gives up after the configured timeout', async () => {
     status.value = 'unavailable';
     queue({ text: '{}', source: 'in_cloud' });
     await runModel(spec, 'go');
     const cloud = calls[0].params.inCloudParams as { generationConfig: { thinkingConfig: { thinkingLevel: string } } };
-    expect(cloud.generationConfig.thinkingConfig.thinkingLevel).toBe('MINIMAL');
+    expect(cloud.generationConfig.thinkingConfig.thinkingLevel).toBe('LOW');
     expect(calls[0].options).toEqual({ timeout: 20000 });
   });
 

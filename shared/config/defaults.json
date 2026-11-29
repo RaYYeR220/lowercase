@@ -12,7 +12,7 @@
   "mode_bot": "only_in_cloud",
   "tone_debounce_ms": "700",
   "send_hold_ms": "2000",
-  "thinking_check": "MINIMAL",
+  "thinking_check": "LOW",
   "thinking_assist": "LOW",
   "cloud_timeout_ms": "20000",
   "price_in_per_mtok": "",

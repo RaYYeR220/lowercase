@@ -31,7 +31,7 @@ import kotlinx.serialization.KSerializer
 import kotlinx.serialization.json.Json
 
 /**
- * How the cloud model is asked to work, from Remote Config: a single check thinks as little as possible, a chat or
+ * How the cloud model is asked to work, from Remote Config: a check thinks at the lowest level the model accepts, a chat or
  * calendar turn may think a little more, and every cloud request gives up after [timeoutMs].
  */
 data class CloudTuning(val checkThinking: String, val assistThinking: String, val timeoutMs: Long)
@@ -65,7 +65,7 @@ class Hybrid(
     private val ai: FirebaseAI,
     /** The cloud model name used for status checks and downloads (Remote Config `model_main`). */
     private val statusModelName: () -> String,
-    private val tuning: () -> CloudTuning = { CloudTuning("MINIMAL", "LOW", DEFAULT_TIMEOUT_MS) },
+    private val tuning: () -> CloudTuning = { CloudTuning("LOW", "LOW", DEFAULT_TIMEOUT_MS) },
     private val clock: () -> Long = System::currentTimeMillis,
 ) : ModelGateway {
     private val json = Json { encodeDefaults = true }
