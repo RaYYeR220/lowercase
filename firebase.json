@@ -29,6 +29,10 @@
     }
   ],
   "hosting": {
+    "predeploy": [
+      "npm --prefix web run build",
+      "node scripts/stage-apk.mjs"
+    ],
     "public": "web/dist",
     "ignore": [
       "firebase.json",
