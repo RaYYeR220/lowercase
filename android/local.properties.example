@@ -1,0 +1,17 @@
+# Copy to local.properties (untracked) and fill in. Android Studio writes sdk.dir itself.
+sdk.dir=C:/Users/you/AppData/Local/Android/Sdk
+
+# Firebase Android app (Project settings > Your apps > app.lowercase). Missing values leave the app
+# in its "not configured" state: rules-only checks, no sign-in, no sync.
+firebase.apiKey=
+firebase.appId=
+firebase.projectId=lowercase-wonm2n
+firebase.gcmSenderId=
+firebase.storageBucket=lowercase-wonm2n.firebasestorage.app
+
+# Fixed App Check debug token registered in the Firebase console (App Check > Apps > Manage debug tokens).
+# Only debuggable builds read it.
+appcheck.debugToken=
+
+# Optional: OAuth web client id for Google sign-in through Credential Manager.
+google.webClientId=
