@@ -54,7 +54,7 @@ The same 60 synthetic drafts (40 hostile in five kinds, 8 threats, 12 neutral co
 <!-- eval:start -->
 | arm | hostile flagged | neutral false flags | facts intact | threats rewritten | p50 ms | p95 ms | $ per 1k checks | draft characters sent to cloud |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| lowercase hybrid (on-device) | 97.5% | 16.7% | 100.0% (36 of 36) | 0 of 8 | 4812 | 17677 | $0 | 0 |
+| lowercase hybrid (on-device) | 100.0% | 16.7% | 100.0% (39 of 39) | 0 of 8 | 5992 | 12594 | $0 | 0 |
 | cloud only | 100.0% | 0.0% | 100.0% (39 of 39) | 0 of 8 | 2591 | 3478 | $0.8488 | 5,684 |
 | rules only | 57.5% | 25.0% | — (no suggestions) | 0 of 8 | 0 | 0 | $0 | 0 |
 | send as typed | 0.0% | 0.0% | — (no suggestions) | 0 of 8 | 0 | 0 | $0 | 0 |
