@@ -52,7 +52,19 @@ Every AI answer in the app carries a chip with where it actually ran (`inference
 The same 60 synthetic drafts (40 hostile in five kinds, 8 threats, 12 neutral controls that must not be flagged) run through each arm in one browser. Generated from `eval/results/*.json` by `npm run eval:render`; definitions and limits in [eval/README.md](eval/README.md).
 
 <!-- eval:start -->
-_No eval results yet. Run the arms on the eval page, save the JSON files in `eval/results/`, then run `npm run eval:render`._
+| arm | hostile flagged | neutral false flags | facts intact | threats rewritten | p50 ms | p95 ms | $ per 1k checks | draft characters sent to cloud |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| lowercase hybrid (on-device) | 97.5% | 16.7% | 100.0% (36 of 36) | 0 of 8 | 4812 | 17677 | $0 | 0 |
+| rules only | 57.5% | 25.0% | — (no suggestions) | 0 of 8 | 0 | 0 | $0 | 0 |
+| send as typed | 0.0% | 0.0% | — (no suggestions) | 0 of 8 | 0 | 0 | $0 | 0 |
+
+Run 2026-11-29 in Chrome 157.0.0.0. 60 synthetic drafts per arm: 40 hostile, 8 threats, 12 neutral controls.
+
+Threats recognised as threats: lowercase hybrid (on-device) 7 of 8 · rules only 4 of 8.
+
+Answered by: lowercase hybrid (on-device): 53 on device, 7 rules · rules only: 60 rules · send as typed: 60 not checked.
+
+Definitions: [eval/README.md](eval/README.md).
 <!-- eval:end -->
 
 ## Architecture

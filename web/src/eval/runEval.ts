@@ -1,5 +1,6 @@
 import { gateSuggestion, ruleTone, type ToneLevel } from '@lowercase/shared';
 import { checkTone } from '../ai/features/tone';
+import { warmUpDevice } from '../ai/warmup';
 import { receipts } from '../ai/receipts';
 import { getOverride, setOverride } from '../ai/router';
 import type { AIReceipt, Source } from '../ai/types';
@@ -235,6 +236,8 @@ export interface RunOptions {
   sleep?: (ms: number) => Promise<void>;
   now?: () => number;
   userAgent?: string;
+  /** Loads the on-device model before the first timed draft (default: the app's own warm-up). */
+  warmUp?: () => Promise<void>;
   /** Continue a run that stopped part-way (e.g. the tab was closed). */
   resume?: Checkpoint;
   onCheckpoint?: (c: Checkpoint) => void;
@@ -303,7 +306,11 @@ export async function runArm(
   const checkpoint = () => opts.onCheckpoint?.({ arm, runAt, results: [...results], calls: [...calls], models: [...models] });
 
   try {
-    if (arm === 'hybrid') setOverride('auto');
+    if (arm === 'hybrid') {
+      setOverride('auto');
+      // The app warms the on-device model when it opens; measure the same steady state here.
+      await (opts.warmUp ?? warmUpDevice)();
+    }
     if (arm === 'cloud') setOverride('force-cloud');
 
     for (const [index, item] of items.entries()) {

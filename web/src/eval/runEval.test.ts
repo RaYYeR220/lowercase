@@ -260,7 +260,7 @@ describe('runArm', () => {
       { receipt: cloudReceipt(), result: toneResult('IN_CLOUD', 'calm') },
       { result: toneResult('RULES', 'threat') },
     ];
-    const r = await runArm('cloud', items, undefined, { sleep: async () => undefined });
+    const r = await runArm('cloud', items, undefined, { sleep: async () => undefined , warmUp: async () => {}});
     expect(r.summary).toMatchObject({ usdPer1k: null, costBasis: 'price not set' });
   });
 

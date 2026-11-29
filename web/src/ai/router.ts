@@ -234,6 +234,6 @@ export async function runModel<T>(spec: CallSpec, prompt: string): Promise<AIRes
   } catch (e) {
     const latencyMs = Math.round(performance.now() - t0);
     const source: Source = route.mode === 'only_on_device' ? 'ON_DEVICE' : 'IN_CLOUD';
-    return finish({ data: null, source, latencyMs, model: name, leftDevice: null, note: shortError(e) });
+    return finish({ data: null, source, latencyMs, model: source === 'ON_DEVICE' ? 'gemini-nano' : name, leftDevice: null, note: shortError(e) });
   }
 }
