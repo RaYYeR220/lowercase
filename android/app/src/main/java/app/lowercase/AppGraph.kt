@@ -42,7 +42,7 @@ class AppGraph(context: Context) {
 
     val receipts = Receipts()
 
-    /** The hybrid gateway, Gemini Developer API backend, with replay-protected (limited-use) App Check tokens. */
+    /** The hybrid gateway on the Gemini API in Vertex AI, with replay-protected (limited-use) App Check tokens. */
     val hybrid: Hybrid? = firebaseApp?.let { app ->
         Hybrid(FirebaseAI.getInstance(app, GenerativeBackend.agentPlatform(AI_LOCATION), true), { config.cfg(ConfigKey.MODEL_MAIN) })
     }
