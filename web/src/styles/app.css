@@ -400,6 +400,11 @@ fieldset {
   color: var(--fact);
   font-weight: 500;
 }
+.facts-view dd.muted {
+  grid-column: 1 / -1;
+  color: var(--ink-3);
+  font-weight: 400;
+}
 .original {
   margin: 0;
   color: var(--ink-2);

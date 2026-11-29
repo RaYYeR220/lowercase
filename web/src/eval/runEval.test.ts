@@ -255,6 +255,7 @@ describe('runArm', () => {
   });
 
   test('cloud calls with no price set report usdPer1k null', async () => {
+    setConfigReader((k) => (k === 'price_in_per_mtok' || k === 'price_out_per_mtok' ? 'unset' : undefined));
     tone.replies = [
       { receipt: cloudReceipt(), result: toneResult('IN_CLOUD', 'hostile') },
       { receipt: cloudReceipt(), result: toneResult('IN_CLOUD', 'calm') },

@@ -148,14 +148,35 @@ export function Thread(props: {
 }) {
   const { family, messages, mySeat } = props;
   const names: Record<Seat, string> = { a: family.names.a, b: family.names.b ?? 'Co-parent' };
-  const end = useRef<HTMLDivElement>(null);
+  const root = useRef<HTMLDivElement>(null);
+  // Stay at the newest message while the reader is at the bottom of the page; the composer sits below the
+  // thread, so the page bottom is the only place where nothing is hidden behind it.
+  const pinned = useRef(true);
   useEffect(() => {
-    // scrollIntoView returns a promise in current Chrome; an effect must not return it.
-    void end.current?.scrollIntoView({ block: 'end' });
+    const onScroll = () => {
+      const d = document.documentElement;
+      pinned.current = d.scrollHeight - (d.scrollTop + window.innerHeight) < 120;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+  useEffect(() => {
+    const el = root.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    // Facts cards fill in after the model answers; keep the bottom in view as they grow.
+    const ro = new ResizeObserver(() => {
+      if (pinned.current) window.scrollTo({ top: document.documentElement.scrollHeight });
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  useEffect(() => {
+    pinned.current = true;
+    window.scrollTo({ top: document.documentElement.scrollHeight });
   }, [messages.length]);
 
   return (
-    <div className="thread">
+    <div className="thread" ref={root}>
       {messages.map((m) => {
         const mine = m.authorSeat === mySeat;
         const proposal = m.kind === 'swap' ? props.proposals.find((p) => p.id === m.refId) : undefined;
@@ -179,7 +200,6 @@ export function Thread(props: {
           </div>
         );
       })}
-      <div ref={end} />
     </div>
   );
 }
