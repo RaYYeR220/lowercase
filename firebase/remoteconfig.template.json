@@ -100,7 +100,7 @@
         },
         "send_hold_ms": {
           "defaultValue": {
-            "value": "2000"
+            "value": "8000"
           },
           "valueType": "NUMBER"
         },

@@ -11,7 +11,7 @@
   "mode_calendar": "only_in_cloud",
   "mode_bot": "only_in_cloud",
   "tone_debounce_ms": "700",
-  "send_hold_ms": "2000",
+  "send_hold_ms": "8000",
   "thinking_check": "LOW",
   "thinking_assist": "LOW",
   "cloud_timeout_ms": "20000",
