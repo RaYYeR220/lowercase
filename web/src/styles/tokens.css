@@ -1,34 +1,36 @@
-/* Design tokens. The landing and the app read only these variables. */
+/* Design tokens (art direction: warm paper ground, Instrument Sans, one cobalt accent, heat only on hot words).
+   The landing and the app read only these variables. */
 :root {
-  --font-display: 'Instrument Sans', 'Inter', system-ui, sans-serif;
-  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --font-display: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', Menlo, monospace;
 
   --bg: #f2f0eb;
-  --surface: #fbfaf7;
-  --field: #e9e6df;
-  --ink: #141412;
-  --ink-2: #4e4b45;
-  --ink-3: #8a867e;
-  --line: rgb(20 20 18 / 0.1);
-  --line-strong: rgb(20 20 18 / 0.18);
+  --surface: #f8f7f3;
+  --field: #e8e5de;
+  --ink: #121110;
+  --ink-2: #5a5751;
+  --ink-3: #8f8b83;
+  --line: rgb(18 17 16 / 0.1);
+  --line-strong: rgb(18 17 16 / 0.16);
 
-  --accent: #2443d6;
+  --accent: #2448e8;
+  --accent-deep: #1a35c4;
   --accent-ink: #ffffff;
-  --accent-soft: rgb(36 67 214 / 0.1);
-  --fact: #2443d6;
-  --heat: #d9472b;
-  --heat-soft: rgb(217 71 43 / 0.12);
+  --accent-soft: rgb(36 72 232 / 0.1);
+  --fact: #2448e8;
+  --heat: #e2482c;
+  --heat-soft: rgb(226 72 44 / 0.12);
   --threat: #c4262e;
   --threat-soft: rgb(196 38 46 / 0.1);
   --ok: #1f7a4c;
   --device: #1f7a4c;
   --cloud: #6a5acd;
 
-  --radius-xs: 4px;
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 22px;
+  --radius-xs: 2px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
   --radius-pill: 999px;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);

@@ -104,12 +104,13 @@ fieldset {
   cursor: default;
 }
 .btn-primary {
-  background: var(--ink);
-  color: var(--bg);
-  border-color: var(--ink);
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
 }
 .btn-primary:hover {
-  background: var(--ink-2);
+  background: var(--accent-deep);
+  border-color: var(--accent-deep);
 }
 .btn-ghost {
   background: transparent;
@@ -429,6 +430,10 @@ fieldset {
 }
 .card p {
   margin: 0;
+}
+.card > .btn,
+.card > .row {
+  justify-self: start;
 }
 .card-kind {
   font-size: 11.5px;
@@ -885,8 +890,8 @@ fieldset {
   color: var(--ink-2);
 }
 .seg button.on {
-  background: var(--ink);
-  color: var(--bg);
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 .routes {
   width: 100%;
