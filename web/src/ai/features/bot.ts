@@ -17,6 +17,7 @@ export async function danReply(thread: ThreadLine[]): Promise<AIResult<string>> 
     return { data: null, ...r };
   }
   const { model, name } = cloudModel('only_in_cloud', {
+    thinkingKey: 'thinking_check',
     modelKey: 'model_lite',
     systemInstruction: cfg('prompt_bot'),
     generationConfig: { maxOutputTokens: 160 },

@@ -104,6 +104,24 @@
           },
           "valueType": "NUMBER"
         },
+        "thinking_check": {
+          "defaultValue": {
+            "value": "MINIMAL"
+          },
+          "valueType": "STRING"
+        },
+        "thinking_assist": {
+          "defaultValue": {
+            "value": "LOW"
+          },
+          "valueType": "STRING"
+        },
+        "cloud_timeout_ms": {
+          "defaultValue": {
+            "value": "20000"
+          },
+          "valueType": "NUMBER"
+        },
         "price_in_per_mtok": {
           "defaultValue": {
             "value": ""

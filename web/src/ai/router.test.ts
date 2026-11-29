@@ -39,6 +39,26 @@ beforeEach(() => {
   status.value = 'available';
 });
 
+describe('cloud request shape', () => {
+  test('a check asks the cloud model for minimal thinking and gives up after the configured timeout', async () => {
+    status.value = 'unavailable';
+    queue({ text: '{}', source: 'in_cloud' });
+    await runModel(spec, 'go');
+    const cloud = calls[0].params.inCloudParams as { generationConfig: { thinkingConfig: { thinkingLevel: string } } };
+    expect(cloud.generationConfig.thinkingConfig.thinkingLevel).toBe('MINIMAL');
+    expect(calls[0].options).toEqual({ timeout: 20000 });
+  });
+
+  test('a reply may think a little more, set from Remote Config', async () => {
+    status.value = 'unavailable';
+    setConfigReader((k) => (k === 'thinking_assist' ? 'MEDIUM' : undefined));
+    queue({ text: 'ok', source: 'in_cloud' });
+    await runModel({ ...spec, schema: undefined, thinkingKey: 'thinking_assist' }, 'go');
+    const cloud = calls[0].params.inCloudParams as { generationConfig: { thinkingConfig: { thinkingLevel: string } } };
+    expect(cloud.generationConfig.thinkingConfig.thinkingLevel).toBe('MEDIUM');
+  });
+});
+
 describe('resolveRoute', () => {
   const base = { override: 'auto' as const, device: 'available' as const, cloudBlocked: null };
   test.each([

@@ -12,11 +12,14 @@ import com.google.firebase.ai.type.FunctionDeclaration
 import com.google.firebase.ai.type.FunctionResponsePart
 import com.google.firebase.ai.type.GenerateContentResponse
 import com.google.firebase.ai.type.GenerateObjectResponse
+import com.google.firebase.ai.type.RequestOptions
 import com.google.firebase.ai.type.Schema
+import com.google.firebase.ai.type.ThinkingLevel
 import com.google.firebase.ai.type.Tool
 import com.google.firebase.ai.type.UsageMetadata
 import com.google.firebase.ai.type.content
 import com.google.firebase.ai.type.generationConfig
+import com.google.firebase.ai.type.thinkingConfig
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -26,6 +29,21 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.json.Json
+
+/**
+ * How the cloud model is asked to work, from Remote Config: a single check thinks as little as possible, a chat or
+ * calendar turn may think a little more, and every cloud request gives up after [timeoutMs].
+ */
+data class CloudTuning(val checkThinking: String, val assistThinking: String, val timeoutMs: Long)
+
+/** Maps a Remote Config thinking level ("MINIMAL", "LOW", …) to the SDK value; unknown values leave the model default. */
+internal fun thinkingLevelOf(value: String): ThinkingLevel? = when (value.trim().uppercase()) {
+    "MINIMAL" -> ThinkingLevel.MINIMAL
+    "LOW" -> ThinkingLevel.LOW
+    "MEDIUM" -> ThinkingLevel.MEDIUM
+    "HIGH" -> ThinkingLevel.HIGH
+    else -> null
+}
 
 /** Progress of the on-device model download, for the "download the model" chip. */
 sealed interface ModelDownload {
@@ -47,6 +65,7 @@ class Hybrid(
     private val ai: FirebaseAI,
     /** The cloud model name used for status checks and downloads (Remote Config `model_main`). */
     private val statusModelName: () -> String,
+    private val tuning: () -> CloudTuning = { CloudTuning("MINIMAL", "LOW", DEFAULT_TIMEOUT_MS) },
     private val clock: () -> Long = System::currentTimeMillis,
 ) : ModelGateway {
     private val json = Json { encodeDefaults = true }
@@ -62,17 +81,26 @@ class Hybrid(
         system: String?,
         maxOutputTokens: Int,
         tools: List<Tool>? = null,
-    ): GenerativeModel = ai.generativeModel(
+        assist: Boolean = false,
+    ): GenerativeModel {
+        val t = tuning()
+        val level = thinkingLevelOf(if (assist) t.assistThinking else t.checkThinking)
+        return ai.generativeModel(
         modelName = name,
-        generationConfig = generationConfig { this.maxOutputTokens = maxOutputTokens },
+        generationConfig = generationConfig {
+            this.maxOutputTokens = maxOutputTokens
+            if (level != null) thinkingConfig = thinkingConfig { thinkingLevel = level }
+        },
         tools = tools,
         systemInstruction = system?.let { content { text(it) } },
+        requestOptions = RequestOptions(timeoutInMillis = t.timeoutMs),
         onDeviceConfig = OnDeviceConfig(
             mode = sdkMode(mode),
             maxOutputTokens = maxOutputTokens,
             modelOption = ON_DEVICE_OPTION,
         ),
-    )
+        )
+    }
 
     /** A hybrid model handle whose on-device extension reports status and downloads Gemini Nano. */
     private fun onDeviceExtension() =
@@ -151,7 +179,7 @@ class Hybrid(
     }
 
     override suspend fun chat(request: ChatRequest): ModelReply {
-        val m = model(request.modelName, RequestedMode.ONLY_IN_CLOUD, request.system, request.maxOutputTokens)
+        val m = model(request.modelName, RequestedMode.ONLY_IN_CLOUD, request.system, request.maxOutputTokens, assist = true)
         val history = request.history.map { turn -> content(if (turn.fromUser) "user" else "model") { text(turn.text) } }
         return m.startChat(history).sendMessage(request.message).toReply()
     }
@@ -166,6 +194,7 @@ class Hybrid(
             request.system,
             request.maxOutputTokens,
             tools = listOf(Tool.functionDeclarations(declarations)),
+            assist = true,
         )
         val chat = m.startChat()
         return object : ToolChat {
@@ -192,6 +221,7 @@ class Hybrid(
         /** Gemini Nano 4 fast variant: per-pause checks need latency more than depth. */
         val ON_DEVICE_OPTION: OnDeviceModelOption = OnDeviceModelOption.PREVIEW_FAST
         private const val STATUS_TTL_MS = 5_000L
+        const val DEFAULT_TIMEOUT_MS = 20_000L
 
         fun sdkMode(mode: RequestedMode): InferenceMode = when (mode) {
             RequestedMode.ONLY_ON_DEVICE -> InferenceMode.ONLY_ON_DEVICE

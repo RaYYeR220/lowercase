@@ -1,6 +1,6 @@
-import { getGenerativeModel, InferenceMode, type GenerativeModel, type Part, type UsageMetadata } from 'firebase/ai';
+import { getGenerativeModel, InferenceMode, type GenerativeModel, type Part, type ThinkingLevel, type UsageMetadata } from 'firebase/ai';
 import { ai } from '../firebase';
-import { cfg, cfgBool, type ConfigKey } from '../config/rc';
+import { cfg, cfgBool, cfgNum, type ConfigKey } from '../config/rc';
 import { onDeviceStatus } from './availability';
 import { receipts } from './receipts';
 import type { AIResult, DeviceStatus, FeatureId, RequestedMode, RouteOverride, Source, TokenUsage } from './types';
@@ -95,6 +95,8 @@ export interface CallSpec {
   schema?: object;
   image?: { mimeType: 'image/jpeg' | 'image/png'; base64: string };
   maxOutputTokens?: number;
+  /** Cloud thinking level: a single check stays at the minimum; drafting a reply may think a little. Default 'thinking_check'. */
+  thinkingKey?: 'thinking_check' | 'thinking_assist';
   /** Plain words for the receipt when the cloud answers, e.g. "the draft (212 characters)". */
   uploadDescription: string;
   /** Shown on the receipt when nothing else is noted, e.g. "warm-up". */
@@ -105,7 +107,9 @@ const modelCache = new Map<string, GenerativeModel>();
 
 function buildModel(spec: CallSpec, mode: RequestedMode): { model: GenerativeModel; name: string } {
   const name = cfg(spec.modelKey);
-  const key = [spec.feature, mode, name, spec.image ? 'img' : 'txt', spec.system, spec.schema ? 'json' : 'text'].join('|');
+  const thinkingLevel = cfg(spec.thinkingKey ?? 'thinking_check') as ThinkingLevel;
+  const timeout = cfgNum('cloud_timeout_ms');
+  const key = [spec.feature, mode, name, spec.image ? 'img' : 'txt', spec.system, spec.schema ? 'json' : 'text', thinkingLevel, timeout].join('|');
   let model = modelCache.get(key);
   if (!model) {
     model = getGenerativeModel(ai, {
@@ -128,10 +132,11 @@ function buildModel(spec: CallSpec, mode: RequestedMode): { model: GenerativeMod
               responseMimeType: 'application/json',
               responseJsonSchema: spec.schema as Record<string, unknown>,
               maxOutputTokens: spec.maxOutputTokens ?? 1024,
+              thinkingConfig: { thinkingLevel },
             }
-          : { maxOutputTokens: spec.maxOutputTokens ?? 512 },
+          : { maxOutputTokens: spec.maxOutputTokens ?? 512, thinkingConfig: { thinkingLevel } },
       },
-    });
+    }, { timeout });
     modelCache.set(key, model);
   }
   return { model, name };

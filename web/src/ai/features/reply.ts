@@ -56,6 +56,7 @@ export function startReplyChat(thread: ThreadLine[], me: 'a' | 'b', names: { a: 
           modelKey: 'model_main',
           system: cfg('prompt_reply'),
           maxOutputTokens: 300,
+          thinkingKey: 'thinking_assist',
           uploadDescription: 'the last 3 messages and your question',
         },
         `You are helping ${names[me]}. Last messages:\n${threadText(thread, names, 3)}\n\nQuestion: ${message}`,

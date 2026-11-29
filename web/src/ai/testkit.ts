@@ -8,7 +8,7 @@ export interface FakeReply {
   usage?: { promptTokenCount: number; candidatesTokenCount: number; thoughtsTokenCount?: number; totalTokenCount: number };
 }
 
-export const calls: { mode: string; prompt: unknown; params: Record<string, unknown> }[] = [];
+export const calls: { mode: string; prompt: unknown; params: Record<string, unknown>; options?: Record<string, unknown> }[] = [];
 let script: FakeReply[] = [];
 
 export function queue(...replies: FakeReply[]): void {
@@ -20,10 +20,10 @@ export function resetFake(): void {
   script = [];
 }
 
-export function fakeGetGenerativeModel(_ai: unknown, params: Record<string, unknown>) {
+export function fakeGetGenerativeModel(_ai: unknown, params: Record<string, unknown>, options?: Record<string, unknown>) {
   const mode = String(params.mode);
   const respond = async (prompt: unknown) => {
-    calls.push({ mode, prompt, params });
+    calls.push({ mode, prompt, params, options });
     const next = script.shift() ?? { text: '{}' };
     if (next.throws) throw next.throws;
     return {

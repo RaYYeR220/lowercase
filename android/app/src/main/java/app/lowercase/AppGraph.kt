@@ -4,6 +4,7 @@ import android.content.Context
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import app.lowercase.ai.DeviceWatch
+import app.lowercase.ai.CloudTuning
 import app.lowercase.ai.Hybrid
 import app.lowercase.ai.NoModelGateway
 import app.lowercase.ai.Receipts
@@ -44,7 +45,17 @@ class AppGraph(context: Context) {
 
     /** The hybrid gateway on the Gemini API in Vertex AI, with replay-protected (limited-use) App Check tokens. */
     val hybrid: Hybrid? = firebaseApp?.let { app ->
-        Hybrid(FirebaseAI.getInstance(app, GenerativeBackend.agentPlatform(AI_LOCATION), true), { config.cfg(ConfigKey.MODEL_MAIN) })
+        Hybrid(
+            FirebaseAI.getInstance(app, GenerativeBackend.agentPlatform(AI_LOCATION), true),
+            statusModelName = { config.cfg(ConfigKey.MODEL_MAIN) },
+            tuning = {
+                CloudTuning(
+                    checkThinking = config.cfg(ConfigKey.THINKING_CHECK),
+                    assistThinking = config.cfg(ConfigKey.THINKING_ASSIST),
+                    timeoutMs = config.cfg(ConfigKey.CLOUD_TIMEOUT_MS).toLongOrNull() ?: Hybrid.DEFAULT_TIMEOUT_MS,
+                )
+            },
+        )
     }
 
     val router = Router(
