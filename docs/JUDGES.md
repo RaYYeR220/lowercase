@@ -26,6 +26,8 @@ Paste:
 
 Choose **Use it** or **Keep mine** and send. Dan answers in a few seconds. Your message shows `suggested wording` and a lock `#17`: its place in the hash chain.
 
+**Second opinion (Nano machines).** Type a friendly message with a trigger word, e.g. *I'll never be late again, promise. See you Wednesday at 6pm.* Gemini Nano may flag "never". Press **Send** without taking its suggestion: the status reads *Gemini Nano flagged this · second opinion · cloud*, the cloud model reads that one message, clears it, and it is sent as typed with the tag `checked · on device → cloud`. Send an angry one as typed instead and the cloud agrees: its own calmer version appears once, labelled *Second opinion*.
+
 ## 4. Try a threat (30 s)
 
 > Pick Leo up Fri 6pm or you'll regret it.

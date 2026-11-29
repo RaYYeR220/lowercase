@@ -6,10 +6,10 @@ It's 11:40 pm. Maya's co-parent has just texted that Friday pickup moved to 5, t
 
 lowercase is a co-parenting messenger for separated parents. While you type, **Gemini Nano checks the tone on your own device** at every pause and offers a calmer version. Code makes sure every day, time, amount, place and child's name survives the rewrite, and threats are never rewritten. The draft you decide not to send never leaves your computer.
 
-Built on the **Firebase AI Logic hybrid inference SDK**: the per-keystroke work runs on-device where it is free, private and works offline; coordination that needs a bigger model, tools or voice runs in the cloud; and on a device without an on-device model the same code falls back to the cloud.
+Built on the **Firebase AI Logic hybrid inference SDK**: the per-keystroke work runs on-device where it is free, private and works offline; coordination that needs a bigger model, tools or voice runs in the cloud; and on a device without an on-device model the same code falls back to the cloud. When Gemini Nano flags a message and you send it as typed anyway, the larger cloud model reads that one message before it goes: a **second opinion** that clears Nano's false alarms without ever uploading a draft you didn't send.
 
 - **Live demo:** https://lowercase-wonm2n.web.app (no sign-up: *Try it as Maya*)
-- **Android app:** see [docs/JUDGES.md](docs/JUDGES.md) for the test build
+- **Android app:** [test build (APK)](https://lowercase-wonm2n.web.app/android/lowercase-0.1.0-judge.apk) · enter the code from *Take Dan's seat* to play the other parent
 - **5-minute review path:** [docs/JUDGES.md](docs/JUDGES.md) · **every claim and its evidence:** [docs/CLAIMS.md](docs/CLAIMS.md)
 
 ## Who it is for
@@ -38,6 +38,7 @@ Each feature has its own inference mode, set in Remote Config, with a reason:
 |---|---|---|---|
 | Tone check while typing | `ONLY_ON_DEVICE` (behind our own availability check) | A check on every pause is only free and fast on the device; unsent drafts never leave it | Rules-only highlights while typing, one check when you press Send |
 | Tone check on send | `PREFER_ON_DEVICE` | One check, on text you are sending anyway | Cloud |
+| Second opinion on send | `ONLY_IN_CLOUD` | Nano flagged a message you are sending as typed; the larger model confirms or clears it | Not needed: the send check already runs in the cloud |
 | Facts view for incoming messages | `PREFER_ON_DEVICE` | Instant, free, works offline | Cloud |
 | Receipt photo → expense | `PREFER_ON_DEVICE` (image input) | The photo stays on the device | Cloud, resized, location removed |
 | Help me reply | `PREFER_IN_CLOUD` | Multi-turn chat needs the cloud | Offline: one on-device answer |
@@ -92,10 +93,10 @@ flowchart LR
 
 Solid arrows run in the live demo. Dotted arrows are the fallback paths.
 
-- **Firebase AI Logic** (`firebase` JS 13.4; `firebase-ai` + `firebase-ai-ondevice` on Android): hybrid models with a per-feature `InferenceMode`, on-device structured output (JSON schema on the web, `@Generable` on Android), `inferenceSource` on every answer, function calling, the Gemini Live API.
+- **Firebase AI Logic** (`firebase` JS 13.4; `firebase-ai` + `firebase-ai-ondevice` on Android): hybrid models with a per-feature `InferenceMode`, on-device structured output (JSON schema on the web, `@Generable` on Android), `inferenceSource` on every answer, function calling, the Gemini Live API. Cloud calls use the Gemini API in Vertex AI (`global`), ask for a `LOW` thinking level (a tone check doesn't need to deliberate) and give up after 20 s, all set in Remote Config.
 - **App Check**: reCAPTCHA Enterprise on the web, limited-use tokens for AI Logic and callables, enforced on AI Logic, Firestore and Functions.
-- **Remote Config**: model names, every inference mode, every prompt, thresholds and a `cloud_enabled` kill switch, with real-time updates. One file, [`shared/config/defaults.json`](shared/config/defaults.json), seeds the web app, the Android app and the Remote Config template.
-- **Firestore**: security rules make messages create-only and seat-scoped; 75 rule tests run against the emulator.
+- **Remote Config**: model names, every inference mode, every prompt, thinking levels, timeouts, the second opinion switch, thresholds and a `cloud_enabled` kill switch, with real-time updates. One file, [`shared/config/defaults.json`](shared/config/defaults.json), seeds the web app, the Android app and the Remote Config template.
+- **Firestore**: security rules make messages create-only and seat-scoped; 76 rule tests run against the emulator.
 - **Cloud Functions**: integrity chain, push to the other parent, demo families and the seat claim, retention cleanup, a budget guard that turns cloud features off (on-device keeps working) if spend reaches the cap and back on when a new budget period starts, and per-account limits on demo families, families and invite-code guesses.
 - **Auth**: Google sign-in for real families, anonymous sessions for the demo.
 
@@ -106,11 +107,11 @@ The deterministic parts (facts lock, threat stop, rules-only tone, custody sched
 | Package | Tests |
 |---|---|
 | `shared` (facts lock, threats, schedule, split, chain) | 206 |
-| `firebase/rules-tests` (security rules, emulator) | 75 |
+| `firebase/rules-tests` (security rules, emulator) | 76 |
 | `functions` (unit + emulator) | 308 |
-| `web` (AI routing, gates, features, record, eval runner) | 68 + 1 end-to-end |
-| `eval` (dataset labels, renderer) | 73 |
-| `android` (Kotlin port on the shared fixtures, AI layer, data, screen logic) | 306 |
+| `web` (AI routing, gates, features, second opinion, record, eval runner) | 89 + 1 end-to-end |
+| `eval` (dataset labels, renderer) | 74 |
+| `android` (Kotlin port on the shared fixtures, AI layer, data, screen logic) | 315 |
 
 ## Run it locally
 
