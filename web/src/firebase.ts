@@ -1,5 +1,5 @@
 import { initializeApp } from 'firebase/app';
-import { initializeAppCheck, ReCaptchaEnterpriseProvider, type AppCheck } from 'firebase/app-check';
+import { getToken, initializeAppCheck, ReCaptchaEnterpriseProvider, type AppCheck } from 'firebase/app-check';
 import { connectAuthEmulator, getAuth } from 'firebase/auth';
 import { connectFirestoreEmulator, initializeFirestore, persistentLocalCache, persistentMultipleTabManager } from 'firebase/firestore';
 import { connectFunctionsEmulator, getFunctions } from 'firebase/functions';
@@ -30,6 +30,14 @@ export const appCheck: AppCheck | null = usingEmulators
       provider: new ReCaptchaEnterpriseProvider(RECAPTCHA_SITE_KEY),
       isTokenAutoRefreshEnabled: true,
     });
+
+// The first reCAPTCHA check in a browser can take several seconds. Running it while the landing page is
+// read means "Try it as Maya" and the first AI call do not wait for it.
+if (appCheck) {
+  const warm = () => void getToken(appCheck).catch(() => undefined);
+  if ('requestIdleCallback' in globalThis) requestIdleCallback(warm, { timeout: 2000 });
+  else setTimeout(warm, 500);
+}
 
 export const auth = getAuth(app);
 
