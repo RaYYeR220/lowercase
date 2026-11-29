@@ -16,6 +16,8 @@ export interface FamilyData {
   kidNames: string[];
   /** Accepted swaps as schedule overrides: the giver's day goes to the other parent and vice versa. */
   overrides: Override[];
+  /** A listener failed (e.g. permission denied after giving a seat back). */
+  error: string | null;
 }
 
 export function useFamilyData(fid: string | null, uid: string | null): FamilyData {
@@ -24,18 +26,28 @@ export function useFamilyData(fid: string | null, uid: string | null): FamilyDat
   const [messages, setMessages] = useState<Message[]>([]);
   const [proposals, setProposals] = useState<Proposal[]>([]);
   const [expenses, setExpenses] = useState<Expense[]>([]);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!fid || !uid) return;
     setLoading(true);
+    setError(null);
+    const fail = (e: Error) => {
+      setError(e.message);
+      setLoading(false);
+    };
     const offs = [
-      watchFamily(fid, (f) => {
-        setFamily(f);
-        setLoading(false);
-      }),
-      watchMessages(fid, setMessages),
-      watchProposals(fid, setProposals),
-      watchExpenses(fid, setExpenses),
+      watchFamily(
+        fid,
+        (f) => {
+          setFamily(f);
+          setLoading(false);
+        },
+        fail,
+      ),
+      watchMessages(fid, setMessages, fail),
+      watchProposals(fid, setProposals, fail),
+      watchExpenses(fid, setExpenses, fail),
     ];
     return () => offs.forEach((off) => off());
   }, [fid, uid]);
@@ -60,6 +72,7 @@ export function useFamilyData(fid: string | null, uid: string | null): FamilyDat
       drivesBot: Boolean(family?.demo && family.seats.b === 'bot' && mySeat === 'a'),
       kidNames: family?.children.map((c) => c.name) ?? [],
       overrides,
+      error,
     };
-  }, [family, loading, fid, uid, messages, proposals, expenses]);
+  }, [family, loading, fid, uid, messages, proposals, expenses, error]);
 }

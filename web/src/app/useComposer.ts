@@ -6,7 +6,7 @@ import { threatLexicon } from '../ai/features/lexicon';
 import type { Source, ToneCheck } from '../ai/types';
 import type { CheckedBy } from '../data/types';
 
-export type Stage = 'idle' | 'highlighting' | 'suggesting' | 'checking-send';
+export type Stage = 'idle' | 'highlighting' | 'suggesting' | 'checking-send' | 'sending';
 
 export interface ComposerState {
   draft: string;
@@ -53,6 +53,10 @@ export function useComposer(opts: { kidNames: string[]; deviceReady: boolean; on
   const [s, setS] = useState<ComposerState>(EMPTY);
   const version = useRef(0);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  /** One send at a time: messages are permanent, so a double click must never write twice. */
+  const sending = useRef(false);
+  /** Text the parent already saw a check for and chose to keep; it is sent as written. */
+  const kept = useRef<string | null>(null);
   const { kidNames, deviceReady, onSend } = opts;
 
   const runLive = useCallback(
@@ -60,7 +64,13 @@ export function useComposer(opts: { kidNames: string[]; deviceReady: boolean; on
       // Rules highlights are already on screen; one on-device call adds the model's reading and,
       // when the draft runs hot, a calmer version that passed the facts lock.
       setS((p) => ({ ...p, stage: 'suggesting' }));
-      const full = await checkTone(draft, { kidNames, trigger: 'pause' });
+      let full: Awaited<ReturnType<typeof checkTone>>;
+      try {
+        full = await checkTone(draft, { kidNames, trigger: 'pause' });
+      } catch (e) {
+        if (version.current === v) setS((p) => ({ ...p, stage: 'idle', note: e instanceof Error ? e.message : String(e) }));
+        return;
+      }
       if (version.current !== v) return;
       if (!full.data) {
         setS((p) => ({ ...p, stage: 'idle', live: ruleHighlights(draft), liveSource: 'RULES', note: full.note ?? null }));
@@ -90,7 +100,8 @@ export function useComposer(opts: { kidNames: string[]; deviceReady: boolean; on
         return {
           ...p,
           draft,
-          assist: p.assist === 'accepted' ? 'edited' : p.assist,
+          // Clearing the box starts a new message; editing an accepted suggestion marks it edited.
+          assist: !draft.trim() ? 'none' : p.assist === 'accepted' ? 'edited' : p.assist,
           // Rules answer instantly; the model replaces them after the pause when there is one.
           live: rules,
           liveSource: rules ? 'RULES' : null,
@@ -108,7 +119,12 @@ export function useComposer(opts: { kidNames: string[]; deviceReady: boolean; on
     setS((p) => (p.suggestion ? { ...p, draft: p.suggestion.suggestion, assist: 'accepted', suggestion: null, live: null } : p));
   }, []);
 
-  const dismissSuggestion = useCallback(() => setS((p) => ({ ...p, suggestion: null })), []);
+  const dismissSuggestion = useCallback(() => {
+    setS((p) => {
+      kept.current = p.draft.trim();
+      return { ...p, suggestion: null };
+    });
+  }, []);
 
   const reset = useCallback(() => {
     version.current++;
@@ -123,36 +139,48 @@ export function useComposer(opts: { kidNames: string[]; deviceReady: boolean; on
   const send = useCallback(
     async (force = false): Promise<'sent' | 'held'> => {
       const text = s.draft.trim();
-      if (!text) return 'held';
-      let checkedBy: CheckedBy = s.liveSource ?? 'NONE';
-      if (!force && !deviceReady && s.assist === 'none') {
-        const v = ++version.current;
-        setS((p) => ({ ...p, stage: 'checking-send' }));
-        const hold = cfgNum('send_hold_ms');
-        const timeout = new Promise<null>((r) => setTimeout(() => r(null), hold));
-        const res = await Promise.race([checkTone(text, { kidNames, trigger: 'send' }), timeout]);
-        if (version.current !== v) return 'held';
-        if (res?.data) {
-          checkedBy = res.source;
-          if (res.data.level === 'threat' || res.data.suggestion) {
-            setS((p) => ({
-              ...p,
-              stage: 'idle',
-              live: res.data,
-              liveSource: res.source,
-              suggestion: res.data?.suggestion ? res.data : null,
-              suggestionSource: res.source,
-              suggestionLatencyMs: res.latencyMs,
-            }));
-            return 'held';
+      if (!text || sending.current) return 'held';
+      sending.current = true;
+      try {
+        let checkedBy: CheckedBy = s.liveSource ?? 'NONE';
+        const alreadyKept = kept.current === text;
+        if (!force && !alreadyKept && !deviceReady && s.assist === 'none') {
+          const v = ++version.current;
+          setS((p) => ({ ...p, stage: 'checking-send' }));
+          const hold = cfgNum('send_hold_ms');
+          const timeout = new Promise<null>((r) => setTimeout(() => r(null), hold));
+          const res = await Promise.race([checkTone(text, { kidNames, trigger: 'send' }).catch(() => null), timeout]);
+          if (version.current !== v) return 'held';
+          if (res?.data) {
+            checkedBy = res.source;
+            if (res.data.level === 'threat' || res.data.suggestion) {
+              setS((p) => ({
+                ...p,
+                stage: 'idle',
+                live: res.data,
+                liveSource: res.source,
+                suggestion: res.data?.suggestion ? res.data : null,
+                suggestionSource: res.source,
+                suggestionLatencyMs: res.latencyMs,
+              }));
+              return 'held';
+            }
           }
+        } else if (!force && !alreadyKept && s.live?.level === 'threat') {
+          return 'held';
         }
-      } else if (!force && s.live?.level === 'threat') {
+        setS((p) => ({ ...p, stage: 'sending' }));
+        await onSend({ text, assist: s.assist, checkedBy });
+        kept.current = null;
+        reset();
+        return 'sent';
+      } catch (e) {
+        // The draft stays so nothing the parent wrote is lost.
+        setS((p) => ({ ...p, stage: 'idle', note: `Not sent: ${e instanceof Error ? e.message : String(e)}` }));
         return 'held';
+      } finally {
+        sending.current = false;
       }
-      await onSend({ text, assist: s.assist, checkedBy });
-      reset();
-      return 'sent';
     },
     [s, deviceReady, kidNames, onSend, reset],
   );

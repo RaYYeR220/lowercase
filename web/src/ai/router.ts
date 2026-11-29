@@ -198,7 +198,13 @@ export async function runModel<T>(spec: CallSpec, prompt: string): Promise<AIRes
     return finish({ data: null, source: 'RULES', latencyMs: 0, model: 'none', leftDevice: null, note: route.note });
   }
 
-  const { model, name } = buildModel(spec, route.mode);
+  let built: { model: GenerativeModel; name: string };
+  try {
+    built = buildModel(spec, route.mode);
+  } catch (e) {
+    return finish({ data: null, source: 'RULES', latencyMs: 0, model: 'none', leftDevice: null, note: shortError(e) });
+  }
+  const { model, name } = built;
   const parts: (string | Part)[] = spec.image
     ? [prompt, { type: 'inlineData', inlineData: { mimeType: spec.image.mimeType, data: spec.image.base64 } }]
     : [prompt];

@@ -183,8 +183,12 @@ export function Composer(props: {
 
       <div className="composer-actions">
         <span className="hint">{s.assist !== 'none' ? `wording: ${s.assist === 'accepted' ? 'suggested, accepted' : 'suggested, edited'}` : 'Ctrl + Enter to send'}</span>
-        <button className="btn btn-primary" disabled={!s.draft.trim() || s.stage === 'checking-send'} onClick={() => void send()}>
-          {s.stage === 'checking-send' ? 'Checking…' : 'Send'}
+        <button
+          className="btn btn-primary"
+          disabled={!s.draft.trim() || s.stage === 'checking-send' || s.stage === 'sending'}
+          onClick={() => void send()}
+        >
+          {s.stage === 'checking-send' ? 'Checking…' : s.stage === 'sending' ? 'Sending…' : 'Send'}
         </button>
       </div>
     </div>

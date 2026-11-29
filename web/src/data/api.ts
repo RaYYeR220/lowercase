@@ -34,25 +34,27 @@ export const deleteFamily = call<{ fid: string }, { ok: boolean }>('deleteFamily
 
 // ---------- live reads ----------
 
-export function watchFamily(fid: string, cb: (f: Family | null) => void): Unsubscribe {
+/** `null` means the family no longer exists; listener failures go to `onError` instead. */
+export function watchFamily(fid: string, cb: (f: Family | null) => void, onError: (e: Error) => void): Unsubscribe {
   return onSnapshot(
     doc(db, 'families', fid),
     (snap) => cb(snap.exists() ? ({ id: snap.id, ...snap.data() } as Family) : null),
-    () => cb(null),
+    onError,
   );
 }
 
-function watchList<T>(fid: string, sub: string, cb: (items: T[]) => void): Unsubscribe {
+function watchList<T>(fid: string, sub: string, cb: (items: T[]) => void, onError: (e: Error) => void): Unsubscribe {
   return onSnapshot(
     query(collection(db, 'families', fid, sub), orderBy('createdAt', 'asc')),
     { includeMetadataChanges: false },
     (snap) => cb(snap.docs.map((d) => ({ id: d.id, ...d.data({ serverTimestamps: 'estimate' }) }) as T)),
+    onError,
   );
 }
 
-export const watchMessages = (fid: string, cb: (m: Message[]) => void) => watchList<Message>(fid, 'messages', cb);
-export const watchProposals = (fid: string, cb: (p: Proposal[]) => void) => watchList<Proposal>(fid, 'proposals', cb);
-export const watchExpenses = (fid: string, cb: (e: Expense[]) => void) => watchList<Expense>(fid, 'expenses', cb);
+export const watchMessages = (fid: string, cb: (m: Message[]) => void, onError: (e: Error) => void) => watchList<Message>(fid, 'messages', cb, onError);
+export const watchProposals = (fid: string, cb: (p: Proposal[]) => void, onError: (e: Error) => void) => watchList<Proposal>(fid, 'proposals', cb, onError);
+export const watchExpenses = (fid: string, cb: (e: Expense[]) => void, onError: (e: Error) => void) => watchList<Expense>(fid, 'expenses', cb, onError);
 
 // ---------- client writes (shape enforced by security rules) ----------
 

@@ -83,11 +83,12 @@ export function AppShell() {
     if (ready && (!user || !fid)) nav('/', { replace: true });
   }, [ready, user, fid, nav]);
   useEffect(() => {
-    if (!data.loading && fid && user && data.family === null) {
+    // Only a family that no longer exists sends the parent home; a listener error is shown instead.
+    if (!data.loading && fid && user && data.family === null && !data.error) {
       forgetFamily();
       nav('/', { replace: true });
     }
-  }, [data.loading, data.family, fid, user, nav]);
+  }, [data.loading, data.family, data.error, fid, user, nav]);
 
   // In the demo, Dan settles what Maya proposes or requests (from this client only).
   useEffect(() => {
@@ -95,13 +96,13 @@ export function AppShell() {
     for (const p of data.proposals) {
       if (p.status === 'proposed' && p.proposedBy === 'a' && !handled.current.has(p.id)) {
         handled.current.add(p.id);
-        void botDecide(fid, user.uid, p);
+        void botDecide(fid, user.uid, p).catch(() => handled.current.delete(p.id));
       }
     }
     for (const e of data.expenses) {
       if (e.status === 'requested' && e.paidBy === 'a' && !handled.current.has(e.id)) {
         handled.current.add(e.id);
-        void botSettle(fid, e);
+        void botSettle(fid, e).catch(() => handled.current.delete(e.id));
       }
     }
   }, [data.drivesBot, data.proposals, data.expenses, fid, user]);
@@ -152,6 +153,13 @@ export function AppShell() {
     [fid, user, data.mySeat],
   );
 
+  if (data.error) {
+    return (
+      <main className="app-loading">
+        Couldn’t open the family record: {data.error}. <a href="/app">Try again</a>
+      </main>
+    );
+  }
   if (!data.family || !data.mySeat) {
     return <main className="app-loading">Opening your family…</main>;
   }
