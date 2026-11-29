@@ -3,9 +3,9 @@ import type { Custody, ExpenseCategory, Seat } from '@lowercase/shared';
 
 export interface Family {
   id: string;
-  seats: { a: string; b: string };
+  seats: { a: string; b?: string };
   memberUids: string[];
-  names: { a: string; b: string };
+  names: { a: string; b?: string };
   children: { name: string; birthYear: number }[];
   split: { a: number; b: number };
   custody: Custody;

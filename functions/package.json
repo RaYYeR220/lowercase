@@ -1,0 +1,29 @@
+{
+  "name": "@lowercase/functions",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "lowercase Cloud Functions: families, demo seat, integrity chain, notifications, cleanup, budget guard.",
+  "type": "module",
+  "main": "lib/index.js",
+  "engines": {
+    "node": "22"
+  },
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --platform=node --target=node22 --format=esm --outfile=lib/index.js --external:firebase-functions --external:firebase-admin --sourcemap",
+    "gcp-build": "",
+    "typecheck": "tsc -p . --noEmit",
+    "test": "npm run build && npx -y firebase-tools@latest emulators:exec --config firebase.test.json --project demo-lowercase --only functions,firestore,auth,pubsub \"vitest run\"",
+    "test:unit": "vitest run test/unit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "firebase-admin": "^14.5.1",
+    "firebase-functions": "^7.4.0"
+  }
+}
