@@ -3,6 +3,7 @@ package app.lowercase
 import android.content.Context
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
+import app.lowercase.ai.DeviceWatch
 import app.lowercase.ai.Hybrid
 import app.lowercase.ai.NoModelGateway
 import app.lowercase.ai.Receipts
@@ -33,7 +34,10 @@ class AppGraph(context: Context) {
 
     val settings: FirebaseSettings = FirebaseSettings.fromBuildConfig()
     val config: Config = Config(loadDefaults(appContext))
-    val firebaseApp: FirebaseApp? = FirebaseSetup.init(appContext, settings)
+    val firebaseApp: FirebaseApp? = FirebaseSetup.init(appContext, settings, REGION)
+
+    /** Talking to the local Firebase emulators (a `-Plowercase.emulators=true` build). */
+    val emulators: Boolean get() = settings.emulators
     val configured: Boolean get() = firebaseApp != null
 
     val receipts = Receipts()
@@ -55,8 +59,12 @@ class AppGraph(context: Context) {
     val repo: FamilyRepo? = firebaseApp?.let { FamilyRepo(FirebaseFirestore.getInstance(it), FirebaseFunctions.getInstance(it, REGION)) }
     val session = FamilySession(appContext, repo, auth, scope)
 
+    /** On-device model status, warm-up and network, for the header chip and the composer. */
+    val device = DeviceWatch(router.gateway, hybrid, ::isOnline, scope)
+
     init {
-        firebaseApp?.let { FirebaseSetup.bindRemoteConfig(it, config, BuildConfig.DEBUG) }
+        // Emulator builds have no Remote Config project: the bundled defaults answer.
+        if (!settings.emulators) firebaseApp?.let { FirebaseSetup.bindRemoteConfig(it, config, BuildConfig.DEBUG) }
     }
 
     private fun isOnline(): Boolean {
@@ -78,7 +86,8 @@ class AppGraph(context: Context) {
      */
     @Suppress("DEPRECATION")
     fun registerPushToken() {
-        if (firebaseApp == null) return
+        // The emulators have no FCM; a token request there only fails and retries.
+        if (firebaseApp == null || settings.emulators) return
         FirebaseMessaging.getInstance().token.addOnSuccessListener(::onPushToken)
     }
 

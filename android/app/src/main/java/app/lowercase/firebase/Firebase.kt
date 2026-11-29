@@ -7,6 +7,9 @@ import com.google.firebase.FirebaseApp
 import com.google.firebase.FirebaseOptions
 import com.google.firebase.appcheck.FirebaseAppCheck
 import com.google.firebase.appcheck.debug.DebugAppCheckProviderFactory
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.functions.FirebaseFunctions
 import com.google.firebase.remoteconfig.ConfigUpdate
 import com.google.firebase.remoteconfig.ConfigUpdateListener
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
@@ -20,7 +23,11 @@ data class FirebaseSettings(
     val projectId: String,
     val gcmSenderId: String,
     val storageBucket: String,
+    /** Host of the local Firebase emulators, or null for the real project. */
+    val emulatorHost: String? = null,
 ) {
+    val emulators: Boolean get() = emulatorHost != null
+
     /** What is missing, in plain words; empty when the build can talk to Firebase. */
     fun missing(): List<String> = buildList {
         if (apiKey.isBlank()) add("firebase.apiKey")
@@ -35,7 +42,20 @@ data class FirebaseSettings(
         /** Android app ids look like `1:1234567890:android:0a1b2c3d4e5f`. */
         private val APP_ID = Regex("1:[0-9]+:android:[0-9a-f]+")
 
-        fun fromBuildConfig() = FirebaseSettings(
+        /** The emulator project: placeholder ids only. The emulators accept any key; the SDK only checks its shape. */
+        const val EMULATOR_PROJECT_ID = "demo-lowercase"
+        private const val EMULATOR_API_KEY = "AIzaSyDemoKeyForLocalEmulatorsOnly00000"
+
+        fun emulator(host: String) = FirebaseSettings(
+            apiKey = EMULATOR_API_KEY,
+            appId = "1:0:android:0",
+            projectId = EMULATOR_PROJECT_ID,
+            gcmSenderId = "0",
+            storageBucket = "",
+            emulatorHost = host,
+        )
+
+        fun fromBuildConfig() = if (BuildConfig.USE_EMULATORS) emulator(BuildConfig.EMULATOR_HOST) else FirebaseSettings(
             apiKey = BuildConfig.FIREBASE_API_KEY,
             appId = BuildConfig.FIREBASE_APP_ID,
             projectId = BuildConfig.FIREBASE_PROJECT_ID,
@@ -50,7 +70,12 @@ data class FirebaseSettings(
  * Returns null (and touches nothing) when the build has no Firebase settings; the app then runs rules-only.
  */
 object FirebaseSetup {
-    fun init(context: Context, settings: FirebaseSettings): FirebaseApp? {
+    /** Emulator ports, as in firebase.json. */
+    const val AUTH_PORT = 9099
+    const val FIRESTORE_PORT = 8181
+    const val FUNCTIONS_PORT = 5001
+
+    fun init(context: Context, settings: FirebaseSettings, functionsRegion: String): FirebaseApp? {
         if (!settings.configured) return null
         val existing = FirebaseApp.getApps(context).firstOrNull { it.name == FirebaseApp.DEFAULT_APP_NAME }
         val app = existing ?: FirebaseApp.initializeApp(
@@ -63,7 +88,15 @@ object FirebaseSetup {
                 .apply { if (settings.storageBucket.isNotBlank()) setStorageBucket(settings.storageBucket) }
                 .build(),
         )
-        installAppCheck(app)
+        val host = settings.emulatorHost
+        if (host != null) {
+            // Must run before the first call on each service. The emulators issue no App Check tokens.
+            FirebaseAuth.getInstance(app).useEmulator(host, AUTH_PORT)
+            FirebaseFirestore.getInstance(app).useEmulator(host, FIRESTORE_PORT)
+            FirebaseFunctions.getInstance(app, functionsRegion).useEmulator(host, FUNCTIONS_PORT)
+        } else {
+            installAppCheck(app)
+        }
         return app
     }
 

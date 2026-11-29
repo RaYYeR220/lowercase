@@ -21,6 +21,13 @@ fun javaString(value: String): String = "\"" + value.replace("\\", "\\\\").repla
 
 val sharedDir: File = rootProject.file("../shared")
 
+// Emulator mode (`-Plowercase.emulators=true`, or `lowercase.emulators=true` in local.properties): Auth, Firestore
+// and Functions talk to the Firebase emulators on the host machine, project `demo-lowercase`, with no App Check and no
+// Remote Config fetch. 10.0.2.2 is the host's loopback as seen from the Android emulator.
+val useEmulators: Boolean =
+    (providers.gradleProperty("lowercase.emulators").orNull ?: local("lowercase.emulators")).trim().equals("true", ignoreCase = true)
+val emulatorHost: String = providers.gradleProperty("lowercase.emulatorHost").orNull?.trim()?.takeIf { it.isNotEmpty() } ?: "10.0.2.2"
+
 android {
     namespace = "app.lowercase"
     compileSdk = 37
@@ -39,6 +46,10 @@ android {
         buildConfigField("String", "FIREBASE_STORAGE_BUCKET", javaString(local("firebase.storageBucket")))
         buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", javaString(local("google.webClientId")))
         buildConfigField("boolean", "APPCHECK_DEBUG_TOKEN_SET", local("appcheck.debugToken").isNotEmpty().toString())
+        buildConfigField("boolean", "USE_EMULATORS", useEmulators.toString())
+        buildConfigField("String", "EMULATOR_HOST", javaString(emulatorHost))
+        // The emulators speak plain HTTP; only emulator builds may use cleartext.
+        manifestPlaceholders["usesCleartextTraffic"] = useEmulators.toString()
 
         // The App Check debug provider reads this resource (debuggable builds only) instead of
         // generating a random secret, so every install presents the same registered token.

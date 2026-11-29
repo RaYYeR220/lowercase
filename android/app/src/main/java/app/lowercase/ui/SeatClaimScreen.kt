@@ -5,18 +5,21 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
@@ -24,6 +27,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import app.lowercase.AppGraph
 import app.lowercase.data.SeatCode
+import app.lowercase.ui.theme.LowercaseTheme
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -38,12 +42,13 @@ data class SeatClaimUi(
     val busy: Boolean = false,
     val error: String? = null,
     val claimedFid: String? = null,
+    val emulatorHost: String? = null,
 ) {
     val canClaim: Boolean get() = configured && !busy && SeatCode.isValid(code)
 }
 
 class SeatClaimViewModel(private val graph: AppGraph) : ViewModel() {
-    private val state = MutableStateFlow(SeatClaimUi(graph.configured, graph.settings.missing()))
+    private val state = MutableStateFlow(SeatClaimUi(graph.configured, graph.settings.missing(), emulatorHost = graph.settings.emulatorHost))
     val ui: StateFlow<SeatClaimUi> = state.asStateFlow()
 
     fun onCodeChange(input: String) = state.update { it.copy(code = SeatCode.normalize(input), error = null) }
@@ -84,32 +89,39 @@ fun SeatClaimScreen(
     val ui by vm.ui.collectAsStateWithLifecycle()
     LaunchedEffect(linkCode) { vm.prefill(linkCode) }
     LaunchedEffect(ui.claimedFid) { if (ui.claimedFid != null) onClaimed() }
+    val c = LowercaseTheme.colors
 
     Column(
-        Modifier.fillMaxSize().padding(24.dp),
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 20.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Text("lowercase", style = MaterialTheme.typography.headlineMedium)
-        Text("keeps the facts, drops the volume.", style = MaterialTheme.typography.bodyMedium)
-        if (!ui.configured) NotConfiguredBanner(ui.missing, Modifier.fillMaxWidth())
-        Text("Take Dan's seat", style = MaterialTheme.typography.titleMedium)
-        Text(
-            "Enter the 6-character code shown on the web demo (or open its QR link) to play the co-parent on this phone.",
-            style = MaterialTheme.typography.bodySmall,
-        )
-        OutlinedTextField(
-            value = ui.code,
-            onValueChange = vm::onCodeChange,
-            label = { Text("Seat code") },
-            singleLine = true,
-            isError = ui.error != null,
-            supportingText = { ui.error?.let { Text(it) } },
-            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Characters),
-            modifier = Modifier.fillMaxWidth().testTag("seatCode"),
-        )
-        Button(onClick = vm::claim, enabled = ui.canClaim, modifier = Modifier.fillMaxWidth()) {
-            if (ui.busy) CircularProgressIndicator(Modifier.padding(2.dp)) else Text("Take the seat")
+        Text("lowercase", Modifier.semantics { heading() }, style = LowercaseTheme.type.wordmark, color = c.ink)
+        Text("keeps the facts, drops the volume.", style = MaterialTheme.typography.bodyLarge, color = c.ink2)
+        if (!ui.configured) NotConfiguredBanner(ui.missing)
+        ui.emulatorHost?.let { EmulatorBanner(it) }
+        Panel(Modifier.fillMaxWidth(), large = true, spacing = 12.dp) {
+            SectionTitle("Take Dan’s seat")
+            Text(
+                "Enter the 6-character code shown on the web demo (or open its QR link) to play the co-parent on this phone.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = c.ink2,
+            )
+            OutlinedTextField(
+                value = ui.code,
+                onValueChange = vm::onCodeChange,
+                label = { Text("Seat code") },
+                singleLine = true,
+                isError = ui.error != null,
+                supportingText = { ui.error?.let { Text(it) } },
+                keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Characters, imeAction = ImeAction.Go),
+                keyboardActions = KeyboardActions(onGo = { vm.claim() }),
+                textStyle = LowercaseTheme.type.code,
+                colors = fieldColors(),
+                shape = LowercaseTheme.shapes.md,
+                modifier = Modifier.fillMaxWidth().testTag("seatCode"),
+            )
+            PrimaryButton("Take the seat", onClick = vm::claim, enabled = ui.canClaim, busy = ui.busy, modifier = Modifier.fillMaxWidth())
         }
-        TextButton(onClick = onUnderTheHood) { Text("Under the hood") }
+        GhostButton("Under the hood", onClick = onUnderTheHood)
     }
 }
