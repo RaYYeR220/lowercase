@@ -27,3 +27,4 @@ playwright-report/
 test-results/
 .vite/
 dist-emu/
+dist-dev/

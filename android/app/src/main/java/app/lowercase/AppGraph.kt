@@ -44,7 +44,7 @@ class AppGraph(context: Context) {
 
     /** The hybrid gateway, Gemini Developer API backend, with replay-protected (limited-use) App Check tokens. */
     val hybrid: Hybrid? = firebaseApp?.let { app ->
-        Hybrid(FirebaseAI.getInstance(app, GenerativeBackend.googleAI(), true), { config.cfg(ConfigKey.MODEL_MAIN) })
+        Hybrid(FirebaseAI.getInstance(app, GenerativeBackend.agentPlatform(AI_LOCATION), true), { config.cfg(ConfigKey.MODEL_MAIN) })
     }
 
     val router = Router(
@@ -93,6 +93,9 @@ class AppGraph(context: Context) {
 
     companion object {
         const val REGION = "us-central1"
+
+        /** Gemini API in Vertex AI location; "global" serves the current Gemini models. */
+        const val AI_LOCATION = "global"
 
         private fun loadDefaults(context: Context): Map<String, String> =
             runCatching { context.assets.open("defaults.json").bufferedReader().use { Config.parseDefaults(it.readText()) } }

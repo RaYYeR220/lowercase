@@ -4,8 +4,8 @@ import { connectAuthEmulator, getAuth } from 'firebase/auth';
 import { connectFirestoreEmulator, initializeFirestore, persistentLocalCache, persistentMultipleTabManager } from 'firebase/firestore';
 import { connectFunctionsEmulator, getFunctions } from 'firebase/functions';
 import { fetchAndActivate, getRemoteConfig, getValue, onConfigUpdate, activate } from 'firebase/remote-config';
-import { getAI, GoogleAIBackend } from 'firebase/ai';
-import { firebaseConfig, RECAPTCHA_SITE_KEY } from './firebase-config';
+import { AgentPlatformBackend, getAI } from 'firebase/ai';
+import { AI_LOCATION, firebaseConfig, RECAPTCHA_SITE_KEY } from './firebase-config';
 import { defaults, setConfigReader, type ConfigKey } from './config/rc';
 
 declare global {
@@ -45,8 +45,11 @@ if (usingEmulators) {
   connectFunctionsEmulator(functions, '127.0.0.1', 5001);
 }
 
-/** Firebase AI Logic, Gemini Developer API backend, with replay-protected App Check tokens. */
-export const ai = getAI(app, { backend: new GoogleAIBackend(), useLimitedUseAppCheckTokens: true });
+/**
+ * Firebase AI Logic on the Gemini API in Vertex AI (Agent Platform), billed to the project's Cloud
+ * Billing account under a service-level spend cap, with replay-protected App Check tokens.
+ */
+export const ai = getAI(app, { backend: new AgentPlatformBackend(AI_LOCATION), useLimitedUseAppCheckTokens: true });
 
 const remoteConfig = getRemoteConfig(app);
 remoteConfig.settings.minimumFetchIntervalMillis = import.meta.env.DEV ? 30_000 : 10 * 60_000;
