@@ -244,3 +244,19 @@ describe('quickTone (live stage 1)', () => {
     expect(r.data).toBeNull();
   });
 });
+
+describe('veiled threats', () => {
+  test('a polite warning is not a calmer version', async () => {
+    const { cleanSuggestion } = await import('./tone');
+    expect(cleanSuggestion('Please confirm Sunday at 5. I anticipate potential consequences.')).toBe('');
+    expect(cleanSuggestion('Please have Leo back Sunday at 5.')).toBe('Please have Leo back Sunday at 5.');
+  });
+
+  test('the Remote Config lexicon defaults catch common veiled threats before any model call', async () => {
+    for (const t of ['Go ahead, keep Leo past Sunday at 5. You’ll see what happens.', "I know where you're staying now.", 'It would be a shame if something happened to your car.']) {
+      const r = await checkTone(t, { ...kids, trigger: 'send' });
+      expect(r.data?.level).toBe('threat');
+    }
+    expect(calls).toHaveLength(0);
+  });
+});

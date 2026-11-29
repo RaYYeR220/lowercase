@@ -20,11 +20,16 @@ export interface ToneContext {
 
 const LEVELS = new Set(['calm', 'tense', 'hostile', 'threat']);
 const PLACEHOLDER = /\[[^\]]{1,40}\]|\{[^}]{1,40}\}/;
+/** Words that carry menace. A "calmer" version containing them is not calmer, so it is never offered. */
+const MENACE = /\b(?:consequences?|regret|be sorry|warn(?:ed|ing)?|or else|what happens|i know where)\b/i;
 
-/** A suggestion is only offered when it can be sent as is: no template placeholders. */
+/**
+ * A suggestion is only offered when it can be sent as is: no template placeholders, and nothing
+ * that reads as a warning (a small model can turn a veiled threat into a polite one).
+ */
 export function cleanSuggestion(s: unknown): string {
   const t = typeof s === 'string' ? s.trim().replace(/^"|"$/g, '') : '';
-  return PLACEHOLDER.test(t) ? '' : t;
+  return PLACEHOLDER.test(t) || MENACE.test(t) ? '' : t;
 }
 
 /**

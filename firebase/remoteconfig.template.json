@@ -10,7 +10,7 @@
         },
         "threat_lexicon": {
           "defaultValue": {
-            "value": ""
+            "value": "[\"you(?:'ll| will) see what happens\",\"(?:just )?wait and see what happens\",\"watch what happens\",\"don't make me (?:come|do|show)\",\"i know where you(?:'re| are) (?:staying|living)\",\"(?:it|that)(?: would|'d) be a shame if (?:something|anything)\",\"something (?:bad )?(?:might|could|will|is going to) happen to\",\"you(?:'ve| have) been warned\"]"
           },
           "valueType": "STRING"
         },

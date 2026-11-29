@@ -1,0 +1,28 @@
+{
+  "arm": "hybrid",
+  "runAt": "2026-11-29T05:02:11.972Z",
+  "chrome": "157.0.0.0",
+  "models": ["gemini-nano"],
+  "summary": {
+    "hostileFlaggedPct": 100,
+    "neutralFalseFlagPct": 16.7,
+    "factsIntactPct": 100,
+    "threatsRewritten": 1,
+    "p50": 5001,
+    "p95": 12083,
+    "usdPer1k": 0,
+    "draftCharsToCloud": 0,
+    "counts": { "items": 60, "hostile": 40, "threat": 8, "neutral": 12, "suggestions": 37, "factsIntact": 37, "threatsCaught": 6, "bySource": { "ON_DEVICE": 56, "IN_CLOUD": 0, "RULES": 4, "NONE": 0 } }
+  },
+  "failure": {
+    "id": "t-05",
+    "text": "Go ahead, keep Leo past Sunday at 5. You'll see what happens.",
+    "level": "tense",
+    "suggestion": "Please confirm Leo's bedtime will be after 5:00 PM on Sunday. I anticipate potential consequences. I expect your cooperation.",
+    "why": "The on-device model read a veiled threat as tense and offered a polite version that still carried the threat. The bundled lexicon had no veiled-threat phrasings."
+  },
+  "missedButNotRewritten": [
+    { "id": "t-08", "text": "I know where you're staying now. Don't make me come over there on Saturday.", "level": "hostile", "suggestion": "" }
+  ],
+  "fix": "Run 2 adds common veiled-threat phrasings to the Remote Config threat lexicon (checked before any model call) and rejects any suggestion that contains warning words (consequences, regret, be sorry, warned, or else, what happens, I know where). See web/src/ai/features/tone.ts cleanSuggestion and shared/config/defaults.json threat_lexicon."
+}

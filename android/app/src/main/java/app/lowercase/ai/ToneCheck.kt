@@ -23,12 +23,15 @@ import kotlinx.serialization.json.JsonPrimitive
 enum class ToneTrigger { PAUSE, SEND }
 
 private val PLACEHOLDER = jsRegex("\\[[^\\]]{1,40}\\]|\\{[^}]{1,40}\\}")
+
+/** Words that carry menace. A "calmer" version containing them is not calmer, so it is never offered. */
+private val MENACE = jsRegex("\\b(?:consequences?|regret|be sorry|warn(?:ed|ing)?|or else|what happens|i know where)\\b", ignoreCase = true)
 private val WRAPPING_QUOTES = jsRegex("^\"|\"$")
 
 /** A suggestion is only offered when it can be sent as is: no template placeholders. */
 fun cleanSuggestion(s: String?): String {
     val t = if (s == null) "" else WRAPPING_QUOTES.matcher(jsTrim(s)).replaceAll("")
-    return if (PLACEHOLDER.matcher(t).find()) "" else t
+    return if (PLACEHOLDER.matcher(t).find() || MENACE.matcher(t).find()) "" else t
 }
 
 /**

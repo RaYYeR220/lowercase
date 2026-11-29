@@ -3,7 +3,7 @@ import datasetJson from '../../../eval/dataset.json';
 import { onDeviceStatus, onStatusChange, resetStatusCache } from '../ai/availability';
 import type { DeviceStatus } from '../ai/types';
 import { remoteConfigReady } from '../firebase';
-import { ARMS, RESULT_FILE, parseDataset, runArm, type Arm, type ArmResult, type Progress } from './runEval';
+import { ARMS, RESULT_FILE, parseDataset, runArm, type Arm, type ArmResult, type Checkpoint, type Progress } from './runEval';
 
 const ARM_LABEL: Record<Arm, string> = {
   hybrid: 'lowercase hybrid (on-device)',
@@ -39,7 +39,14 @@ export function EvalPage() {
   const [configReady, setConfigReady] = useState(false);
   const [running, setRunning] = useState<Arm | null>(null);
   const [progress, setProgress] = useState<Progress | null>(null);
-  const [results, setResults] = useState<Partial<Record<Arm, ArmResult>>>({});
+  const [results, setResults] = useState<Partial<Record<Arm, ArmResult>>>(() => {
+    const out: Partial<Record<Arm, ArmResult>> = {};
+    for (const arm of ARMS) {
+      const saved = typeof localStorage === 'undefined' ? null : localStorage.getItem(`lowercase.eval.result.${arm}`);
+      if (saved) out[arm] = JSON.parse(saved) as ArmResult;
+    }
+    return out;
+  });
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -72,7 +79,14 @@ export function EvalPage() {
     setRunning(arm);
     setError(null);
     try {
-      const result = await runArm(arm, items, setProgress);
+      const saved = localStorage.getItem(`lowercase.eval.checkpoint.${arm}`);
+      const resume = saved ? (JSON.parse(saved) as Checkpoint) : undefined;
+      const result = await runArm(arm, items, setProgress, {
+        resume,
+        onCheckpoint: (c) => localStorage.setItem(`lowercase.eval.checkpoint.${arm}`, JSON.stringify(c)),
+      });
+      localStorage.removeItem(`lowercase.eval.checkpoint.${arm}`);
+      localStorage.setItem(`lowercase.eval.result.${arm}`, JSON.stringify(result));
       setResults((prev) => ({ ...prev, [arm]: result }));
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));

@@ -222,10 +222,22 @@ export interface Progress {
   id: string;
 }
 
+/** What a run has produced so far; saved after every draft so a long run can resume. */
+export interface Checkpoint {
+  arm: Arm;
+  runAt: string;
+  results: ItemResult[];
+  calls: CloudCall[];
+  models: string[];
+}
+
 export interface RunOptions {
   sleep?: (ms: number) => Promise<void>;
   now?: () => number;
   userAgent?: string;
+  /** Continue a run that stopped part-way (e.g. the tab was closed). */
+  resume?: Checkpoint;
+  onCheckpoint?: (c: Checkpoint) => void;
 }
 
 /** Pause between cloud calls so a run never bursts the API. */
@@ -282,17 +294,20 @@ export async function runArm(
   const sleep = opts.sleep ?? defaultSleep;
   const now = opts.now ?? (() => performance.now());
   const userAgent = opts.userAgent ?? (typeof navigator === 'undefined' ? '' : navigator.userAgent);
-  const runAt = new Date().toISOString();
+  const resume = opts.resume?.arm === arm ? opts.resume : undefined;
+  const runAt = resume?.runAt ?? new Date().toISOString();
   const previousOverride = getOverride();
-  const results: ItemResult[] = [];
-  const calls: CloudCall[] = [];
-  const models = new Set<string>();
+  const results: ItemResult[] = [...(resume?.results ?? [])];
+  const calls: CloudCall[] = [...(resume?.calls ?? [])];
+  const models = new Set<string>(resume?.models ?? []);
+  const checkpoint = () => opts.onCheckpoint?.({ arm, runAt, results: [...results], calls: [...calls], models: [...models] });
 
   try {
     if (arm === 'hybrid') setOverride('auto');
     if (arm === 'cloud') setOverride('force-cloud');
 
     for (const [index, item] of items.entries()) {
+      if (index < results.length) continue;
       onProgress?.({ arm, done: index, total: items.length, id: item.id });
 
       if (arm === 'as-typed') {
@@ -331,6 +346,7 @@ export async function runArm(
         );
       }
 
+      checkpoint();
       const usedCloud = fresh.some((receipt) => receipt.source === 'IN_CLOUD');
       if (usedCloud && index < items.length - 1) await sleep(CLOUD_PAUSE_MS);
     }

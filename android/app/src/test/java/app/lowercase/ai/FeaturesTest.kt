@@ -147,6 +147,7 @@ class FeaturesTest {
         assertEquals("", cleanSuggestion("Hi [Co-parent's Name], could we confirm Thursday?"))
         assertEquals("Could we confirm Thursday?", cleanSuggestion("\"Could we confirm Thursday?\""))
         assertEquals("", cleanSuggestion(null))
+        assertEquals("", cleanSuggestion("Please confirm Sunday at 5. I anticipate potential consequences."))
     }
 
     @Test
