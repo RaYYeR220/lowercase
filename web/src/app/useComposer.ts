@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { detectThreat } from '@lowercase/shared';
 import { cfgNum } from '../config/rc';
-import { checkTone, quickTone, ruleHighlights } from '../ai/features/tone';
+import { checkTone, ruleHighlights } from '../ai/features/tone';
 import { threatLexicon } from '../ai/features/lexicon';
 import type { Source, ToneCheck } from '../ai/types';
 import type { CheckedBy } from '../data/types';
@@ -57,28 +57,25 @@ export function useComposer(opts: { kidNames: string[]; deviceReady: boolean; on
 
   const runLive = useCallback(
     async (draft: string, v: number) => {
-      setS((p) => ({ ...p, stage: 'highlighting' }));
-      const quick = await quickTone(draft, kidNames);
-      if (version.current !== v) return;
-      if (!quick.data) {
-        setS((p) => ({ ...p, stage: 'idle', live: ruleHighlights(draft), liveSource: 'RULES', note: quick.note ?? null }));
-        return;
-      }
-      setS((p) => ({ ...p, live: quick.data, liveSource: quick.source, liveLatencyMs: quick.latencyMs, note: quick.note ?? null }));
-      if (quick.data.level !== 'tense' && quick.data.level !== 'hostile') {
-        setS((p) => ({ ...p, stage: 'idle', suggestion: null }));
-        return;
-      }
+      // Rules highlights are already on screen; one on-device call adds the model's reading and,
+      // when the draft runs hot, a calmer version that passed the facts lock.
       setS((p) => ({ ...p, stage: 'suggesting' }));
       const full = await checkTone(draft, { kidNames, trigger: 'pause' });
       if (version.current !== v) return;
+      if (!full.data) {
+        setS((p) => ({ ...p, stage: 'idle', live: ruleHighlights(draft), liveSource: 'RULES', note: full.note ?? null }));
+        return;
+      }
       setS((p) => ({
         ...p,
         stage: 'idle',
+        live: full.data,
+        liveSource: full.source,
+        liveLatencyMs: full.latencyMs,
         suggestion: full.data?.suggestion ? full.data : null,
         suggestionSource: full.source,
         suggestionLatencyMs: full.latencyMs,
-        note: full.note ?? p.note,
+        note: full.note ?? null,
       }));
     },
     [kidNames],
@@ -89,15 +86,14 @@ export function useComposer(opts: { kidNames: string[]; deviceReady: boolean; on
       const v = ++version.current;
       if (timer.current) clearTimeout(timer.current);
       setS((p) => {
-        const threat = detectThreat(draft, threatLexicon()).threat;
         const rules = draft.trim() ? ruleHighlights(draft) : null;
         return {
           ...p,
           draft,
           assist: p.assist === 'accepted' ? 'edited' : p.assist,
           // Rules answer instantly; the model replaces them after the pause when there is one.
-          live: threat || !deviceReady ? rules : p.live,
-          liveSource: threat || !deviceReady ? (rules ? 'RULES' : null) : p.liveSource,
+          live: rules,
+          liveSource: rules ? 'RULES' : null,
           suggestion: null,
           stage: 'idle',
         };

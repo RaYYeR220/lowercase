@@ -9,7 +9,8 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "vitest run",
-    "typecheck": "tsc -b"
+    "typecheck": "tsc -b",
+    "dev:emulators": "vite --mode emulators"
   },
   "dependencies": {
     "firebase": "^13.4.0",

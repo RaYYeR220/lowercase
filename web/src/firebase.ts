@@ -1,8 +1,8 @@
 import { initializeApp } from 'firebase/app';
-import { initializeAppCheck, ReCaptchaEnterpriseProvider } from 'firebase/app-check';
-import { getAuth } from 'firebase/auth';
-import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager } from 'firebase/firestore';
-import { getFunctions } from 'firebase/functions';
+import { initializeAppCheck, ReCaptchaEnterpriseProvider, type AppCheck } from 'firebase/app-check';
+import { connectAuthEmulator, getAuth } from 'firebase/auth';
+import { connectFirestoreEmulator, initializeFirestore, persistentLocalCache, persistentMultipleTabManager } from 'firebase/firestore';
+import { connectFunctionsEmulator, getFunctions } from 'firebase/functions';
 import { fetchAndActivate, getRemoteConfig, getValue, onConfigUpdate, activate } from 'firebase/remote-config';
 import { getAI, GoogleAIBackend } from 'firebase/ai';
 import { firebaseConfig, RECAPTCHA_SITE_KEY } from './firebase-config';
@@ -17,12 +17,19 @@ if (import.meta.env.DEV && import.meta.env.VITE_APPCHECK_DEBUG_TOKEN) {
   globalThis.FIREBASE_APPCHECK_DEBUG_TOKEN = import.meta.env.VITE_APPCHECK_DEBUG_TOKEN;
 }
 
-export const app = initializeApp(firebaseConfig);
+/** Local development against the Firebase emulators (`npm run dev:emulators`). */
+export const usingEmulators = import.meta.env.MODE === 'emulators';
 
-export const appCheck = initializeAppCheck(app, {
-  provider: new ReCaptchaEnterpriseProvider(RECAPTCHA_SITE_KEY),
-  isTokenAutoRefreshEnabled: true,
-});
+export const app = initializeApp(
+  usingEmulators ? { ...firebaseConfig, projectId: 'demo-lowercase', apiKey: 'demo-key', appId: '1:0:web:demo' } : firebaseConfig,
+);
+
+export const appCheck: AppCheck | null = usingEmulators
+  ? null
+  : initializeAppCheck(app, {
+      provider: new ReCaptchaEnterpriseProvider(RECAPTCHA_SITE_KEY),
+      isTokenAutoRefreshEnabled: true,
+    });
 
 export const auth = getAuth(app);
 
@@ -31,6 +38,12 @@ export const db = initializeFirestore(app, {
 });
 
 export const functions = getFunctions(app, 'us-central1');
+
+if (usingEmulators) {
+  connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true });
+  connectFirestoreEmulator(db, '127.0.0.1', 8181);
+  connectFunctionsEmulator(functions, '127.0.0.1', 5001);
+}
 
 /** Firebase AI Logic, Gemini Developer API backend, with replay-protected App Check tokens. */
 export const ai = getAI(app, { backend: new GoogleAIBackend(), useLimitedUseAppCheckTokens: true });
@@ -44,11 +57,13 @@ setConfigReader((key: ConfigKey) => {
   return v.getSource() === 'static' ? undefined : v.asString();
 });
 
-export const remoteConfigReady: Promise<void> = fetchAndActivate(remoteConfig)
-  .then(() => setConfigReader((key) => getValue(remoteConfig, key).asString()))
-  .catch(() => undefined);
+export const remoteConfigReady: Promise<void> = usingEmulators
+  ? Promise.resolve()
+  : fetchAndActivate(remoteConfig)
+      .then(() => setConfigReader((key) => getValue(remoteConfig, key).asString()))
+      .catch(() => undefined);
 
-onConfigUpdate(remoteConfig, {
+if (!usingEmulators) onConfigUpdate(remoteConfig, {
   next: () => {
     void activate(remoteConfig).then(() => setConfigReader((key) => getValue(remoteConfig, key).asString()));
   },

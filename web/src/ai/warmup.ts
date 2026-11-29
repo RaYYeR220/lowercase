@@ -5,15 +5,18 @@ export type WarmState = 'idle' | 'warming' | 'ready' | 'unavailable';
 
 let state: WarmState = 'idle';
 let warmMs: number | null = null;
+let snapshot: { state: WarmState; ms: number | null } = { state, ms: warmMs };
 const listeners = new Set<() => void>();
 
 function set(s: WarmState) {
   state = s;
+  snapshot = { state, ms: warmMs };
   listeners.forEach((l) => l());
 }
 
+/** Stable between changes, so it can back a React external store. */
 export function warmState(): { state: WarmState; ms: number | null } {
-  return { state, ms: warmMs };
+  return snapshot;
 }
 
 export function onWarmChange(cb: () => void): () => void {
