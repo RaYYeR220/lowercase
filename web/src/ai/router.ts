@@ -97,6 +97,8 @@ export interface CallSpec {
   maxOutputTokens?: number;
   /** Plain words for the receipt when the cloud answers, e.g. "the draft (212 characters)". */
   uploadDescription: string;
+  /** Shown on the receipt when nothing else is noted, e.g. "warm-up". */
+  label?: string;
 }
 
 const modelCache = new Map<string, GenerativeModel>();
@@ -186,7 +188,7 @@ export async function runModel<T>(spec: CallSpec, prompt: string): Promise<AIRes
       latencyMs: r.latencyMs,
       model: r.model,
       leftDevice: r.leftDevice,
-      note: r.note,
+      note: r.note ?? spec.label,
       usage,
     });
     return r;

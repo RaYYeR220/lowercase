@@ -62,6 +62,42 @@ function threatResult(draft: string): ToneCheck {
   };
 }
 
+const quickSchema = {
+  type: 'object',
+  properties: { level: (toneJsonSchema as { properties: Record<string, unknown> }).properties.level, spans: (toneJsonSchema as { properties: Record<string, unknown> }).properties.spans },
+  required: ['level', 'spans'],
+};
+
+/**
+ * First stage of the live check: level and hot phrases only, on the device, with a short answer
+ * so highlights appear quickly. The suggestion comes from `checkTone` afterwards when needed.
+ */
+export async function quickTone(draft: string, kidNames: string[]): Promise<AIResult<ToneCheck>> {
+  const lexicon = threatLexicon();
+  if (detectThreat(draft, lexicon).threat) {
+    return { data: threatResult(draft), source: 'RULES', latencyMs: 0, model: 'none', leftDevice: null, note: 'threat: never rewritten' };
+  }
+  const r = await runModel<{ level: ToneResult['level']; spans: ToneResult['spans'] }>(
+    {
+      feature: 'tone',
+      modeKey: 'mode_tone_live',
+      modelKey: 'model_main',
+      system: cfg('prompt_tone_quick'),
+      schema: quickSchema,
+      maxOutputTokens: 250,
+      uploadDescription: `the draft (${draft.length} characters)`,
+    },
+    `Message:\n${draft}`,
+  );
+  if (!r.data || !wellFormed({ ...r.data, suggestion: '' })) return { ...r, data: null };
+  if (r.data.level === 'threat') return { ...r, data: threatResult(draft) };
+  const spans = r.data.level === 'calm' ? [] : heatSpans(r.data.spans, kidNames);
+  return {
+    ...r,
+    data: { level: r.data.level, spans, located: locateSpans(draft, spans), suggestion: '', gate: { ok: true, missing: [] } },
+  };
+}
+
 /**
  * Tone check for an outgoing draft. Threats short-circuit before any model call and never get a
  * suggestion. Every suggestion must pass the facts lock; one retry names the missing facts.

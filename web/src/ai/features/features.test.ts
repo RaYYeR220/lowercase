@@ -224,3 +224,23 @@ describe('tone post-processing', () => {
     expect(r.data).toMatchObject({ level: 'calm', located: [], spans: [] });
   });
 });
+
+describe('quickTone (live stage 1)', () => {
+  test('returns highlights only, from the device, with no suggestion', async () => {
+    const { quickTone } = await import('./tone');
+    queue({ text: JSON.stringify({ level: 'hostile', spans: [{ text: 'You never listen', kind: 'absolute', why: 'always/never' }] }), source: 'on_device' });
+    const r = await quickTone('You never listen. Soccer Sat at 9am.', ['Ava', 'Leo']);
+    expect(calls[0].mode).toBe('only_on_device');
+    expect(r.source).toBe('ON_DEVICE');
+    expect(r.data).toMatchObject({ level: 'hostile', suggestion: '' });
+    expect(r.data?.located[0]).toMatchObject({ start: 0, end: 16 });
+  });
+
+  test('without Nano it never calls a model', async () => {
+    const { quickTone } = await import('./tone');
+    status.value = 'downloadable';
+    const r = await quickTone('You never listen.', ['Ava', 'Leo']);
+    expect(calls).toHaveLength(0);
+    expect(r.data).toBeNull();
+  });
+});

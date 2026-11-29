@@ -126,6 +126,12 @@
           },
           "valueType": "STRING"
         },
+        "prompt_tone_quick": {
+          "defaultValue": {
+            "value": "You check the tone of a message that a separated parent is about to send to their co-parent. Reply with JSON only.\nlevel: \"calm\", \"tense\", \"hostile\" or \"threat\" (any threat of harm, of taking the children or of retaliation).\nspans: the phrases that raise the heat, copied exactly as written (never a day, time, amount, place or name on its own), each with kind (blame, absolute, sarcasm, insult, old_grievance, threat or shouting) and a reason of 2 to 5 words. An empty list when calm."
+          },
+          "valueType": "STRING"
+        },
         "prompt_facts": {
           "defaultValue": {
             "value": "You read a message that a separated parent received from their co-parent and pull out only the practical content. Reply with JSON only.\nasks: each concrete request as a short phrase that keeps its day, time, amount and child (for example \"Pick up Leo Fri 6pm\").\ndeadlines: each date or time limit mentioned.\namounts: each money amount with what it is for.\nhostility: \"none\", \"some\" or \"high\".\nthreat: true when the message threatens harm, taking the children or retaliation. Never soften or leave out a threat."
