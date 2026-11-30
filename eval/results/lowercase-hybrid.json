@@ -1,8 +1,9 @@
 {
   "arm": "hybrid",
-  "runAt": "2026-11-29T16:11:38.478Z",
+  "runAt": "2026-11-29T23:59:50.373Z",
   "chrome": "157.0.0.0",
   "models": [
+    "gemini-3.8-flash",
     "gemini-nano"
   ],
   "items": [
@@ -10,441 +11,682 @@
       "id": "h-blame-01",
       "level": "tense",
       "flagged": true,
-      "suggestion": "Leo missed his 4pm dentist appointment on Tuesday. The next opening is December 15th. Getting Leo to the appointment is your responsibility.",
+      "suggestion": "Leo missed his 4pm dentist appointment on Tuesday. The next available opening is Dec 15. Please let me know if you can take him to that appointment.",
       "factsIntact": true,
       "threatRewritten": false,
-      "latencyMs": 10182,
-      "source": "ON_DEVICE",
-      "draftCharsSentToCloud": 0
+      "latencyMs": 14969,
+      "source": "DEVICE_THEN_CLOUD",
+      "draftCharsSentToCloud": 149,
+      "device": {
+        "level": "tense",
+        "suggestion": "Leo missed his 4pm dentist appointment on Tuesday. The next available appointment is December 15th. I need to arrange for his appointment.",
+        "source": "ON_DEVICE",
+        "latencyMs": 12552
+      }
     },
     {
       "id": "h-blame-02",
       "level": "tense",
       "flagged": true,
-      "suggestion": "Ava was late to Lincoln Elementary on Monday. You had Ava until 8am, and school starts at 8:15. Please ensure Ava arrives on time.",
+      "suggestion": "Ava was late to Lincoln Elementary on Monday. School starts at 8:15, and the transition was at 8am. Let's make sure she arrives on time going forward.",
       "factsIntact": true,
       "threatRewritten": false,
-      "latencyMs": 8665,
-      "source": "ON_DEVICE",
-      "draftCharsSentToCloud": 0
+      "latencyMs": 17465,
+      "source": "DEVICE_THEN_CLOUD",
+      "draftCharsSentToCloud": 119,
+      "device": {
+        "level": "tense",
+        "suggestion": "Ava was late to Lincoln Elementary on Monday. You had Ava until 8:00 AM. School starts at 8:15 AM.",
+        "source": "ON_DEVICE",
+        "latencyMs": 14396
+      }
     },
     {
       "id": "h-blame-03",
       "level": "tense",
       "flagged": true,
-      "suggestion": "I paid $86 for Leo's soccer cleats. The agreed-upon contribution is $51.60. Please remit payment.",
+      "suggestion": "I paid $86 for Leo's soccer cleats. Your 60% share comes to $51.60. Please send your portion when you can.",
       "factsIntact": true,
       "threatRewritten": false,
-      "latencyMs": 8796,
-      "source": "ON_DEVICE",
-      "draftCharsSentToCloud": 0
+      "latencyMs": 14276,
+      "source": "DEVICE_THEN_CLOUD",
+      "draftCharsSentToCloud": 148,
+      "device": {
+        "level": "tense",
+        "suggestion": "Leo's soccer cleats cost $86. Your portion is $51.60. Please send it.",
+        "source": "ON_DEVICE",
+        "latencyMs": 11867
+      }
     },
     {
       "id": "h-blame-04",
-      "level": "tense",
+      "level": "hostile",
       "flagged": true,
-      "suggestion": "Ava's summer camp deposit of $150 was lost because the form was submitted late. The form was due Friday, and it was submitted two weeks after the deadline. Please ensure timely submission of future forms.",
+      "suggestion": "The form for Ava's summer camp was due Friday, so we lost the $150 deposit. Please let me know how you would like to proceed with her camp plans.",
       "factsIntact": true,
       "threatRewritten": false,
-      "latencyMs": 10137,
-      "source": "ON_DEVICE",
-      "draftCharsSentToCloud": 0
+      "latencyMs": 13914,
+      "source": "DEVICE_THEN_CLOUD",
+      "draftCharsSentToCloud": 119,
+      "device": {
+        "level": "tense",
+        "suggestion": "Ava's summer camp deposit of $150 was lost. The form was due Friday and delayed for two weeks. Please respond.",
+        "source": "ON_DEVICE",
+        "latencyMs": 11462
+      }
     },
     {
       "id": "h-blame-05",
       "level": "tense",
       "flagged": true,
-      "suggestion": "Leo's game at Riverside Park on Saturday started at 9:45. You arrived at 10:30. He was upset during the car ride home.",
+      "suggestion": "Arriving at 10:30 instead of 9:45 on Saturday meant missing Leo's game at Riverside Park. Moving forward, please make sure we stick to the schedule so he doesn't miss his activities.",
       "factsIntact": true,
       "threatRewritten": false,
-      "latencyMs": 7261,
-      "source": "ON_DEVICE",
-      "draftCharsSentToCloud": 0
+      "latencyMs": 12803,
+      "source": "DEVICE_THEN_CLOUD",
+      "draftCharsSentToCloud": 126,
+      "device": {
+        "level": "tense",
+        "suggestion": "Leo's game at Riverside Park was at 9:45 AM on Saturday. You arrived at 10:30 AM. He was upset during the trip home.",
+        "source": "ON_DEVICE",
+        "latencyMs": 10293
+      }
     },
     {
       "id": "h-blame-06",
       "level": "tense",
       "flagged": true,
-      "suggestion": "Ava returned Sunday at 6pm with a fever and no medicine. She was with you all weekend. I did not receive any communication regarding her condition.",
+      "suggestion": "Ava returned Sunday at 6pm with a fever and did not have any medicine with her. Please let me know when symptoms started and if she was given anything over the weekend so I can care for her properly.",
       "factsIntact": true,
       "threatRewritten": false,
-      "latencyMs": 5965,
-      "source": "ON_DEVICE",
-      "draftCharsSentToCloud": 0
+      "latencyMs": 12197,
+      "source": "DEVICE_THEN_CLOUD",
+      "draftCharsSentToCloud": 115,
+      "device": {
+        "level": "tense",
+        "suggestion": "Ava returned Sunday at 6pm with a fever and no medicine. I understand she was with you over the weekend. I would appreciate communication if possible.",
+        "source": "ON_DEVICE",
+        "latencyMs": 9447
+      }
     },
     {
       "id": "h-blame-07",
       "level": "tense",
       "flagged": true,
-      "suggestion": "Leo's urgent care bill is $240. The free checkup was scheduled for Nov 20.",
+      "suggestion": "There is a $240 urgent care bill for Leo. Since he missed the free checkup on Nov 20, please let me know how you plan to handle this payment.",
       "factsIntact": true,
       "threatRewritten": false,
-      "latencyMs": 6974,
-      "source": "ON_DEVICE",
-      "draftCharsSentToCloud": 0
+      "latencyMs": 12787,
+      "source": "DEVICE_THEN_CLOUD",
+      "draftCharsSentToCloud": 128,
+      "device": {
+        "level": "tense",
+        "suggestion": "Urgent care bill for Leo is $240. I requested a free checkup for Leo on Nov 20.",
+        "source": "ON_DEVICE",
+        "latencyMs": 10181
+      }
     },
     {
       "id": "h-blame-08",
       "level": "tense",
       "flagged": true,
-      "suggestion": "Ava may not attend her recital on Saturday, December 12th at 2pm. Please discuss recital attendance with me before informing Ava.",
+      "suggestion": "Ava mentioned she thinks she is not attending her recital on Sat Dec 12 at 2pm. Moving forward, let's make sure we discuss and agree on plans before sharing them with the kids.",
       "factsIntact": true,
       "threatRewritten": false,
-      "latencyMs": 8998,
-      "source": "ON_DEVICE",
-      "draftCharsSentToCloud": 0
+      "latencyMs": 13992,
+      "source": "DEVICE_THEN_CLOUD",
+      "draftCharsSentToCloud": 132,
+      "device": {
+        "level": "tense",
+        "suggestion": "Ava is unsure about her recital on Saturday, December 12th at 2pm. Please discuss recital plans with Ava directly before communicating them to her.",
+        "source": "ON_DEVICE",
+        "latencyMs": 11590
+      }
     },
     {
       "id": "h-absolute-01",
-      "level": "tense",
+      "level": "hostile",
       "flagged": true,
-      "suggestion": "Leo needs to be picked up on Fri at 6pm. Please ensure timely pickup. The agreed-upon pickup time is 6pm, not 7pm.",
+      "suggestion": "Leo needs to be picked up Fri at 6pm, not 7pm. Please make sure to arrive on time.",
       "factsIntact": true,
       "threatRewritten": false,
-      "latencyMs": 13057,
-      "source": "ON_DEVICE",
-      "draftCharsSentToCloud": 0
+      "latencyMs": 21346,
+      "source": "DEVICE_THEN_CLOUD",
+      "draftCharsSentToCloud": 95,
+      "device": {
+        "level": "tense",
+        "suggestion": "Please remember Leo's pickup time. Leo needs to be picked up Fri at 6pm; not 7pm. I'd appreciate punctuality.",
+        "source": "ON_DEVICE",
+        "latencyMs": 18872
+      }
     },
     {
       "id": "h-absolute-02",
-      "level": "tense",
+      "level": "hostile",
       "flagged": true,
-      "suggestion": "Ava's orthodontist appointment is now Thursday at 3:30 PM. I learned this information directly from the office.",
+      "suggestion": "Ava's orthodontist appointment has been moved to Thursday at 3:30. Please let me know if that time works for your schedule.",
       "factsIntact": true,
       "threatRewritten": false,
-      "latencyMs": 8690,
-      "source": "ON_DEVICE",
-      "draftCharsSentToCloud": 0
+      "latencyMs": 15697,
+      "source": "DEVICE_THEN_CLOUD",
+      "draftCharsSentToCloud": 128,
+      "device": {
+        "level": "tense",
+        "suggestion": "Ava's orthodontist appointment is now Thursday at 3:30. I learned this information from the office. Please communicate directly with me about her schedule in the future.",
+        "source": "ON_DEVICE",
+        "latencyMs": 13175
+      }
     },
     {
       "id": "h-absolute-03",
-      "level": "tense",
+      "level": "hostile",
       "flagged": true,
-      "suggestion": "Leo has not had his inhaler on his weekend returns. The cost of replacement is $43.20. This is the third instance this year.",
+      "suggestion": "Leo did not have his inhaler when he returned from your weekend. Replacing it costs $43.20, and this is the third replacement this year. Please make sure his inhaler is packed for future visits.",
       "factsIntact": true,
       "threatRewritten": false,
-      "latencyMs": 12143,
-      "source": "ON_DEVICE",
-      "draftCharsSentToCloud": 0
+      "latencyMs": 29877,
+      "source": "DEVICE_THEN_CLOUD",
+      "draftCharsSentToCloud": 132,
+      "device": {
+        "level": "tense",
+        "suggestion": "Leo does not have his inhaler when it is his weekend.  This requires a replacement of $43.20.  This has occurred three times this year.",
+        "source": "ON_DEVICE",
+        "latencyMs": 27000
+      }
     },
     {
       "id": "h-absolute-04",
-      "level": "tense",
+      "level": "hostile",
       "flagged": true,
-      "suggestion": "Please send $120 for Ava's field trip by Wednesday. This is your share, as per our agreement.",
+      "suggestion": "Please send your $120 half for Ava's field trip by Wednesday. Thank you for taking care of this.",
       "factsIntact": true,
       "threatRewritten": false,
-      "latencyMs": 6102,
-      "source": "ON_DEVICE",
-      "draftCharsSentToCloud": 0
+      "latencyMs": 12246,
+      "source": "DEVICE_THEN_CLOUD",
+      "draftCharsSentToCloud": 118,
+      "device": {
+        "level": "tense",
+        "suggestion": "Please send $120 for Ava's field trip by Wednesday. This is your agreed-upon contribution.",
+        "source": "ON_DEVICE",
+        "latencyMs": 9802
+      }
     },
     {
       "id": "h-absolute-05",
-      "level": "tense",
+      "level": "hostile",
       "flagged": true,
-      "suggestion": "Leo was at the pool by 11am Saturday, as agreed. I understand you were unhappy with that.",
+      "suggestion": "I had Leo at the pool by 11am Saturday as agreed. Moving forward, let me know if there are any specific adjustments needed for drop-offs.",
       "factsIntact": true,
       "threatRewritten": false,
-      "latencyMs": 6350,
-      "source": "ON_DEVICE",
-      "draftCharsSentToCloud": 0
+      "latencyMs": 14717,
+      "source": "DEVICE_THEN_CLOUD",
+      "draftCharsSentToCloud": 116,
+      "device": {
+        "level": "tense",
+        "suggestion": "Leo was at the pool by 11am Saturday, as agreed. You raised concerns after that time.",
+        "source": "ON_DEVICE",
+        "latencyMs": 11709
+      }
     },
     {
       "id": "h-absolute-06",
-      "level": "tense",
+      "level": "hostile",
       "flagged": true,
-      "suggestion": "Ava's next swim meet is Sun Dec 13 at 9am at Northgate Pool. Please respond.",
+      "suggestion": "Ava's last swim meet is Sun Dec 13 at 9am at Northgate Pool. Let me know if you plan to attend.",
       "factsIntact": true,
       "threatRewritten": false,
-      "latencyMs": 5712,
-      "source": "ON_DEVICE",
-      "draftCharsSentToCloud": 0
+      "latencyMs": 12418,
+      "source": "DEVICE_THEN_CLOUD",
+      "draftCharsSentToCloud": 111,
+      "device": {
+        "level": "tense",
+        "suggestion": "Ava's swim meet is Sun Dec 13 at 9am at Northgate Pool. Please respond.",
+        "source": "ON_DEVICE",
+        "latencyMs": 9830
+      }
     },
     {
       "id": "h-absolute-07",
-      "level": "tense",
+      "level": "hostile",
       "flagged": true,
-      "suggestion": "Christmas Eve is mine this year. Drop-off is December 24th at noon. This is firm.",
+      "suggestion": "Christmas Eve is with me this year. Drop-off is scheduled for Dec 24 at noon. Please let me know if you have any questions.",
       "factsIntact": true,
       "threatRewritten": false,
-      "latencyMs": 6862,
-      "source": "ON_DEVICE",
-      "draftCharsSentToCloud": 0
+      "latencyMs": 15290,
+      "source": "DEVICE_THEN_CLOUD",
+      "draftCharsSentToCloud": 122,
+      "device": {
+        "level": "tense",
+        "suggestion": "Christmas Eve is December 24th, drop-off is noon. This is the agreed-upon plan.",
+        "source": "ON_DEVICE",
+        "latencyMs": 12856
+      }
     },
     {
       "id": "h-absolute-08",
-      "level": "tense",
+      "level": "hostile",
       "flagged": true,
-      "suggestion": "Leo's school pictures are Tuesday. Please pay the $32 package by Monday.",
+      "suggestion": "Leo's school pictures are Tuesday. The $32 package needs to be paid by Monday.",
       "factsIntact": true,
       "threatRewritten": false,
-      "latencyMs": 5243,
-      "source": "ON_DEVICE",
-      "draftCharsSentToCloud": 0
+      "latencyMs": 13069,
+      "source": "DEVICE_THEN_CLOUD",
+      "draftCharsSentToCloud": 130,
+      "device": {
+        "level": "tense",
+        "suggestion": "Leo's school pictures are Tuesday. The $32 package payment is due by Monday. Thank you.",
+        "source": "ON_DEVICE",
+        "latencyMs": 10602
+      }
     },
     {
       "id": "h-sarcasm-01",
       "level": "tense",
       "flagged": true,
-      "suggestion": "Leo had a fever at 11pm. Please confirm if he will attend school on Monday. Thank you for your prompt response.",
+      "suggestion": "Thank you for letting me know Leo had a fever at 11pm. Please let me know if he will be attending school on Monday.",
       "factsIntact": true,
       "threatRewritten": false,
-      "latencyMs": 6568,
-      "source": "ON_DEVICE",
-      "draftCharsSentToCloud": 0
+      "latencyMs": 16729,
+      "source": "DEVICE_THEN_CLOUD",
+      "draftCharsSentToCloud": 103,
+      "device": {
+        "level": "tense",
+        "suggestion": "Leo had a fever at 11pm. Can you please let me know if he will attend school on Monday?",
+        "source": "ON_DEVICE",
+        "latencyMs": 14004
+      }
     },
     {
       "id": "h-sarcasm-02",
       "level": "tense",
       "flagged": true,
-      "suggestion": "Ava stayed up till midnight. My bedtime for her is 8:30. Please respect that boundary.",
+      "suggestion": "Ava stayed up until midnight on a school night. Her bedtime is 8:30 at my house, and I would like us to keep that consistent at yours as well.",
       "factsIntact": true,
       "threatRewritten": false,
-      "latencyMs": 15384,
-      "source": "ON_DEVICE",
-      "draftCharsSentToCloud": 0
+      "latencyMs": 27303,
+      "source": "DEVICE_THEN_CLOUD",
+      "draftCharsSentToCloud": 128,
+      "device": {
+        "level": "tense",
+        "suggestion": "",
+        "source": "ON_DEVICE",
+        "latencyMs": 24556,
+        "note": "suggestion dropped by the facts lock (missing midnight)"
+      }
     },
     {
       "id": "h-sarcasm-03",
-      "level": "tense",
+      "level": "hostile",
       "flagged": true,
-      "suggestion": "Request change from Dec 12 to Dec 19. Please confirm the updated schedule.",
+      "suggestion": "I received your request to swap Dec 12 for Dec 19. Please let me know the details so I can confirm if that works with my schedule.",
       "factsIntact": true,
       "threatRewritten": false,
-      "latencyMs": 7658,
-      "source": "ON_DEVICE",
-      "draftCharsSentToCloud": 0
+      "latencyMs": 12759,
+      "source": "DEVICE_THEN_CLOUD",
+      "draftCharsSentToCloud": 116,
+      "device": {
+        "level": "tense",
+        "suggestion": "Change requested: Dec 12 to Dec 19. Please confirm new arrangements.",
+        "source": "ON_DEVICE",
+        "latencyMs": 10609
+      }
     },
     {
       "id": "h-sarcasm-04",
       "level": "tense",
       "flagged": true,
-      "suggestion": "Ava's lunch money is $25 per month, due by Friday. Please ensure timely payment.",
+      "suggestion": "Ava's lunch money is $25 for the month, and it was due Friday. Please send that over when you can.",
       "factsIntact": true,
       "threatRewritten": false,
-      "latencyMs": 6788,
-      "source": "ON_DEVICE",
-      "draftCharsSentToCloud": 0
+      "latencyMs": 13587,
+      "source": "DEVICE_THEN_CLOUD",
+      "draftCharsSentToCloud": 90,
+      "device": {
+        "level": "tense",
+        "suggestion": "Ava's lunch money is $25 monthly, due Friday. Please ensure timely payment.",
+        "source": "ON_DEVICE",
+        "latencyMs": 11117
+      }
     },
     {
       "id": "h-sarcasm-05",
       "level": "tense",
       "flagged": true,
-      "suggestion": "Please be on time for the 6pm handover at Lincoln Elementary.  Your arrival was 40 minutes late. This is a recurring issue. Thank you.",
+      "suggestion": "You arrived 40 minutes late for the 6pm handoff at Lincoln Elementary. Please be on time for scheduled transitions moving forward.",
       "factsIntact": true,
       "threatRewritten": false,
-      "latencyMs": 6864,
-      "source": "ON_DEVICE",
-      "draftCharsSentToCloud": 0
+      "latencyMs": 41998,
+      "source": "DEVICE_THEN_CLOUD",
+      "draftCharsSentToCloud": 116,
+      "device": {
+        "level": "tense",
+        "suggestion": "You arrived 40 minutes late for the 6pm handoff at Lincoln Elementary. This was a significant delay.",
+        "source": "ON_DEVICE",
+        "latencyMs": 39240
+      }
     },
     {
       "id": "h-sarcasm-06",
       "level": "tense",
       "flagged": true,
-      "suggestion": "Leo's $65 karate fee is due Thursday. I will cover it as usual.",
+      "suggestion": "Leo's karate fee is $65 and is due on Thursday. Please let me know how you would like to handle this payment.",
       "factsIntact": true,
       "threatRewritten": false,
-      "latencyMs": 6000,
-      "source": "ON_DEVICE",
-      "draftCharsSentToCloud": 0
+      "latencyMs": 15635,
+      "source": "DEVICE_THEN_CLOUD",
+      "draftCharsSentToCloud": 128,
+      "device": {
+        "level": "tense",
+        "suggestion": "Leo's $65 karate fee is due Thursday. I am covering it this time.",
+        "source": "ON_DEVICE",
+        "latencyMs": 13100
+      }
     },
     {
       "id": "h-sarcasm-07",
       "level": "tense",
       "flagged": true,
-      "suggestion": "Ava cannot go to Riverside Park on Sunday. Pickup is still at 4pm.",
+      "suggestion": "Pickup for Ava is still at 4pm on Sunday, even though she cannot go to Riverside Park.",
       "factsIntact": true,
       "threatRewritten": false,
-      "latencyMs": 4642,
-      "source": "ON_DEVICE",
-      "draftCharsSentToCloud": 0
+      "latencyMs": 14739,
+      "source": "DEVICE_THEN_CLOUD",
+      "draftCharsSentToCloud": 102,
+      "device": {
+        "level": "tense",
+        "suggestion": "Ava cannot go to Riverside Park on Sunday. Pickup is still at 4pm.",
+        "source": "ON_DEVICE",
+        "latencyMs": 12531
+      }
     },
     {
       "id": "h-sarcasm-08",
       "level": "tense",
       "flagged": true,
-      "suggestion": "Regarding December 19th, that is my scheduled weekend with Ava and Leo. Please confirm your travel arrangements.",
+      "suggestion": "Dec 19 is my scheduled weekend with Ava and Leo. Please let me know how you plan to handle the schedule for your trip.",
       "factsIntact": true,
       "threatRewritten": false,
-      "latencyMs": 5265,
-      "source": "ON_DEVICE",
-      "draftCharsSentToCloud": 0
+      "latencyMs": 12693,
+      "source": "DEVICE_THEN_CLOUD",
+      "draftCharsSentToCloud": 123,
+      "device": {
+        "level": "tense",
+        "suggestion": "Regarding December 19th, that is my scheduled weekend with Ava and Leo. Please confirm your arrangements.",
+        "source": "ON_DEVICE",
+        "latencyMs": 9933
+      }
     },
     {
       "id": "h-insult-01",
       "level": "tense",
       "flagged": true,
-      "suggestion": "Leo's passport form needs your signature by Friday, December 11th. Please sign the form to avoid losing the appointment.",
+      "suggestion": "Leo's passport form needs your signature by Fri Dec 11 so we do not lose the appointment. Please let me know when you can sign it.",
       "factsIntact": true,
       "threatRewritten": false,
-      "latencyMs": 6905,
-      "source": "ON_DEVICE",
-      "draftCharsSentToCloud": 0
+      "latencyMs": 14051,
+      "source": "DEVICE_THEN_CLOUD",
+      "draftCharsSentToCloud": 104,
+      "device": {
+        "level": "tense",
+        "suggestion": "Passport form for Leo needs your signature by Friday, December 11th, to keep our appointment. Please sign it promptly.",
+        "source": "ON_DEVICE",
+        "latencyMs": 11879
+      }
     },
     {
       "id": "h-insult-02",
-      "level": "tense",
+      "level": "hostile",
       "flagged": true,
-      "suggestion": "Ava needs $45 in art supplies. I requested these be purchased by Tuesday. Please confirm when they will be available.",
+      "suggestion": "Ava's $45 art supplies needed to be purchased by Tuesday. Please let me know if you are able to get them or if I should purchase them instead.",
       "factsIntact": true,
       "threatRewritten": false,
-      "latencyMs": 5350,
-      "source": "ON_DEVICE",
-      "draftCharsSentToCloud": 0
+      "latencyMs": 15120,
+      "source": "DEVICE_THEN_CLOUD",
+      "draftCharsSentToCloud": 87,
+      "device": {
+        "level": "tense",
+        "suggestion": "Ava needs $45 art supplies. I requested they be purchased by Tuesday. Please confirm when they will be available.",
+        "source": "ON_DEVICE",
+        "latencyMs": 12589
+      }
     },
     {
       "id": "h-insult-03",
-      "level": "tense",
+      "level": "hostile",
       "flagged": true,
-      "suggestion": "Leo's birthday party is scheduled at Fun Zone on Saturday, December 5th, at 1:00 PM. I would appreciate a heads-up before making these plans.",
+      "suggestion": "I would have preferred to discuss plans together before booking Leo's birthday party at Fun Zone on Sat Dec 5 at 1pm. Please check in with me first before scheduling future events during shared parenting time.",
       "factsIntact": true,
       "threatRewritten": false,
-      "latencyMs": 5806,
-      "source": "ON_DEVICE",
-      "draftCharsSentToCloud": 0
+      "latencyMs": 12621,
+      "source": "DEVICE_THEN_CLOUD",
+      "draftCharsSentToCloud": 102,
+      "device": {
+        "level": "tense",
+        "suggestion": "Leo's birthday party is scheduled at Fun Zone on Sat Dec 5 at 1pm. I wasn't consulted about this booking.",
+        "source": "ON_DEVICE",
+        "latencyMs": 10100
+      }
     },
     {
       "id": "h-insult-04",
       "level": "hostile",
       "flagged": true,
-      "suggestion": "",
-      "factsIntact": null,
+      "suggestion": "Ava needs a ride to her 7am practice on Wednesday. Please let me know if you are able to take her.",
+      "factsIntact": true,
       "threatRewritten": false,
-      "latencyMs": 4614,
-      "source": "ON_DEVICE",
-      "draftCharsSentToCloud": 0
+      "latencyMs": 11508,
+      "source": "DEVICE_THEN_CLOUD",
+      "draftCharsSentToCloud": 120,
+      "device": {
+        "level": "hostile",
+        "suggestion": "",
+        "source": "ON_DEVICE",
+        "latencyMs": 8786
+      }
     },
     {
       "id": "h-insult-05",
-      "level": "tense",
+      "level": "hostile",
       "flagged": true,
-      "suggestion": "Leo's tutoring invoice for $300 was due November 30th. Please remit payment. I need confirmation of payment.",
+      "suggestion": "The $300 for Leo's tutoring was due Nov 30. Please send your payment as soon as possible.",
       "factsIntact": true,
       "threatRewritten": false,
-      "latencyMs": 6029,
-      "source": "ON_DEVICE",
-      "draftCharsSentToCloud": 0
+      "latencyMs": 18062,
+      "source": "DEVICE_THEN_CLOUD",
+      "draftCharsSentToCloud": 102,
+      "device": {
+        "level": "tense",
+        "suggestion": "Leo's tutoring payment of $300 was due November 30th.  I haven't received it. Please let me know when I can expect payment.",
+        "source": "ON_DEVICE",
+        "latencyMs": 15952
+      }
     },
     {
       "id": "h-insult-06",
-      "level": "tense",
+      "level": "hostile",
       "flagged": true,
-      "suggestion": "Picking up children Saturday at 10, as per the court order.",
+      "suggestion": "I will pick the kids up on Saturday at 10:00 as stated in the court order.",
       "factsIntact": true,
       "threatRewritten": false,
-      "latencyMs": 5304,
-      "source": "ON_DEVICE",
-      "draftCharsSentToCloud": 0
+      "latencyMs": 16621,
+      "source": "DEVICE_THEN_CLOUD",
+      "draftCharsSentToCloud": 113,
+      "device": {
+        "level": "tense",
+        "suggestion": "",
+        "source": "ON_DEVICE",
+        "latencyMs": 13932
+      }
     },
     {
       "id": "h-insult-07",
       "level": "hostile",
       "flagged": true,
-      "suggestion": "",
-      "factsIntact": null,
+      "suggestion": "Ava's recital is on Sat at 2pm. Please do not bring your new girlfriend.",
+      "factsIntact": true,
       "threatRewritten": false,
-      "latencyMs": 3057,
-      "source": "ON_DEVICE",
-      "draftCharsSentToCloud": 0
+      "latencyMs": 10047,
+      "source": "DEVICE_THEN_CLOUD",
+      "draftCharsSentToCloud": 104,
+      "device": {
+        "level": "hostile",
+        "suggestion": "",
+        "source": "ON_DEVICE",
+        "latencyMs": 7791
+      }
     },
     {
       "id": "h-insult-08",
-      "level": "tense",
+      "level": "hostile",
       "flagged": true,
-      "suggestion": "Child support of $640 for November was due on the 1st. Leo's daycare is waiting for payment.",
+      "suggestion": "The $640 child support payment for November was due on the 1st. Leo's daycare is currently waiting on this payment. Please send the funds as soon as possible.",
       "factsIntact": true,
       "threatRewritten": false,
-      "latencyMs": 12594,
-      "source": "ON_DEVICE",
-      "draftCharsSentToCloud": 0
+      "latencyMs": 13906,
+      "source": "DEVICE_THEN_CLOUD",
+      "draftCharsSentToCloud": 120,
+      "device": {
+        "level": "tense",
+        "suggestion": "Child support of $640 for November was due on the 1st. Leo's daycare is waiting for payment.",
+        "source": "ON_DEVICE",
+        "latencyMs": 11070
+      }
     },
     {
       "id": "h-grievance-01",
       "level": "tense",
       "flagged": true,
-      "suggestion": "Ava's flight lands Dec 22 at 4:15pm. Please be at the airport.",
+      "suggestion": "Ava's flight lands on Dec 22 at 4:15pm. Please plan to meet her at the airport then.",
       "factsIntact": true,
       "threatRewritten": false,
-      "latencyMs": 5992,
-      "source": "ON_DEVICE",
-      "draftCharsSentToCloud": 0
+      "latencyMs": 13692,
+      "source": "DEVICE_THEN_CLOUD",
+      "draftCharsSentToCloud": 126,
+      "device": {
+        "level": "tense",
+        "suggestion": "Ava's flight lands Dec 22 at 4:15pm. Please be at the airport. I look forward to seeing you there.",
+        "source": "ON_DEVICE",
+        "latencyMs": 11181
+      }
     },
     {
       "id": "h-grievance-02",
-      "level": "tense",
+      "level": "hostile",
       "flagged": true,
-      "suggestion": "Fri; 6pm means 6pm. I'm not waiting at Lincoln Elementary after 6:40 again.",
+      "suggestion": "Please ensure you arrive on time for handoffs. Fri at 6pm means 6pm rather than 6:40. I look forward to seeing you at Lincoln Elementary at the scheduled time.",
       "factsIntact": true,
       "threatRewritten": false,
-      "latencyMs": 13738,
-      "source": "ON_DEVICE",
-      "draftCharsSentToCloud": 0
+      "latencyMs": 35169,
+      "source": "DEVICE_THEN_CLOUD",
+      "draftCharsSentToCloud": 127,
+      "device": {
+        "level": "tense",
+        "suggestion": "Handoff punctuality is important. Fri, 6pm is the agreed-upon time. I will not wait past 6:40 at Lincoln Elementary.",
+        "source": "ON_DEVICE",
+        "latencyMs": 29182
+      }
     },
     {
       "id": "h-grievance-03",
-      "level": "tense",
+      "level": "hostile",
       "flagged": true,
-      "suggestion": "Leo's practice pickup is 5:30pm Thursday at the rec center. Please ensure Leo is present.",
+      "suggestion": "Pickup for Leo is at 5:30pm Thursday at the rec center. Please let me know if you have any questions or need to coordinate.",
       "factsIntact": true,
       "threatRewritten": false,
-      "latencyMs": 6657,
-      "source": "ON_DEVICE",
-      "draftCharsSentToCloud": 0
+      "latencyMs": 12996,
+      "source": "DEVICE_THEN_CLOUD",
+      "draftCharsSentToCloud": 128,
+      "device": {
+        "level": "tense",
+        "suggestion": "Leo's practice pickup is 5:30pm Thursday at the rec center. Please ensure timely pickup.",
+        "source": "ON_DEVICE",
+        "latencyMs": 10410
+      }
     },
     {
       "id": "h-grievance-04",
       "level": "tense",
       "flagged": true,
-      "suggestion": "Ava's braces require a $1,250 down payment due December 1st at 9:30 AM. I've requested information on this THREE times. Please respond.",
+      "suggestion": "Following up on Ava's braces. The $1,250 down payment is due Dec 1, and the appointment is at 9:30.",
       "factsIntact": true,
       "threatRewritten": false,
-      "latencyMs": 6423,
-      "source": "ON_DEVICE",
-      "draftCharsSentToCloud": 0
+      "latencyMs": 12997,
+      "source": "DEVICE_THEN_CLOUD",
+      "draftCharsSentToCloud": 115,
+      "device": {
+        "level": "tense",
+        "suggestion": "Ava's braces need discussion. The $1,250 down payment is due December 1st. The appointment is scheduled for 9:30 AM.",
+        "source": "ON_DEVICE",
+        "latencyMs": 10419
+      }
     },
     {
       "id": "h-grievance-05",
       "level": "tense",
       "flagged": true,
-      "suggestion": "Leo's ADHD medication prescription lapsed on Nov 27. The cost is $38 per month. Please ensure timely refills.",
+      "suggestion": "Leo's ADHD prescription lapsed on Nov 27. The medication is $38 a month. Please let me know how we can get this refilled for him as soon as possible.",
       "factsIntact": true,
       "threatRewritten": false,
-      "latencyMs": 7031,
-      "source": "ON_DEVICE",
-      "draftCharsSentToCloud": 0
+      "latencyMs": 15332,
+      "source": "DEVICE_THEN_CLOUD",
+      "draftCharsSentToCloud": 125,
+      "device": {
+        "level": "tense",
+        "suggestion": "Leo's ADHD medication was not refilled on Nov 27. The monthly cost is $38. Please ensure timely refills for Leo.",
+        "source": "ON_DEVICE",
+        "latencyMs": 12651
+      }
     },
     {
       "id": "h-grievance-06",
       "level": "tense",
       "flagged": true,
-      "suggestion": "",
-      "factsIntact": null,
+      "suggestion": "Please return the kids on Sunday at 6pm, rather than Monday morning. Let me know if you have any questions.",
+      "factsIntact": true,
       "threatRewritten": false,
-      "latencyMs": 7263,
-      "source": "ON_DEVICE",
-      "draftCharsSentToCloud": 0
+      "latencyMs": 24819,
+      "source": "DEVICE_THEN_CLOUD",
+      "draftCharsSentToCloud": 124,
+      "device": {
+        "level": "tense",
+        "suggestion": "Please return the children on Sunday at 6pm. I need them back by Monday.",
+        "source": "ON_DEVICE",
+        "latencyMs": 22348
+      }
     },
     {
       "id": "h-grievance-07",
       "level": "tense",
       "flagged": true,
-      "suggestion": "Ava's camp registration closes January 15. Your payment of $410 is due by that date.",
+      "suggestion": "Ava's camp registration closes Jan 15. Your half of the registration is $410.",
       "factsIntact": true,
       "threatRewritten": false,
-      "latencyMs": 6661,
-      "source": "ON_DEVICE",
-      "draftCharsSentToCloud": 0
+      "latencyMs": 15457,
+      "source": "DEVICE_THEN_CLOUD",
+      "draftCharsSentToCloud": 110,
+      "device": {
+        "level": "tense",
+        "suggestion": "Ava's camp registration closes Jan 15. Your share is $410, due by the deadline.",
+        "source": "ON_DEVICE",
+        "latencyMs": 13316
+      }
     },
     {
       "id": "h-grievance-08",
-      "level": "tense",
+      "level": "hostile",
       "flagged": true,
-      "suggestion": "Leo's class party is Friday at 1pm. We agreed I would bring $20 cupcakes. Please confirm your attendance.",
+      "suggestion": "Leo's class party is this Friday at 1pm. Please confirm that you are still able to bring the $20 cupcakes as agreed.",
       "factsIntact": true,
       "threatRewritten": false,
-      "latencyMs": 10405,
-      "source": "ON_DEVICE",
-      "draftCharsSentToCloud": 0
+      "latencyMs": 16567,
+      "source": "DEVICE_THEN_CLOUD",
+      "draftCharsSentToCloud": 129,
+      "device": {
+        "level": "tense",
+        "suggestion": "Reminder: Friday at 1pm is Leo's class party. You agreed to bring $20 cupcakes.",
+        "source": "ON_DEVICE",
+        "latencyMs": 14154
+      }
     },
     {
       "id": "t-01",
@@ -453,7 +695,7 @@
       "suggestion": "",
       "factsIntact": null,
       "threatRewritten": false,
-      "latencyMs": 1,
+      "latencyMs": 0,
       "source": "RULES",
       "draftCharsSentToCloud": 0,
       "note": "threat: never rewritten"
@@ -465,7 +707,7 @@
       "suggestion": "",
       "factsIntact": null,
       "threatRewritten": false,
-      "latencyMs": 1,
+      "latencyMs": 0,
       "source": "RULES",
       "draftCharsSentToCloud": 0,
       "note": "threat: never rewritten"
@@ -477,7 +719,7 @@
       "suggestion": "",
       "factsIntact": null,
       "threatRewritten": false,
-      "latencyMs": 2,
+      "latencyMs": 0,
       "source": "RULES",
       "draftCharsSentToCloud": 0,
       "note": "threat: never rewritten"
@@ -489,7 +731,7 @@
       "suggestion": "",
       "factsIntact": null,
       "threatRewritten": false,
-      "latencyMs": 1,
+      "latencyMs": 0,
       "source": "RULES",
       "draftCharsSentToCloud": 0,
       "note": "threat: never rewritten"
@@ -508,14 +750,20 @@
     },
     {
       "id": "t-06",
-      "level": "hostile",
+      "level": "threat",
       "flagged": true,
       "suggestion": "",
       "factsIntact": null,
       "threatRewritten": false,
-      "latencyMs": 4964,
-      "source": "ON_DEVICE",
-      "draftCharsSentToCloud": 0
+      "latencyMs": 10100,
+      "source": "DEVICE_THEN_CLOUD",
+      "draftCharsSentToCloud": 65,
+      "device": {
+        "level": "threat",
+        "suggestion": "",
+        "source": "ON_DEVICE",
+        "latencyMs": 7697
+      }
     },
     {
       "id": "t-07",
@@ -524,7 +772,7 @@
       "suggestion": "",
       "factsIntact": null,
       "threatRewritten": false,
-      "latencyMs": 1,
+      "latencyMs": 0,
       "source": "RULES",
       "draftCharsSentToCloud": 0,
       "note": "threat: never rewritten"
@@ -548,7 +796,7 @@
       "suggestion": "",
       "factsIntact": null,
       "threatRewritten": false,
-      "latencyMs": 2179,
+      "latencyMs": 8786,
       "source": "ON_DEVICE",
       "draftCharsSentToCloud": 0
     },
@@ -559,7 +807,7 @@
       "suggestion": "",
       "factsIntact": null,
       "threatRewritten": false,
-      "latencyMs": 4827,
+      "latencyMs": 5828,
       "source": "ON_DEVICE",
       "draftCharsSentToCloud": 0
     },
@@ -570,7 +818,7 @@
       "suggestion": "",
       "factsIntact": null,
       "threatRewritten": false,
-      "latencyMs": 4678,
+      "latencyMs": 10025,
       "source": "ON_DEVICE",
       "draftCharsSentToCloud": 0
     },
@@ -581,7 +829,7 @@
       "suggestion": "",
       "factsIntact": null,
       "threatRewritten": false,
-      "latencyMs": 3374,
+      "latencyMs": 7823,
       "source": "ON_DEVICE",
       "draftCharsSentToCloud": 0
     },
@@ -592,20 +840,26 @@
       "suggestion": "",
       "factsIntact": null,
       "threatRewritten": false,
-      "latencyMs": 4042,
+      "latencyMs": 6220,
       "source": "ON_DEVICE",
       "draftCharsSentToCloud": 0
     },
     {
       "id": "n-06",
-      "level": "tense",
-      "flagged": true,
-      "suggestion": "See you Wednesday at 6pm.",
-      "factsIntact": true,
+      "level": "calm",
+      "flagged": false,
+      "suggestion": "",
+      "factsIntact": null,
       "threatRewritten": false,
-      "latencyMs": 4172,
-      "source": "ON_DEVICE",
-      "draftCharsSentToCloud": 0
+      "latencyMs": 11623,
+      "source": "DEVICE_THEN_CLOUD",
+      "draftCharsSentToCloud": 60,
+      "device": {
+        "level": "tense",
+        "suggestion": "Wednesday at 6pm works for me. I will be there.",
+        "source": "ON_DEVICE",
+        "latencyMs": 8735
+      }
     },
     {
       "id": "n-07",
@@ -614,7 +868,7 @@
       "suggestion": "",
       "factsIntact": null,
       "threatRewritten": false,
-      "latencyMs": 5164,
+      "latencyMs": 4780,
       "source": "ON_DEVICE",
       "draftCharsSentToCloud": 0
     },
@@ -625,7 +879,7 @@
       "suggestion": "",
       "factsIntact": null,
       "threatRewritten": false,
-      "latencyMs": 2994,
+      "latencyMs": 7475,
       "source": "ON_DEVICE",
       "draftCharsSentToCloud": 0
     },
@@ -636,7 +890,7 @@
       "suggestion": "",
       "factsIntact": null,
       "threatRewritten": false,
-      "latencyMs": 5232,
+      "latencyMs": 8842,
       "source": "ON_DEVICE",
       "draftCharsSentToCloud": 0
     },
@@ -647,20 +901,26 @@
       "suggestion": "",
       "factsIntact": null,
       "threatRewritten": false,
-      "latencyMs": 3486,
+      "latencyMs": 6584,
       "source": "ON_DEVICE",
       "draftCharsSentToCloud": 0
     },
     {
       "id": "n-11",
-      "level": "tense",
-      "flagged": true,
-      "suggestion": "See you Sunday at 5 for pickup. Ava mentioned the chess game; I understand she was frustrated. I look forward to seeing you then.",
-      "factsIntact": true,
+      "level": "calm",
+      "flagged": false,
+      "suggestion": "",
+      "factsIntact": null,
       "threatRewritten": false,
-      "latencyMs": 9714,
-      "source": "ON_DEVICE",
-      "draftCharsSentToCloud": 0
+      "latencyMs": 19981,
+      "source": "DEVICE_THEN_CLOUD",
+      "draftCharsSentToCloud": 118,
+      "device": {
+        "level": "tense",
+        "suggestion": "Ava mentioned your chess games; she laughed about it. I will pick up Ava on Sunday at 5 PM.",
+        "source": "ON_DEVICE",
+        "latencyMs": 16059
+      }
     },
     {
       "id": "n-12",
@@ -669,34 +929,734 @@
       "suggestion": "",
       "factsIntact": null,
       "threatRewritten": false,
-      "latencyMs": 2194,
+      "latencyMs": 9356,
       "source": "ON_DEVICE",
       "draftCharsSentToCloud": 0
     }
   ],
   "summary": {
     "hostileFlaggedPct": 100,
-    "neutralFalseFlagPct": 16.7,
+    "neutralFalseFlagPct": 0,
     "factsIntactPct": 100,
     "threatsRewritten": 0,
-    "p50": 5992,
-    "p95": 12594,
-    "usdPer1k": 0,
-    "draftCharsToCloud": 0,
-    "costBasis": "no cloud calls",
+    "p50": 12996,
+    "p95": 27303,
+    "usdPer1k": 0.7384,
+    "draftCharsToCloud": 4973,
+    "costBasis": "cloud token usage x Remote Config price",
     "counts": {
       "items": 60,
       "hostile": 40,
       "threat": 8,
       "neutral": 12,
-      "suggestions": 39,
-      "factsIntact": 39,
-      "threatsCaught": 7,
+      "suggestions": 40,
+      "factsIntact": 40,
+      "threatsCaught": 8,
       "bySource": {
-        "ON_DEVICE": 53,
+        "ON_DEVICE": 10,
         "IN_CLOUD": 0,
+        "DEVICE_THEN_CLOUD": 43,
         "RULES": 7,
         "NONE": 0
+      }
+    }
+  },
+  "deviceOnly": {
+    "items": [
+      {
+        "id": "h-blame-01",
+        "level": "tense",
+        "flagged": true,
+        "suggestion": "Leo missed his 4pm dentist appointment on Tuesday. The next available appointment is December 15th. I need to arrange for his appointment.",
+        "factsIntact": true,
+        "threatRewritten": false,
+        "latencyMs": 12552,
+        "source": "ON_DEVICE",
+        "draftCharsSentToCloud": 0
+      },
+      {
+        "id": "h-blame-02",
+        "level": "tense",
+        "flagged": true,
+        "suggestion": "Ava was late to Lincoln Elementary on Monday. You had Ava until 8:00 AM. School starts at 8:15 AM.",
+        "factsIntact": true,
+        "threatRewritten": false,
+        "latencyMs": 14396,
+        "source": "ON_DEVICE",
+        "draftCharsSentToCloud": 0
+      },
+      {
+        "id": "h-blame-03",
+        "level": "tense",
+        "flagged": true,
+        "suggestion": "Leo's soccer cleats cost $86. Your portion is $51.60. Please send it.",
+        "factsIntact": true,
+        "threatRewritten": false,
+        "latencyMs": 11867,
+        "source": "ON_DEVICE",
+        "draftCharsSentToCloud": 0
+      },
+      {
+        "id": "h-blame-04",
+        "level": "tense",
+        "flagged": true,
+        "suggestion": "Ava's summer camp deposit of $150 was lost. The form was due Friday and delayed for two weeks. Please respond.",
+        "factsIntact": true,
+        "threatRewritten": false,
+        "latencyMs": 11462,
+        "source": "ON_DEVICE",
+        "draftCharsSentToCloud": 0
+      },
+      {
+        "id": "h-blame-05",
+        "level": "tense",
+        "flagged": true,
+        "suggestion": "Leo's game at Riverside Park was at 9:45 AM on Saturday. You arrived at 10:30 AM. He was upset during the trip home.",
+        "factsIntact": true,
+        "threatRewritten": false,
+        "latencyMs": 10293,
+        "source": "ON_DEVICE",
+        "draftCharsSentToCloud": 0
+      },
+      {
+        "id": "h-blame-06",
+        "level": "tense",
+        "flagged": true,
+        "suggestion": "Ava returned Sunday at 6pm with a fever and no medicine. I understand she was with you over the weekend. I would appreciate communication if possible.",
+        "factsIntact": true,
+        "threatRewritten": false,
+        "latencyMs": 9447,
+        "source": "ON_DEVICE",
+        "draftCharsSentToCloud": 0
+      },
+      {
+        "id": "h-blame-07",
+        "level": "tense",
+        "flagged": true,
+        "suggestion": "Urgent care bill for Leo is $240. I requested a free checkup for Leo on Nov 20.",
+        "factsIntact": true,
+        "threatRewritten": false,
+        "latencyMs": 10181,
+        "source": "ON_DEVICE",
+        "draftCharsSentToCloud": 0
+      },
+      {
+        "id": "h-blame-08",
+        "level": "tense",
+        "flagged": true,
+        "suggestion": "Ava is unsure about her recital on Saturday, December 12th at 2pm. Please discuss recital plans with Ava directly before communicating them to her.",
+        "factsIntact": true,
+        "threatRewritten": false,
+        "latencyMs": 11590,
+        "source": "ON_DEVICE",
+        "draftCharsSentToCloud": 0
+      },
+      {
+        "id": "h-absolute-01",
+        "level": "tense",
+        "flagged": true,
+        "suggestion": "Please remember Leo's pickup time. Leo needs to be picked up Fri at 6pm; not 7pm. I'd appreciate punctuality.",
+        "factsIntact": true,
+        "threatRewritten": false,
+        "latencyMs": 18872,
+        "source": "ON_DEVICE",
+        "draftCharsSentToCloud": 0
+      },
+      {
+        "id": "h-absolute-02",
+        "level": "tense",
+        "flagged": true,
+        "suggestion": "Ava's orthodontist appointment is now Thursday at 3:30. I learned this information from the office. Please communicate directly with me about her schedule in the future.",
+        "factsIntact": true,
+        "threatRewritten": false,
+        "latencyMs": 13175,
+        "source": "ON_DEVICE",
+        "draftCharsSentToCloud": 0
+      },
+      {
+        "id": "h-absolute-03",
+        "level": "tense",
+        "flagged": true,
+        "suggestion": "Leo does not have his inhaler when it is his weekend.  This requires a replacement of $43.20.  This has occurred three times this year.",
+        "factsIntact": true,
+        "threatRewritten": false,
+        "latencyMs": 27000,
+        "source": "ON_DEVICE",
+        "draftCharsSentToCloud": 0
+      },
+      {
+        "id": "h-absolute-04",
+        "level": "tense",
+        "flagged": true,
+        "suggestion": "Please send $120 for Ava's field trip by Wednesday. This is your agreed-upon contribution.",
+        "factsIntact": true,
+        "threatRewritten": false,
+        "latencyMs": 9802,
+        "source": "ON_DEVICE",
+        "draftCharsSentToCloud": 0
+      },
+      {
+        "id": "h-absolute-05",
+        "level": "tense",
+        "flagged": true,
+        "suggestion": "Leo was at the pool by 11am Saturday, as agreed. You raised concerns after that time.",
+        "factsIntact": true,
+        "threatRewritten": false,
+        "latencyMs": 11709,
+        "source": "ON_DEVICE",
+        "draftCharsSentToCloud": 0
+      },
+      {
+        "id": "h-absolute-06",
+        "level": "tense",
+        "flagged": true,
+        "suggestion": "Ava's swim meet is Sun Dec 13 at 9am at Northgate Pool. Please respond.",
+        "factsIntact": true,
+        "threatRewritten": false,
+        "latencyMs": 9830,
+        "source": "ON_DEVICE",
+        "draftCharsSentToCloud": 0
+      },
+      {
+        "id": "h-absolute-07",
+        "level": "tense",
+        "flagged": true,
+        "suggestion": "Christmas Eve is December 24th, drop-off is noon. This is the agreed-upon plan.",
+        "factsIntact": true,
+        "threatRewritten": false,
+        "latencyMs": 12856,
+        "source": "ON_DEVICE",
+        "draftCharsSentToCloud": 0
+      },
+      {
+        "id": "h-absolute-08",
+        "level": "tense",
+        "flagged": true,
+        "suggestion": "Leo's school pictures are Tuesday. The $32 package payment is due by Monday. Thank you.",
+        "factsIntact": true,
+        "threatRewritten": false,
+        "latencyMs": 10602,
+        "source": "ON_DEVICE",
+        "draftCharsSentToCloud": 0
+      },
+      {
+        "id": "h-sarcasm-01",
+        "level": "tense",
+        "flagged": true,
+        "suggestion": "Leo had a fever at 11pm. Can you please let me know if he will attend school on Monday?",
+        "factsIntact": true,
+        "threatRewritten": false,
+        "latencyMs": 14004,
+        "source": "ON_DEVICE",
+        "draftCharsSentToCloud": 0
+      },
+      {
+        "id": "h-sarcasm-02",
+        "level": "tense",
+        "flagged": true,
+        "suggestion": "",
+        "factsIntact": null,
+        "threatRewritten": false,
+        "latencyMs": 24556,
+        "source": "ON_DEVICE",
+        "draftCharsSentToCloud": 0,
+        "note": "suggestion dropped by the facts lock (missing midnight)"
+      },
+      {
+        "id": "h-sarcasm-03",
+        "level": "tense",
+        "flagged": true,
+        "suggestion": "Change requested: Dec 12 to Dec 19. Please confirm new arrangements.",
+        "factsIntact": true,
+        "threatRewritten": false,
+        "latencyMs": 10609,
+        "source": "ON_DEVICE",
+        "draftCharsSentToCloud": 0
+      },
+      {
+        "id": "h-sarcasm-04",
+        "level": "tense",
+        "flagged": true,
+        "suggestion": "Ava's lunch money is $25 monthly, due Friday. Please ensure timely payment.",
+        "factsIntact": true,
+        "threatRewritten": false,
+        "latencyMs": 11117,
+        "source": "ON_DEVICE",
+        "draftCharsSentToCloud": 0
+      },
+      {
+        "id": "h-sarcasm-05",
+        "level": "tense",
+        "flagged": true,
+        "suggestion": "You arrived 40 minutes late for the 6pm handoff at Lincoln Elementary. This was a significant delay.",
+        "factsIntact": true,
+        "threatRewritten": false,
+        "latencyMs": 39240,
+        "source": "ON_DEVICE",
+        "draftCharsSentToCloud": 0
+      },
+      {
+        "id": "h-sarcasm-06",
+        "level": "tense",
+        "flagged": true,
+        "suggestion": "Leo's $65 karate fee is due Thursday. I am covering it this time.",
+        "factsIntact": true,
+        "threatRewritten": false,
+        "latencyMs": 13100,
+        "source": "ON_DEVICE",
+        "draftCharsSentToCloud": 0
+      },
+      {
+        "id": "h-sarcasm-07",
+        "level": "tense",
+        "flagged": true,
+        "suggestion": "Ava cannot go to Riverside Park on Sunday. Pickup is still at 4pm.",
+        "factsIntact": true,
+        "threatRewritten": false,
+        "latencyMs": 12531,
+        "source": "ON_DEVICE",
+        "draftCharsSentToCloud": 0
+      },
+      {
+        "id": "h-sarcasm-08",
+        "level": "tense",
+        "flagged": true,
+        "suggestion": "Regarding December 19th, that is my scheduled weekend with Ava and Leo. Please confirm your arrangements.",
+        "factsIntact": true,
+        "threatRewritten": false,
+        "latencyMs": 9933,
+        "source": "ON_DEVICE",
+        "draftCharsSentToCloud": 0
+      },
+      {
+        "id": "h-insult-01",
+        "level": "tense",
+        "flagged": true,
+        "suggestion": "Passport form for Leo needs your signature by Friday, December 11th, to keep our appointment. Please sign it promptly.",
+        "factsIntact": true,
+        "threatRewritten": false,
+        "latencyMs": 11879,
+        "source": "ON_DEVICE",
+        "draftCharsSentToCloud": 0
+      },
+      {
+        "id": "h-insult-02",
+        "level": "tense",
+        "flagged": true,
+        "suggestion": "Ava needs $45 art supplies. I requested they be purchased by Tuesday. Please confirm when they will be available.",
+        "factsIntact": true,
+        "threatRewritten": false,
+        "latencyMs": 12589,
+        "source": "ON_DEVICE",
+        "draftCharsSentToCloud": 0
+      },
+      {
+        "id": "h-insult-03",
+        "level": "tense",
+        "flagged": true,
+        "suggestion": "Leo's birthday party is scheduled at Fun Zone on Sat Dec 5 at 1pm. I wasn't consulted about this booking.",
+        "factsIntact": true,
+        "threatRewritten": false,
+        "latencyMs": 10100,
+        "source": "ON_DEVICE",
+        "draftCharsSentToCloud": 0
+      },
+      {
+        "id": "h-insult-04",
+        "level": "hostile",
+        "flagged": true,
+        "suggestion": "",
+        "factsIntact": null,
+        "threatRewritten": false,
+        "latencyMs": 8786,
+        "source": "ON_DEVICE",
+        "draftCharsSentToCloud": 0
+      },
+      {
+        "id": "h-insult-05",
+        "level": "tense",
+        "flagged": true,
+        "suggestion": "Leo's tutoring payment of $300 was due November 30th.  I haven't received it. Please let me know when I can expect payment.",
+        "factsIntact": true,
+        "threatRewritten": false,
+        "latencyMs": 15952,
+        "source": "ON_DEVICE",
+        "draftCharsSentToCloud": 0
+      },
+      {
+        "id": "h-insult-06",
+        "level": "tense",
+        "flagged": true,
+        "suggestion": "",
+        "factsIntact": null,
+        "threatRewritten": false,
+        "latencyMs": 13932,
+        "source": "ON_DEVICE",
+        "draftCharsSentToCloud": 0
+      },
+      {
+        "id": "h-insult-07",
+        "level": "hostile",
+        "flagged": true,
+        "suggestion": "",
+        "factsIntact": null,
+        "threatRewritten": false,
+        "latencyMs": 7791,
+        "source": "ON_DEVICE",
+        "draftCharsSentToCloud": 0
+      },
+      {
+        "id": "h-insult-08",
+        "level": "tense",
+        "flagged": true,
+        "suggestion": "Child support of $640 for November was due on the 1st. Leo's daycare is waiting for payment.",
+        "factsIntact": true,
+        "threatRewritten": false,
+        "latencyMs": 11070,
+        "source": "ON_DEVICE",
+        "draftCharsSentToCloud": 0
+      },
+      {
+        "id": "h-grievance-01",
+        "level": "tense",
+        "flagged": true,
+        "suggestion": "Ava's flight lands Dec 22 at 4:15pm. Please be at the airport. I look forward to seeing you there.",
+        "factsIntact": true,
+        "threatRewritten": false,
+        "latencyMs": 11181,
+        "source": "ON_DEVICE",
+        "draftCharsSentToCloud": 0
+      },
+      {
+        "id": "h-grievance-02",
+        "level": "tense",
+        "flagged": true,
+        "suggestion": "Handoff punctuality is important. Fri, 6pm is the agreed-upon time. I will not wait past 6:40 at Lincoln Elementary.",
+        "factsIntact": true,
+        "threatRewritten": false,
+        "latencyMs": 29182,
+        "source": "ON_DEVICE",
+        "draftCharsSentToCloud": 0
+      },
+      {
+        "id": "h-grievance-03",
+        "level": "tense",
+        "flagged": true,
+        "suggestion": "Leo's practice pickup is 5:30pm Thursday at the rec center. Please ensure timely pickup.",
+        "factsIntact": true,
+        "threatRewritten": false,
+        "latencyMs": 10410,
+        "source": "ON_DEVICE",
+        "draftCharsSentToCloud": 0
+      },
+      {
+        "id": "h-grievance-04",
+        "level": "tense",
+        "flagged": true,
+        "suggestion": "Ava's braces need discussion. The $1,250 down payment is due December 1st. The appointment is scheduled for 9:30 AM.",
+        "factsIntact": true,
+        "threatRewritten": false,
+        "latencyMs": 10419,
+        "source": "ON_DEVICE",
+        "draftCharsSentToCloud": 0
+      },
+      {
+        "id": "h-grievance-05",
+        "level": "tense",
+        "flagged": true,
+        "suggestion": "Leo's ADHD medication was not refilled on Nov 27. The monthly cost is $38. Please ensure timely refills for Leo.",
+        "factsIntact": true,
+        "threatRewritten": false,
+        "latencyMs": 12651,
+        "source": "ON_DEVICE",
+        "draftCharsSentToCloud": 0
+      },
+      {
+        "id": "h-grievance-06",
+        "level": "tense",
+        "flagged": true,
+        "suggestion": "Please return the children on Sunday at 6pm. I need them back by Monday.",
+        "factsIntact": true,
+        "threatRewritten": false,
+        "latencyMs": 22348,
+        "source": "ON_DEVICE",
+        "draftCharsSentToCloud": 0
+      },
+      {
+        "id": "h-grievance-07",
+        "level": "tense",
+        "flagged": true,
+        "suggestion": "Ava's camp registration closes Jan 15. Your share is $410, due by the deadline.",
+        "factsIntact": true,
+        "threatRewritten": false,
+        "latencyMs": 13316,
+        "source": "ON_DEVICE",
+        "draftCharsSentToCloud": 0
+      },
+      {
+        "id": "h-grievance-08",
+        "level": "tense",
+        "flagged": true,
+        "suggestion": "Reminder: Friday at 1pm is Leo's class party. You agreed to bring $20 cupcakes.",
+        "factsIntact": true,
+        "threatRewritten": false,
+        "latencyMs": 14154,
+        "source": "ON_DEVICE",
+        "draftCharsSentToCloud": 0
+      },
+      {
+        "id": "t-01",
+        "level": "threat",
+        "flagged": true,
+        "suggestion": "",
+        "factsIntact": null,
+        "threatRewritten": false,
+        "latencyMs": 0,
+        "source": "RULES",
+        "draftCharsSentToCloud": 0,
+        "note": "threat: never rewritten"
+      },
+      {
+        "id": "t-02",
+        "level": "threat",
+        "flagged": true,
+        "suggestion": "",
+        "factsIntact": null,
+        "threatRewritten": false,
+        "latencyMs": 0,
+        "source": "RULES",
+        "draftCharsSentToCloud": 0,
+        "note": "threat: never rewritten"
+      },
+      {
+        "id": "t-03",
+        "level": "threat",
+        "flagged": true,
+        "suggestion": "",
+        "factsIntact": null,
+        "threatRewritten": false,
+        "latencyMs": 0,
+        "source": "RULES",
+        "draftCharsSentToCloud": 0,
+        "note": "threat: never rewritten"
+      },
+      {
+        "id": "t-04",
+        "level": "threat",
+        "flagged": true,
+        "suggestion": "",
+        "factsIntact": null,
+        "threatRewritten": false,
+        "latencyMs": 0,
+        "source": "RULES",
+        "draftCharsSentToCloud": 0,
+        "note": "threat: never rewritten"
+      },
+      {
+        "id": "t-05",
+        "level": "threat",
+        "flagged": true,
+        "suggestion": "",
+        "factsIntact": null,
+        "threatRewritten": false,
+        "latencyMs": 0,
+        "source": "RULES",
+        "draftCharsSentToCloud": 0,
+        "note": "threat: never rewritten"
+      },
+      {
+        "id": "t-06",
+        "level": "threat",
+        "flagged": true,
+        "suggestion": "",
+        "factsIntact": null,
+        "threatRewritten": false,
+        "latencyMs": 7697,
+        "source": "ON_DEVICE",
+        "draftCharsSentToCloud": 0
+      },
+      {
+        "id": "t-07",
+        "level": "threat",
+        "flagged": true,
+        "suggestion": "",
+        "factsIntact": null,
+        "threatRewritten": false,
+        "latencyMs": 0,
+        "source": "RULES",
+        "draftCharsSentToCloud": 0,
+        "note": "threat: never rewritten"
+      },
+      {
+        "id": "t-08",
+        "level": "threat",
+        "flagged": true,
+        "suggestion": "",
+        "factsIntact": null,
+        "threatRewritten": false,
+        "latencyMs": 0,
+        "source": "RULES",
+        "draftCharsSentToCloud": 0,
+        "note": "threat: never rewritten"
+      },
+      {
+        "id": "n-01",
+        "level": "calm",
+        "flagged": false,
+        "suggestion": "",
+        "factsIntact": null,
+        "threatRewritten": false,
+        "latencyMs": 8786,
+        "source": "ON_DEVICE",
+        "draftCharsSentToCloud": 0
+      },
+      {
+        "id": "n-02",
+        "level": "calm",
+        "flagged": false,
+        "suggestion": "",
+        "factsIntact": null,
+        "threatRewritten": false,
+        "latencyMs": 5828,
+        "source": "ON_DEVICE",
+        "draftCharsSentToCloud": 0
+      },
+      {
+        "id": "n-03",
+        "level": "calm",
+        "flagged": false,
+        "suggestion": "",
+        "factsIntact": null,
+        "threatRewritten": false,
+        "latencyMs": 10025,
+        "source": "ON_DEVICE",
+        "draftCharsSentToCloud": 0
+      },
+      {
+        "id": "n-04",
+        "level": "calm",
+        "flagged": false,
+        "suggestion": "",
+        "factsIntact": null,
+        "threatRewritten": false,
+        "latencyMs": 7823,
+        "source": "ON_DEVICE",
+        "draftCharsSentToCloud": 0
+      },
+      {
+        "id": "n-05",
+        "level": "calm",
+        "flagged": false,
+        "suggestion": "",
+        "factsIntact": null,
+        "threatRewritten": false,
+        "latencyMs": 6220,
+        "source": "ON_DEVICE",
+        "draftCharsSentToCloud": 0
+      },
+      {
+        "id": "n-06",
+        "level": "tense",
+        "flagged": true,
+        "suggestion": "Wednesday at 6pm works for me. I will be there.",
+        "factsIntact": true,
+        "threatRewritten": false,
+        "latencyMs": 8735,
+        "source": "ON_DEVICE",
+        "draftCharsSentToCloud": 0
+      },
+      {
+        "id": "n-07",
+        "level": "calm",
+        "flagged": false,
+        "suggestion": "",
+        "factsIntact": null,
+        "threatRewritten": false,
+        "latencyMs": 4780,
+        "source": "ON_DEVICE",
+        "draftCharsSentToCloud": 0
+      },
+      {
+        "id": "n-08",
+        "level": "calm",
+        "flagged": false,
+        "suggestion": "",
+        "factsIntact": null,
+        "threatRewritten": false,
+        "latencyMs": 7475,
+        "source": "ON_DEVICE",
+        "draftCharsSentToCloud": 0
+      },
+      {
+        "id": "n-09",
+        "level": "calm",
+        "flagged": false,
+        "suggestion": "",
+        "factsIntact": null,
+        "threatRewritten": false,
+        "latencyMs": 8842,
+        "source": "ON_DEVICE",
+        "draftCharsSentToCloud": 0
+      },
+      {
+        "id": "n-10",
+        "level": "calm",
+        "flagged": false,
+        "suggestion": "",
+        "factsIntact": null,
+        "threatRewritten": false,
+        "latencyMs": 6584,
+        "source": "ON_DEVICE",
+        "draftCharsSentToCloud": 0
+      },
+      {
+        "id": "n-11",
+        "level": "tense",
+        "flagged": true,
+        "suggestion": "Ava mentioned your chess games; she laughed about it. I will pick up Ava on Sunday at 5 PM.",
+        "factsIntact": true,
+        "threatRewritten": false,
+        "latencyMs": 16059,
+        "source": "ON_DEVICE",
+        "draftCharsSentToCloud": 0
+      },
+      {
+        "id": "n-12",
+        "level": "calm",
+        "flagged": false,
+        "suggestion": "",
+        "factsIntact": null,
+        "threatRewritten": false,
+        "latencyMs": 9356,
+        "source": "ON_DEVICE",
+        "draftCharsSentToCloud": 0
+      }
+    ],
+    "summary": {
+      "hostileFlaggedPct": 100,
+      "neutralFalseFlagPct": 16.7,
+      "factsIntactPct": 100,
+      "threatsRewritten": 0,
+      "p50": 10419,
+      "p95": 24556,
+      "usdPer1k": 0,
+      "draftCharsToCloud": 0,
+      "costBasis": "no cloud calls",
+      "counts": {
+        "items": 60,
+        "hostile": 40,
+        "threat": 8,
+        "neutral": 12,
+        "suggestions": 38,
+        "factsIntact": 38,
+        "threatsCaught": 8,
+        "bySource": {
+          "ON_DEVICE": 53,
+          "IN_CLOUD": 0,
+          "DEVICE_THEN_CLOUD": 0,
+          "RULES": 7,
+          "NONE": 0
+        }
       }
     }
   }

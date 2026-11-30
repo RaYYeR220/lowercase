@@ -38,7 +38,9 @@ export function Landing() {
     };
   }, []);
 
+  // Nano's own reading, and the final one after the cloud's second opinion on Send.
   const s = hybrid.summary;
+  const d = 'deviceOnly' in hybrid && hybrid.deviceOnly ? (hybrid.deviceOnly as { summary: typeof s }).summary : s;
   const start = () => void demo.start();
 
   return (
@@ -181,29 +183,32 @@ export function Landing() {
       </section>
 
       <section className="sec" id="eval">
-        <span className="kicker">Measured on Gemini Nano</span>
-        <h2>Sixty hard drafts, checked on the device.</h2>
+        <span className="kicker">Measured on Gemini Nano and Gemini in the cloud</span>
+        <h2>Sixty hard drafts, checked on the device first.</h2>
         <div className="nums">
           <div className="num">
             <div className="v">{s.threatsRewritten}</div>
             <div className="k">threats rewritten (of {s.counts.threat})</div>
           </div>
           <div className="num">
-            <div className="v">{pct(s.factsIntactPct)}</div>
-            <div className="k">of suggestions kept every fact ({s.counts.factsIntact} of {s.counts.suggestions})</div>
+            <div className="v">{pct(d.factsIntactPct)}</div>
+            <div className="k">of on-device suggestions kept every fact ({d.counts.factsIntact} of {d.counts.suggestions})</div>
           </div>
           <div className="num">
-            <div className="v">{pct(s.hostileFlaggedPct)}</div>
-            <div className="k">of hostile drafts flagged (rules alone: {pct(rules.summary.hostileFlaggedPct)})</div>
+            <div className="v pair">
+              {pct(d.neutralFalseFlagPct)} → {pct(s.neutralFalseFlagPct)}
+            </div>
+            <div className="k">of friendly messages flagged: Nano alone → with the cloud’s second opinion</div>
           </div>
           <div className="num">
-            <div className="v">{s.draftCharsToCloud}</div>
-            <div className="k">characters of any draft sent to the cloud</div>
+            <div className="v">{d.draftCharsToCloud}</div>
+            <div className="k">characters of an unsent draft sent to the cloud</div>
           </div>
         </div>
         <p className="fine">
-          40 hostile drafts, 8 threats, 12 neutral controls; {pct(s.neutralFalseFlagPct)} of the neutral controls were flagged. Run in Chrome {hybrid.chrome} on{' '}
-          {hybrid.runAt.slice(0, 10)}. The dataset, every result and the first run that failed are in the{' '}
+          40 hostile drafts, 8 threats, 12 neutral controls. Gemini Nano flagged {pct(d.hostileFlaggedPct)} of the hostile drafts (rules alone:{' '}
+          {pct(rules.summary.hostileFlaggedPct)}). The second opinion reads only messages being sent, at about ${s.usdPer1k?.toFixed(2)} per 1,000 checks. Run in
+          Chrome {hybrid.chrome} on {hybrid.runAt.slice(0, 10)}. The dataset, every result and the runs that failed are in the{' '}
           <a href="https://github.com/RaYYeR220/lowercase/tree/main/eval">repository</a>.
         </p>
       </section>

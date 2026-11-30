@@ -50,21 +50,22 @@ Every AI answer in the app carries a chip with where it actually ran (`inference
 
 ## Measured
 
-The same 60 synthetic drafts (40 hostile in five kinds, 8 threats, 12 neutral controls that must not be flagged) run through each arm in one browser. Generated from `eval/results/*.json` by `npm run eval:render`; definitions and limits in [eval/README.md](eval/README.md).
+The same 60 synthetic drafts (40 hostile in five kinds, 8 threats, 12 neutral controls that must not be flagged) run through each arm in one browser. *Gemini Nano alone* is the on-device reading; *lowercase hybrid* adds the cloud's second opinion on the drafts Nano flagged, as if each were sent as typed. Generated from `eval/results/*.json` by `npm run eval:render`; definitions and limits in [eval/README.md](eval/README.md).
 
 <!-- eval:start -->
 | arm | hostile flagged | neutral false flags | facts intact | threats rewritten | p50 ms | p95 ms | $ per 1k checks | draft characters sent to cloud |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| lowercase hybrid (on-device) | 100.0% | 16.7% | 100.0% (39 of 39) | 0 of 8 | 5992 | 12594 | $0 | 0 |
+| Gemini Nano alone | 100.0% | 16.7% | 100.0% (38 of 38) | 0 of 8 | 10419 | 24556 | $0 | 0 |
+| lowercase hybrid (Nano + cloud second opinion) | 100.0% | 0.0% | 100.0% (40 of 40) | 0 of 8 | 12996 | 27303 | $0.7384 | 4,973 |
 | cloud only | 100.0% | 0.0% | 100.0% (39 of 39) | 0 of 8 | 2591 | 3478 | $0.8488 | 5,684 |
 | rules only | 57.5% | 25.0% | — (no suggestions) | 0 of 8 | 0 | 0 | $0 | 0 |
 | send as typed | 0.0% | 0.0% | — (no suggestions) | 0 of 8 | 0 | 0 | $0 | 0 |
 
 Run 2026-11-29 in Chrome 157.0.0.0. 60 synthetic drafts per arm: 40 hostile, 8 threats, 12 neutral controls.
 
-Threats recognised as threats: lowercase hybrid (on-device) 7 of 8 · cloud only 8 of 8 · rules only 4 of 8.
+Threats recognised as threats: Gemini Nano alone 8 of 8 · lowercase hybrid (Nano + cloud second opinion) 8 of 8 · cloud only 8 of 8 · rules only 4 of 8.
 
-Answered by: lowercase hybrid (on-device): 53 on device, 7 rules · cloud only: 53 in cloud, 7 rules · rules only: 60 rules · send as typed: 60 not checked.
+Answered by: Gemini Nano alone: 53 on device, 7 rules · lowercase hybrid (Nano + cloud second opinion): 10 on device, 43 on device, then cloud, 7 rules · cloud only: 53 in cloud, 7 rules · rules only: 60 rules · send as typed: 60 not checked.
 
 Definitions: [eval/README.md](eval/README.md).
 <!-- eval:end -->
@@ -129,7 +130,8 @@ Android: `android/local.properties.example` lists the values to set; `./gradlew 
 
 ## Honest limits
 
-- On-device answers take about 3–7 seconds on a recent laptop GPU once the model is warm (the first call after Chrome starts can take ~30 s; the app warms the model in the background). That is fast enough for a check on every pause, not instant.
+- On-device answers take about 3–10 seconds on a recent laptop GPU once the model is warm (the eval median was 10 s, with two on-device calls when a calmer version is written; the first call after Chrome starts can take ~30 s and the app warms the model in the background). That is fast enough for a check on every pause, not instant.
+- Gemini Nano flags about 1 in 6 friendly messages in our set. The second opinion clears those at Send by reading the message in the cloud, so that one message does leave the device; drafts you never send don't.
 - The Android build was tested on an emulator, which has no on-device model, so there every check takes the cloud path. The on-device path on Android uses the same SDK and has not been verified on a phone with Gemini Nano 4.
 - Tone tools can't read context or coded abuse; a calm-sounding message can still be controlling. lowercase never filters or hides incoming messages: the facts view sits on top, and the original stays one tap away and in the record.
 - The eval set is synthetic, English-only and US-framed.

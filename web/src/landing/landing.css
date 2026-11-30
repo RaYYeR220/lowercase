@@ -602,6 +602,13 @@ html.failsafe .lp .rv {
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
+.lp .num .v.pair {
+  white-space: nowrap;
+  font-size: 46px;
+  height: 64px;
+  display: flex;
+  align-items: flex-end;
+}
 .lp .num .k {
   margin-top: 10px;
   color: var(--ink-2);
@@ -831,6 +838,10 @@ html.failsafe .lp .rv {
   }
   .lp .num .v {
     font-size: 48px;
+  }
+  .lp .num .v.pair {
+    font-size: 34px;
+    height: 48px;
   }
   .lp .end {
     padding: 100px 20px 80px;
