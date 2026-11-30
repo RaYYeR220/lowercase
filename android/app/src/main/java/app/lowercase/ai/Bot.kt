@@ -34,7 +34,7 @@ suspend fun Router.danReply(thread: List<ThreadLine>): AIResult<String> {
                 system = config.cfg(ConfigKey.PROMPT_BOT),
                 prompt = "$transcript\n\nWrite Dan's next message.",
                 output = null,
-                maxOutputTokens = 160,
+                maxOutputTokens = 600,
             ),
         )
         var text = WRAPPING_QUOTES.matcher(SPEAKER_PREFIX.matcher(jsTrim(reply.text)).replaceFirst("")).replaceAll("")

@@ -20,7 +20,8 @@ export async function danReply(thread: ThreadLine[]): Promise<AIResult<string>> 
     thinkingKey: 'thinking_check',
     modelKey: 'model_lite',
     systemInstruction: cfg('prompt_bot'),
-    generationConfig: { maxOutputTokens: 160 },
+    // Room for the thinking tokens the lite model spends before a one-line reply.
+    generationConfig: { maxOutputTokens: 600 },
   });
   const transcript = thread
     .slice(-12)
